@@ -1,0 +1,24 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Next.js y Node
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json
