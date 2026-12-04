@@ -47,7 +47,7 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
   - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: el comando sale con 0, las tres pruebas dan lo esperado y VV en `/` pasa (sin scroll horizontal a 375 px).
 
-- [ ] **T4. Aviso discreto cerrable en memoria.** RF-16, RF-17, RF-18, RF-25
+- [x] **T4. Aviso discreto cerrable en memoria.** RF-16, RF-17, RF-18, RF-25
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`, `web-design-guidelines`.
   - Archivos: crear `<raiz>/src/components/AvisoDiscreto.tsx`; modificar `<raiz>/src/app/layout.tsx`.
   - Pasos:
@@ -63,7 +63,7 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
   - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: el comando sale con 0, las seis pruebas dan lo esperado y VV en `/` pasa sin advertencias de hidratación.
 
-- [ ] **T5. Espaciador del botón del chat.** RF-11, RF-19
+- [x] **T5. Espaciador del botón del chat.** RF-11, RF-19
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: crear `<raiz>/src/components/EspacioBotonChat.tsx`; modificar `<raiz>/src/app/layout.tsx`.
   - Pasos:
@@ -74,7 +74,7 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
   - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: el comando sale con 0, la prueba da `[72, true]` en los dos tamaños y VV en `/` pasa.
 
-- [ ] **T6. Página `/` provisional con muestrario de colores.** RF-20, RF-21, RNF-6, RNF-9
+- [x] **T6. Página `/` provisional con muestrario de colores.** RF-20, RF-21, RNF-6, RNF-9
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: crear `<raiz>/src/components/MuestrarioColores.tsx`; reemplazar `<raiz>/src/app/page.tsx`; borrar todos los archivos de `<raiz>/public/` y la carpeta.
   - Pasos:
@@ -88,7 +88,7 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
   - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: el comando sale con 0, las tres pruebas dan lo esperado, no existe `<raiz>/public` y VV en `/` pasa.
 
-- [ ] **T7. Página `/sobre` provisional y 404 dentro del marco.** RF-11, RF-22, RF-23
+- [x] **T7. Página `/sobre` provisional y 404 dentro del marco.** RF-11, RF-22, RF-23
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: crear `<raiz>/src/app/sobre/page.tsx`. No crees `not-found.tsx`.
   - Pasos:
