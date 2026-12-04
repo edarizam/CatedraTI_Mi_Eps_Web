@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { AvisoDiscreto } from "@/components/AvisoDiscreto";
 import { Encabezado } from "@/components/Encabezado";
 import { EspacioBotonChat } from "@/components/EspacioBotonChat";
+import { Chat } from "@/components/chat/Chat";
 import { variablesCssColores } from "@/lib/eps-colores";
 import "./globals.css";
 
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <AvisoDiscreto />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
         <EspacioBotonChat />
+        <Chat />
       </body>
     </html>
   );

@@ -10,7 +10,7 @@
   --color-eps-medellin: var(--eps-medellin);
 }
 
-:where(a, button, select, input):focus-visible {
+:where(a, button, select, input, textarea):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
@@ -18,3 +18,5 @@
 :root { color-scheme: light; }
 
 html body { background-color: #FFFFFF; color: var(--color-gray-900); }
+
+#boton-chat:focus-visible { outline-color: var(--color-gray-900); }

@@ -75,3 +75,13 @@ export function reemplazarBusqueda(busqueda: string): void {
   }
   notificar();
 }
+
+export interface UbicacionActual {
+  readonly ruta: string;
+  readonly busqueda: string;
+}
+
+// Ruta y búsqueda reales en este instante, en cualquier ruta (spec 006, RF-19). Solo se llama desde manejadores.
+export function obtenerUbicacionActual(): UbicacionActual {
+  return { ruta: window.location.pathname, busqueda: window.location.search };
+}

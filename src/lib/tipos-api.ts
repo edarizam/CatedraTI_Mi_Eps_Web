@@ -8,6 +8,9 @@ export type FichaEpsResponse = Esquemas["FichaEpsResponse"];
 export type MetadatosResponse = Esquemas["MetadatosResponse"];
 export type ChatRequest = Esquemas["ChatRequest"];
 export type ChatResponse = Esquemas["ChatResponse"];
+export type MensajeChat = Esquemas["MensajeChat"];
+export type FuenteChat = Esquemas["FuenteChat"];
+export type AccionChat = Esquemas["AccionChat"];
 export type ProblemaDto = Esquemas["ProblemaDto"];
 
 export type Indicador = Esquemas["Indicador"];

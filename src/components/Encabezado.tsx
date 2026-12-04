@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
+import { BotonMiReclamo } from "@/components/chat/BotonMiReclamo";
 
 export function Encabezado(): ReactElement {
   return (
@@ -8,10 +9,11 @@ export function Encabezado(): ReactElement {
         <Link href="/" className="inline-flex min-h-11 items-center text-lg font-semibold">
           Mi EPS en cifras
         </Link>
-        <nav aria-label="Principal">
+        <nav aria-label="Principal" className="flex items-center gap-2">
           <Link href="/sobre" className="inline-flex min-h-11 items-center px-2 hover:underline">
             Sobre el proyecto
           </Link>
+          <BotonMiReclamo />
         </nav>
       </div>
     </header>

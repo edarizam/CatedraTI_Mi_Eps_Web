@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { obtenerBusqueda, obtenerBusquedaServidor, reemplazarBusqueda, suscribirUrl } from "@/lib/url-navegador";
+import { obtenerBusqueda, obtenerBusquedaServidor, obtenerUbicacionActual, reemplazarBusqueda, suscribirUrl } from "@/lib/url-navegador";
 
 afterEach(() => {
   window.history.replaceState(null, "", "/");
@@ -108,5 +108,10 @@ describe("url-navegador", () => {
     await Promise.resolve();
     expect(oyente).toHaveBeenCalledTimes(1);
     quitar();
+  });
+
+  it("U-7: obtenerUbicacionActual lee la ruta y la búsqueda reales en cualquier ruta", () => {
+    window.history.replaceState(null, "", "/eps/savia?x=1#h");
+    expect(obtenerUbicacionActual()).toEqual({ ruta: "/eps/savia", busqueda: "?x=1" });
   });
 });

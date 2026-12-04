@@ -3,9 +3,10 @@
 Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo que la próxima sesión necesita saber.
 
 ## Estado actual (4 de diciembre de 2026)
-- `001` a `004` ya en `main`. `005-ficha-eps` implementada y validada (revisor: APROBADO, 242 pruebas) con Jose, sin commitear. Jose o Camila revisan, hacen los commits y fusionan a `main`: los agentes NO hacen commits ni push. Flujo acordado: una spec por vez; camino corto desde la 003: spec+plan en una llamada, sin `tasks.md`, una sola puerta de aprobación, una llamada al implementador y una validación.
+- `001` a `005` ya en `main` y en el remoto. `006-chat` implementada y validada (revisor: APROBADO, 297 pruebas), sin commitear en la rama `spec/006-chat`. Jose o Camila revisan, hacen los commits y fusionan a `main`: los agentes NO hacen commits ni push. Flujo acordado: una spec por vez; camino corto desde la 003: spec+plan en una llamada, sin `tasks.md`, una sola puerta de aprobación, una llamada al implementador y una validación.
 - Pendiente: prototipo (aún no aprobado; 001 y 003 se basaron en `docs/diseno.md`, hex de Medellín `#374151` y fondo `#FFFFFF` provisionales). Andrés debe revisar `contrato/openapi.provisional.json` y las notas N-1 a N-4 de la spec 003 (falta cifra de reclamos en tarjetas, series alineadas, formato de `mes`/semestres). Probar a mano: insignia de dev de Next en 375 px.
-- Siguiente: 006 y 007 (José), dependen de la 002 y ya están desbloqueadas.
+- Siguiente: 007-sobre-y-aviso (José); luego 008-despliegue-vercel (depende de 003 y 006).
+- Pendiente de la 006 (probar a mano): chat con el panel inferior de la 004 y un back que sirva `/panorama/medellin` completo, sin `NEXT_PUBLIC_API_URL`, `sin-conexion` con "Reintentar" en vivo, respuesta >1.000 caracteres, tiempo agotado de 25 s, clic en el fondo para cerrar, `hover`, y celular real. Observaciones menores: `PREGUNTA_AVISO` y `PREGUNTA_MI_RECLAMO` duplicadas; `.substring` en lugar de `.slice`.
 - Pendiente de la 004: precisar con `/sdd-change` la frase del caso límite "copia cambia en modo comparación" (dice "se descarta" el semestre y a la vez "sin nueva petición") y RF-41 frente a D-P6. Probar a mano en celular real: panel inferior y enlace "Mi EPS en cifras" desde `/?eps=savia`.
 - Pendiente de la 005: probar en celular real `/eps/savia` en modo oscuro, teclado en ficha y "no encontrada", botón "Reintentar" con el back en 500. Registrar en spec/plan la desviación `instant = false` (plan 3.6) y el `aria-label` del enlace del ranking (plan 3.9). Hallazgo bajo: `useFicha` puede mostrar un instante la ficha vieja al reconectar la misma EPS. Si se quieren indicadores clave en la ficha (D-5 los dejó fuera): `/sdd-change` con `TarjetaIndicador`.
 
@@ -17,7 +18,7 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 
 - Stack real (001): Next 16.5.0, React 19, Tailwind 4.3.3 (`@tailwindcss/turbopack`, sin `postcss.config.mjs`), ESLint 10, `openapi-typescript` (dev). No usar `--webpack`. `next dev` reescribe `AGENTS.md`.
 - Colores EPS: fuente única `src/lib/eps-colores.ts`; marco con `html body` sin capas en `globals.css` (la 404 de Next en modo oscuro lo exige). 404 por defecto de Next, en inglés (decisión H-5).
-- "Mi reclamo" y botón del chat ocultos hasta la 006; aviso cerrable solo en memoria hasta la 007.
+- Chat (006): `<Chat />` en el layout (`src/components/chat/`), ventana `<dialog>` modal (pantalla completa bajo 640 px, panel de 384 px desde `sm`), conversación en almacén de módulo `src/lib/chat-almacen.ts` (se pierde al recargar; muestra todo, envía los 12 últimos), textos y etiquetas fijas en `src/lib/chat-vista.ts`, hook `useChat`. Se habilita solo con el back `listo`; sin `localStorage`. "Mi reclamo" (encabezado) y "Te orientamos" (aviso) abren el chat con "¿Cómo reclamo a mi EPS?". `/sobre` y la 404 ahora también piden `GET /salud`. El aviso cerrable sigue solo en memoria hasta la 007. Dev server con `localhost`, no `127.0.0.1` (no hidrata).
 - `gen:api` sale con 1 mientras el back no publique `openapi.json` en `main` (aceptado). Mientras tanto: `OPENAPI_PATH=contrato/openapi.provisional.json pnpm gen:api`; al publicarse, regenerar desde `main` y borrar el provisional.
 - Cliente (002): solo `src/lib/api-client.ts` hace `fetch`; nunca lanza, devuelve `ResultadoApi<T>` (errores `tiempo-agotado`, `sin-red`, `problema`, `respuesta-invalida`, `peticion-invalida`, `sin-configuracion`, `cancelada`). 10 s GET, 25 s chat, ventana de 90 s para `/salud`. Respaldo en `src/lib/respaldo/medellin.ts` (TS tipado, `datosHasta: "ejemplo"`): cambiar por datos reales antes de publicar.
 - Estado del back: almacén `src/lib/estado-back.ts` + hook `useEstadoBack()` → `{ estado, contador, reintentar, copiaMedellin }`; sin Provider.
@@ -33,3 +34,4 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - 003-panorama-medellin (Camila) — `specs/003-panorama-medellin/`
 - 004-comparacion-eps (Jose, tarea de Camila) — `specs/004-comparacion-eps/`
 - 005-ficha-eps (Jose, tarea de Camila) — `specs/005-ficha-eps/`
+- 006-chat (José, lanza Camila) — `specs/006-chat/`
