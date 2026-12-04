@@ -10,7 +10,7 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 ## Decisiones vigentes
 - Rutas: `/`, `/eps/[epsId]`, `/sobre`. Chat flotante en todas.
 - Sin EPS seleccionadas se muestra Medellín (de caché, sin llamar al back).
-- Clave de caché: `mieps:medellin`, invalidada cuando cambia `version` de `/salud`.
+- Clave de caché: `mieps:medellin`, invalidada cuando cambia `data.datosHasta` de `/salud` (texto exacto; decisión D-2 de la spec 002).
 - El back aún no está desplegado: usar respuestas de ejemplo de `docs/proyecto/arquitectura.md` hasta que exista la URL de Render.
 
 - Stack real (001): Next 16.5.0, React 19, Tailwind 4.3.3 (`@tailwindcss/turbopack`, sin `postcss.config.mjs`), ESLint 10, `openapi-typescript` (dev). No usar `--webpack`. `next dev` reescribe `AGENTS.md`.

@@ -11,7 +11,7 @@ async function leerOpenapi() {
   if (origenRuta) {
     const origen = path.resolve(origenRuta);
     try {
-      return { origen, texto: await readFile(origen, "utf8") };
+      return { origen, etiqueta: path.relative(process.cwd(), origen), texto: await readFile(origen, "utf8") };
     } catch {
       console.error(`gen:api: no se pudo leer openapi.json en ${origen}`);
       process.exit(1);
@@ -31,10 +31,10 @@ async function leerOpenapi() {
     console.error(`gen:api: no se pudo descargar openapi.json de ${origen} (HTTP ${respuesta.status})`);
     process.exit(1);
   }
-  return { origen, texto: await respuesta.text() };
+  return { origen, etiqueta: origen, texto: await respuesta.text() };
 }
 
-const { origen, texto } = await leerOpenapi();
+const { origen, etiqueta, texto } = await leerOpenapi();
 
 let esquema;
 try {
@@ -45,6 +45,6 @@ try {
 }
 
 const ast = await openapiTS(esquema);
-const contenido = `// Generado por pnpm gen:api desde ${origen}. No editar a mano.\n` + astToString(ast);
+const contenido = `// Generado por pnpm gen:api desde ${etiqueta}. No editar a mano.\n` + astToString(ast);
 await writeFile(SALIDA, contenido, "utf8");
 console.log(`gen:api: escrito ${SALIDA} desde ${origen}`);
