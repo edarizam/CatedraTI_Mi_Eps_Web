@@ -14,7 +14,7 @@
 - [x] **006-chat** · Depende de: 002
   Botón flotante abajo a la derecha y ventana única sin pestañas (pantalla completa en celular). Aviso de que el texto va a Google Gemini. Preguntas sugeridas, historial en memoria (máx. 12 mensajes, ≤1.000 caracteres), respuestas con fuentes, botón de `accion` que navega a la ficha o la comparación, indicador si `generadoPor` es `respaldo`. "Mi reclamo" y el aviso abren el chat con una pregunta inicial. 429 y errores con mensaje amable. Nada del chat va a `localStorage`.
 
-- [ ] **007-sobre-y-aviso** · Depende de: 002
+- [x] **007-sobre-y-aviso** · Depende de: 002
   Página `/sobre` con el texto de Andrés y fuentes y licencias desde `/metadatos`. Aviso discreto cerrable (recordado en `localStorage` con `try/catch`).
 
 - [ ] **008-despliegue-vercel** · Depende de: 003, 006

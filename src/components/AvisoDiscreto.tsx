@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, type ReactElement } from "react";
+import { useSyncExternalStore, type ReactElement } from "react";
+import { cerrarAviso, obtenerAvisoCerrado, obtenerAvisoCerradoServidor, suscribirAviso } from "@/lib/aviso-almacen";
 import { abrirChatConPregunta } from "@/lib/chat-almacen";
 import { PREGUNTA_AVISO, TEXTO_AVISO_INICIO, TEXTO_BOTON_AVISO } from "@/lib/chat-vista";
 
 export function AvisoDiscreto(): ReactElement | null {
-  const [visible, setVisible] = useState<boolean>(true);
+  // Visible en el servidor y en la hidratación; luego aplica lo recordado (spec 007, RF-13).
+  const cerrado = useSyncExternalStore(suscribirAviso, obtenerAvisoCerrado, obtenerAvisoCerradoServidor);
 
-  if (!visible) {
+  if (cerrado) {
     return null;
   }
 
@@ -28,7 +30,7 @@ export function AvisoDiscreto(): ReactElement | null {
         <button
           type="button"
           aria-label="Cerrar aviso"
-          onClick={() => setVisible(false)}
+          onClick={cerrarAviso}
           className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-2xl leading-none"
         >
           <span aria-hidden="true">×</span>

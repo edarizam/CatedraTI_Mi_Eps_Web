@@ -1,15 +1,20 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement, Fragment } from "react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { AvisoDiscreto } from "@/components/AvisoDiscreto";
 import { Encabezado } from "@/components/Encabezado";
 import { Chat } from "@/components/chat/Chat";
 import { avanzar, conUrlBase, estado, fetchFalso, prepararChatPruebas, resolverChat, respuestaChat } from "@/components/chat/chat-prueba.test.datos";
 import { PREGUNTA_AVISO, PREGUNTA_MI_RECLAMO } from "@/lib/chat-vista";
+import { reiniciarAvisoParaPruebas } from "@/lib/aviso-almacen";
 import { obtenerInstantaneaChat } from "@/lib/chat-almacen";
 
 prepararChatPruebas();
+beforeEach(() => {
+  window.localStorage.clear();
+  reiniciarAvisoParaPruebas();
+});
 
 function montarDisparadores(): void {
   render(createElement(Fragment, null, createElement(Encabezado), createElement(AvisoDiscreto), createElement(Chat)));
