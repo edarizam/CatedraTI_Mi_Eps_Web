@@ -2,7 +2,7 @@
 
 Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/CoursesExercises/CatedraTI_Mi_Eps_Web`. "VV" es la verificación visual estándar del plan (sección 6). Cada tarea se hace en orden y deja `pnpm lint && pnpm typecheck && pnpm build` en verde. Si algo no coincide con lo escrito aquí, responde `BLOQUEADO:` y no improvises.
 
-- [ ] **T1. Esqueleto de Next.js 16 con pnpm y scripts.** RF-1, RF-2, RF-3, RF-4, RF-5, RNF-1, RNF-2
+- [x] **T1. Esqueleto de Next.js 16 con pnpm y scripts.** RF-1, RF-2, RF-3, RF-4, RF-5, RNF-1, RNF-2
   - Skills: `sdd`.
   - Archivos: `<raiz>/package.json`, `<raiz>/pnpm-lock.yaml`, `<raiz>/pnpm-workspace.yaml` (solo si la plantilla lo trae), `<raiz>/tsconfig.json`, `<raiz>/next.config.ts`, `<raiz>/eslint.config.mjs`, `<raiz>/src/` (de la plantilla), `<raiz>/public/` (de la plantilla).
   - Pasos:
@@ -19,7 +19,7 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
   - Comando: `cd <raiz> && pnpm install --frozen-lockfile && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: el comando sale con 0, existe `pnpm-lock.yaml`, no existen `package-lock.json` ni `yarn.lock` y `package.json` tiene los campos y scripts del paso 4.
 
-- [ ] **T2. Fuente única de colores, estilos globales y layout base.** RF-8, RF-9, RF-10, RF-12, RF-24, RNF-6
+- [x] **T2. Fuente única de colores, estilos globales y layout base.** RF-8, RF-9, RF-10, RF-12, RF-24, RNF-6
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: crear `<raiz>/src/lib/eps-colores.ts`; reemplazar `<raiz>/src/app/globals.css` y `<raiz>/src/app/layout.tsx`.
   - Pasos:
