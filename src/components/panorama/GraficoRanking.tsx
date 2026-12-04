@@ -1,0 +1,30 @@
+import type { ReactElement } from "react";
+import { BarraHorizontal } from "@/components/panorama/BarraHorizontal";
+import { TextoVariacion } from "@/components/panorama/TextoVariacion";
+import { largosRelativos } from "@/lib/geometria-dibujo";
+import { colorSerie } from "@/lib/eps-colores";
+import { textoCifra } from "@/lib/panorama-vista";
+import type { PosicionRanking } from "@/lib/tipos-api";
+
+interface Props {
+  readonly ranking: readonly PosicionRanking[];
+  readonly semestreBase: string;
+}
+
+export function GraficoRanking({ ranking, semestreBase }: Props): ReactElement {
+  const largos = largosRelativos(ranking.map((r) => r.tasa));
+  return (
+    <ol className="flex flex-col gap-4">
+      {ranking.map((r, i) => (
+        <li key={`${r.epsId}-${i}`} className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <span className="text-base font-medium text-gray-900">{`${r.posicion}. ${r.nombre}`}</span>
+            <span className="text-base font-semibold tabular-nums text-gray-900">{textoCifra(r.tasa, r.texto)}</span>
+          </div>
+          <BarraHorizontal largo={largos[i] ?? null} color={colorSerie(r.epsId)} />
+          <TextoVariacion variacion={r.variacion} semestreBase={semestreBase} />
+        </li>
+      ))}
+    </ol>
+  );
+}

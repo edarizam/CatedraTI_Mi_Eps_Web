@@ -9,7 +9,7 @@
 - [x] **001-base-front** (con José) · Depende de: prototipo
   Next.js con App Router, TypeScript estricto, Tailwind, ESLint, pnpm. Scripts `dev`, `build`, `lint`, `typecheck`, `gen:api`. Layout con encabezado ("Sobre el proyecto", "Mi reclamo"), aviso discreto cerrable y espacio para el botón del chat. Colores de EPS en `src/lib/eps-colores.ts`. Página `/` provisional. Verificación a 375 px y 1280 px.
 
-- [ ] **003-panorama-medellin** · Depende de: 002
+- [x] **003-panorama-medellin** · Depende de: 002
   Página `/` con el panorama de Medellín: título, resumen, indicadores, ranking, tendencia mensual, top 5 motivos, riesgo y selector de semestre. Primera pintura desde caché o respaldo. Estados cargando, vacío (`null` = "menos de 5") y error. Componentes pequeños (`TarjetaIndicador`, `GraficoRanking`, `GraficoTendencia`, `ListaMotivos`); librería de gráficos solo si el plan la nombra.
 
 - [ ] **004-comparacion-eps** · Depende de: 003

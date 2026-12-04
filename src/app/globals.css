@@ -10,9 +10,11 @@
   --color-eps-medellin: var(--eps-medellin);
 }
 
-:where(a, button):focus-visible {
+:where(a, button, select):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+:root { color-scheme: light; }
 
 html body { background-color: #FFFFFF; color: var(--color-gray-900); }

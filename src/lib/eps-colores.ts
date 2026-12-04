@@ -17,3 +17,11 @@ export type VariablesCssColores = Readonly<Record<`--eps-${IdColor}`, string>>;
 export function variablesCssColores(): VariablesCssColores {
   return Object.fromEntries(IDS_COLOR.map((id) => [`--eps-${id}`, COLORES_EPS[id]])) as VariablesCssColores;
 }
+
+export function esIdColor(id: string): id is IdColor {
+  return IDS_COLOR.some((c) => c === id);
+}
+
+export function colorSerie(id: string): string {
+  return esIdColor(id) ? COLORES_EPS[id] : COLORES_EPS.medellin;
+}
