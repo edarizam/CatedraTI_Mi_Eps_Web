@@ -32,10 +32,10 @@ export function EsqueletoResumen(): ReactElement {
   );
 }
 
-export function EsqueletoBloques(): ReactElement {
+export function EsqueletoBloques({ texto = "Cargando el panorama…" }: { readonly texto?: string }): ReactElement {
   return (
     <div aria-busy="true" className="flex flex-col gap-8">
-      <p className="sr-only">Cargando el panorama…</p>
+      <p className="sr-only">{texto}</p>
       <BloquesGrises />
     </div>
   );

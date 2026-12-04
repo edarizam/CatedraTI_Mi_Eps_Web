@@ -15,7 +15,7 @@
 - [x] **004-comparacion-eps** · Depende de: 003
   Selector de EPS: barra lateral en escritorio, panel inferior en celular, etiquetas con X, sin límite. Al cambiar la selección llama a `/panorama/comparacion?eps=…` y pinta con los mismos componentes del panorama. Sin selección vuelve a Medellín sin llamar al back. La selección vive en la URL (`?eps=savia,sura`) para poder compartirla. Deshabilitado con explicación mientras el back despierta.
 
-- [ ] **005-ficha-eps** · Depende de: 003
+- [x] **005-ficha-eps** · Depende de: 003
   Página `/eps/[epsId]`: frase resumen, tendencia, motivos generales y específicos, riesgo y botón "Comparar con otras". 404 amable si la EPS no existe. Enlaces a la ficha desde el ranking.
 
 ## Otras tareas

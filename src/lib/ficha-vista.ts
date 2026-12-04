@@ -1,0 +1,42 @@
+import { esObjeto } from "@/lib/cache-medellin";
+import type { IdEps } from "@/lib/catalogo-eps";
+import { listaSegura } from "@/lib/panorama-vista";
+import type { FichaEpsResponse, MotivoItem, MotivosSerie, RiesgoSerie, Serie } from "@/lib/tipos-api";
+
+export const TEXTO_CARGANDO_FICHA = "Cargando la ficha…";
+export const TEXTO_ESPERA_FICHA = "La ficha aparecerá cuando conectemos con los datos.";
+export const TEXTO_ERROR_FICHA = "No pudimos cargar la ficha.";
+export const TEXTO_COMPARAR = "Comparar con otras";
+
+export function rutaFicha(epsId: IdEps): string {
+  return `/eps/${epsId}`;
+}
+
+export function rutaComparar(epsId: IdEps): string {
+  return `/?eps=${epsId}`;
+}
+
+// Forma mínima que el front necesita para dibujar la ficha; no valida cifras.
+export function esFichaValida(valor: unknown): valor is FichaEpsResponse {
+  return (
+    esObjeto(valor) &&
+    esObjeto(valor.data) &&
+    esObjeto(valor.meta) &&
+    typeof valor.data.resumen === "string" &&
+    typeof valor.data.semestre === "string" &&
+    typeof valor.meta.datosHasta === "string"
+  );
+}
+
+export function seriesTendencia(ficha: FichaEpsResponse): readonly Serie[] {
+  const serie = ficha.data.serie;
+  return esObjeto(serie) && listaSegura(serie.puntos).length > 0 ? [serie] : [];
+}
+
+export function motivosComoSerie(ficha: FichaEpsResponse, motivos: readonly MotivoItem[] | null | undefined): readonly MotivosSerie[] {
+  return [{ serieId: ficha.data.epsId, etiqueta: ficha.data.nombre, motivos: [...listaSegura(motivos)] }];
+}
+
+export function riesgoComoSerie(ficha: FichaEpsResponse): readonly RiesgoSerie[] {
+  return [{ serieId: ficha.data.epsId, etiqueta: ficha.data.nombre, niveles: [...listaSegura(ficha.data.riesgo)] }];
+}

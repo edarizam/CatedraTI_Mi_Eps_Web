@@ -53,6 +53,23 @@ describe("GraficoRanking", () => {
     expect(container.querySelectorAll("[style]")).toHaveLength(0);
   });
 
+  it("enlaza a la ficha las EPS del catálogo (RF-18)", () => {
+    const { container } = render(createElement(GraficoRanking, { ranking: panoramaCompleto.data.ranking, semestreBase: "2025-S1" }));
+    expect(container.querySelectorAll("a")).toHaveLength(6);
+    expect(container.querySelector('a[href="/eps/savia"]')?.textContent).toBe("3. Savia Salud, ver ficha");
+  });
+
+  it("no enlaza un epsId fuera del catálogo (RF-18)", () => {
+    const { container } = render(
+      createElement(GraficoRanking, {
+        ranking: [{ epsId: "otra", nombre: "Otra", posicion: 1, tasa: 10, texto: "10,0", variacion: null, elegida: false }],
+        semestreBase: "S0",
+      }),
+    );
+    expect(container.querySelectorAll("a")).toHaveLength(0);
+    expect(container.textContent).toContain("1. Otra");
+  });
+
   it("muestra los elementos en el orden recibido", () => {
     const { container } = render(createElement(GraficoRanking, { ranking: panoramaCompleto.data.ranking, semestreBase: "2025-S1" }));
     const items = Array.from(container.querySelectorAll("li")).map((li) => li.textContent ?? "");
