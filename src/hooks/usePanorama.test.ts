@@ -212,7 +212,7 @@ describe("usePanorama: semestre elegido", () => {
     await avanzar(0);
     expect(result.current.fase).toBe("error");
     falloSemestre = null;
-    act(() => result.current.reintentarSemestre());
+    act(() => result.current.reintentarPeticion());
     await avanzar(0);
     expect(urlsSemestre()).toEqual([`${BASE}/panorama/medellin?semestre=2025-S1`, `${BASE}/panorama/medellin?semestre=2025-S1`]);
     expect(result.current.fase).toBe("cargando");

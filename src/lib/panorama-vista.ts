@@ -43,3 +43,20 @@ export function listaSegura<T>(valor: readonly T[] | null | undefined): readonly
 export function nombreNivel(nivel: string): string {
   return NOMBRES_NIVEL[nivel] ?? nivel;
 }
+
+export const TITULO_COMPARACION = "Comparación de EPS";
+export const TEXTO_AYUDA_SIN_SELECCION = "Podrás comparar EPS cuando conectemos con los datos.";
+export const TEXTO_AYUDA_CON_SELECCION = "La comparación aparecerá cuando conectemos con los datos.";
+export const TEXTO_ERROR_COMPARACION = "No pudimos cargar la comparación.";
+export const CLASE_BOTON_DESHABILITABLE = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-400 bg-white px-4 text-base font-medium text-gray-900 hover:bg-gray-100 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-700";
+
+export type FaseAnuncioComparacion = "cargando" | "lista" | "error";
+export interface AnuncioComparacion {
+  readonly clave: string;
+  readonly fase: FaseAnuncioComparacion;
+}
+export const TEXTOS_ANUNCIO_COMPARACION: Readonly<Record<FaseAnuncioComparacion, string>> = {
+  cargando: "Cargando comparación",
+  lista: "Comparación lista",
+  error: "No pudimos cargar la comparación",
+};

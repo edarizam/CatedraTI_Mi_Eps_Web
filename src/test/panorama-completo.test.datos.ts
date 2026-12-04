@@ -72,3 +72,17 @@ export function variantePanorama(cambios: { semestre: string; datosHasta?: strin
     meta: { ...panoramaCompleto.meta, datosHasta: cambios.datosHasta ?? panoramaCompleto.meta.datosHasta },
   };
 }
+
+export function panoramaComparacion(cambios: { eps: string[]; titulo: string; semestre?: string }): PanoramaResponse {
+  const semestre = cambios.semestre ?? panoramaCompleto.data.semestre;
+  return {
+    data: {
+      ...panoramaCompleto.data,
+      alcance: { tipo: "comparacion", eps: cambios.eps },
+      titulo: cambios.titulo,
+      resumen: `Prueba: comparación en ${semestre}.`,
+      semestre,
+    },
+    meta: panoramaCompleto.meta,
+  };
+}

@@ -12,7 +12,7 @@
 - [x] **003-panorama-medellin** · Depende de: 002
   Página `/` con el panorama de Medellín: título, resumen, indicadores, ranking, tendencia mensual, top 5 motivos, riesgo y selector de semestre. Primera pintura desde caché o respaldo. Estados cargando, vacío (`null` = "menos de 5") y error. Componentes pequeños (`TarjetaIndicador`, `GraficoRanking`, `GraficoTendencia`, `ListaMotivos`); librería de gráficos solo si el plan la nombra.
 
-- [ ] **004-comparacion-eps** · Depende de: 003
+- [x] **004-comparacion-eps** · Depende de: 003
   Selector de EPS: barra lateral en escritorio, panel inferior en celular, etiquetas con X, sin límite. Al cambiar la selección llama a `/panorama/comparacion?eps=…` y pinta con los mismos componentes del panorama. Sin selección vuelve a Medellín sin llamar al back. La selección vive en la URL (`?eps=savia,sura`) para poder compartirla. Deshabilitado con explicación mientras el back despierta.
 
 - [ ] **005-ficha-eps** · Depende de: 003

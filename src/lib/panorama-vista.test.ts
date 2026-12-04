@@ -1,5 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { esCopiaEjemplo, lineaFuente, listaSegura, nombreNivel, TENDENCIAS, TEXTOS_ANUNCIO, textoCifra } from "@/lib/panorama-vista";
+import {
+  CLASE_BOTON_DESHABILITABLE,
+  esCopiaEjemplo,
+  lineaFuente,
+  listaSegura,
+  nombreNivel,
+  TENDENCIAS,
+  TEXTO_AYUDA_CON_SELECCION,
+  TEXTO_AYUDA_SIN_SELECCION,
+  TEXTO_ERROR_COMPARACION,
+  TEXTOS_ANUNCIO,
+  TEXTOS_ANUNCIO_COMPARACION,
+  TITULO_COMPARACION,
+  textoCifra,
+} from "@/lib/panorama-vista";
 import { respaldoMedellin } from "@/lib/respaldo/medellin";
 import { panoramaCompleto } from "@/test/panorama-completo.test.datos";
 
@@ -29,5 +43,18 @@ describe("panorama-vista", () => {
   it("textos fijos de tendencia y de estado", () => {
     expect(TENDENCIAS.estable.lector).toBe("se mantiene");
     expect(TEXTOS_ANUNCIO["sin-conexion"]).toBe("No pudimos conectar");
+  });
+  it("textos fijos de la comparación", () => {
+    expect(TITULO_COMPARACION).toBe("Comparación de EPS");
+    expect(TEXTO_AYUDA_SIN_SELECCION).toBe("Podrás comparar EPS cuando conectemos con los datos.");
+    expect(TEXTO_AYUDA_CON_SELECCION).toBe("La comparación aparecerá cuando conectemos con los datos.");
+    expect(TEXTO_ERROR_COMPARACION).toBe("No pudimos cargar la comparación.");
+    expect(TEXTOS_ANUNCIO_COMPARACION).toEqual({
+      cargando: "Cargando comparación",
+      lista: "Comparación lista",
+      error: "No pudimos cargar la comparación",
+    });
+    expect(CLASE_BOTON_DESHABILITABLE).toContain("disabled:cursor-not-allowed");
+    expect(CLASE_BOTON_DESHABILITABLE).toContain("min-h-11");
   });
 });
