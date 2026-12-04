@@ -37,26 +37,46 @@ function consultaSemestre(semestre?: string): ReadonlyArray<readonly [string, st
   return semestre === undefined ? [] : [["semestre", encodeURIComponent(semestre)]];
 }
 
+async function ejecutar(url: string, init: RequestInit): Promise<{ respuesta: Response; texto: string }> {
+  const respuesta = await fetch(url, init);
+  const texto = await respuesta.text();
+  return { respuesta, texto };
+}
+
 async function pedir<T>(op: OpcionesPeticion): Promise<ResultadoApi<T>> {
   const base = leerUrlBase();
   if (base === null) return { ok: false, error: { tipo: "sin-configuracion" } };
+  if (op.signal?.aborted === true) return { ok: false, error: { tipo: "cancelada" } };
   const url = construirUrl(base, op.ruta, op.consulta);
 
-  const init: RequestInit = { method: op.metodo, signal: op.signal };
+  const controlador = new AbortController();
+  let agotado = false;
+  const temporizador = setTimeout(() => {
+    agotado = true;
+    controlador.abort();
+  }, op.limiteMs);
+  const alAbortar = () => controlador.abort();
+  op.signal?.addEventListener("abort", alAbortar, { once: true });
+
+  const init: RequestInit = { method: op.metodo, signal: controlador.signal };
   if (op.metodo === "POST") {
     init.headers = { "Content-Type": "application/json" };
     init.body = op.cuerpo;
   }
   if (op.sinCache === true) init.cache = "no-store";
 
-  let respuesta: Response;
-  let texto: string;
+  let resultado: { respuesta: Response; texto: string };
   try {
-    respuesta = await fetch(url, init);
-    texto = await respuesta.text();
+    resultado = await ejecutar(url, init);
   } catch {
+    if (op.signal?.aborted) return { ok: false, error: { tipo: "cancelada" } };
+    if (agotado) return { ok: false, error: { tipo: "tiempo-agotado" } };
     return { ok: false, error: { tipo: "sin-red" } };
+  } finally {
+    clearTimeout(temporizador);
+    op.signal?.removeEventListener("abort", alAbortar);
   }
+  const { respuesta, texto } = resultado;
 
   if (!respuesta.ok) {
     let problema: ProblemaDto | null = null;

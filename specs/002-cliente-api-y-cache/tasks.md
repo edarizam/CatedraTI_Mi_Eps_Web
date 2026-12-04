@@ -10,6 +10,7 @@ Reglas para todas las tareas:
 - Sin `any`, sin `as` (salvo `as const`), sin `@ts-ignore` ni `@ts-expect-error`.
 - Las palabras `fetch(`, `localStorage` y `process.env` solo pueden aparecer, incluso en comentarios, en los archivos donde el plan las pone: `api-client.ts`, `cache-medellin.ts` y los `*.test.ts`.
 - Si algo no coincide con lo escrito aquí, responde `BLOQUEADO:` con el motivo y no improvises.
+- Desde T4, `pnpm test` corre sin `NODE_OPTIONS`. El almacenamiento de jsdom lo repone `vitest.preparar-jsdom.ts` (plan, sección 3.10). No lo cambies ni agregues ramas de prueba en `src/`. Si en T5, T6 u T8 `localStorage` vuelve a fallar en el entorno jsdom, responde `BLOQUEADO:` con la salida medida.
 - T2 depende de la pregunta Q1 del plan. Si el orquestador no la ha confirmado, T2 usa la opción recomendada, que es la que está escrita.
 
 ## Bloques de código comunes
@@ -197,10 +198,15 @@ Para leer el estado en las pruebas del hook se usa `const { result } = renderHoo
   - Comando: `pnpm lint && pnpm typecheck && pnpm build && pnpm test`
   - Hecho cuando: el comando sale con 0, las 12 pruebas están en verde y `api-client.ts` no tiene `console.`.
 
-- [ ] **T4. Cliente de API: tiempo límite, cancelación y chat sin rastros.** RF-12, RF-13, RF-17, RF-18
+- [x] **T4. Cliente de API: tiempo límite, cancelación y chat sin rastros.** RF-12, RF-13, RF-17, RF-18
   - Skills: `sdd`, `ui-mi-eps`.
-  - Archivos: crear `<raiz>/src/lib/api-client.tiempo.test.ts`; modificar `<raiz>/src/lib/api-client.ts`.
+  - Archivos: crear `<raiz>/vitest.preparar-jsdom.ts` y `<raiz>/src/lib/api-client.tiempo.test.ts`; modificar `<raiz>/vitest.config.mts` y `<raiz>/src/lib/api-client.ts`.
+  - Enmienda: con Node 25 el `localStorage` global de Node tapa al de jsdom (plan, sección 3.10). No uses `NODE_OPTIONS` ni `--no-experimental-webstorage` en ningún script ni comando. El código de `src/` no lleva ramas especiales para pruebas: sigue usando `localStorage` y `window.localStorage` tal cual.
   - Pasos:
+    0. Preparación de jsdom, antes de las pruebas:
+       - a. Crea `<raiz>/vitest.preparar-jsdom.ts` con el contenido exacto del plan, sección 3.10.
+       - b. En `<raiz>/vitest.config.mts`, dentro de `test` y después de `include: ["src/**/*.test.ts"],`, agrega la línea `setupFiles: ["./vitest.preparar-jsdom.ts"],`. No cambies nada más.
+       - c. Corre `node --version` y anota la salida en el informe.
     1. Crea `src/lib/api-client.tiempo.test.ts` con el bloque A. Agrega al `beforeEach` del bloque, al final, `vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });`. Pruebas en `describe("api-client: tiempo y cancelación", …)`:
        - `it("corta un GET a los 10 s con tiempo-agotado")`:
          - Preparación: `fetchFalso.mockImplementation(nuncaResponde)`, `let resultado: unknown = "pendiente"` y `void obtenerSalud().then((r) => { resultado = r; })`.
@@ -227,11 +233,15 @@ Para leer el estado en las pruebas del hook se usa `const { result } = renderHoo
            3. Con `mockImplementationOnce(async () => { throw new TypeError("Failed to fetch"); })`.
          - Esperado: ningún espía de consola llamado, `escritura` sin llamadas, `localStorage.length === 0` y `sessionStorage.length === 0`. Esta prueba puede pasar desde el principio; las demás deben fallar antes del paso 2.
     2. Reemplaza `pedir` en `api-client.ts` por la versión final del plan, sección 4.1: comprobación previa de `aborted`, `AbortController` propio, `setTimeout` con `op.limiteMs`, escucha de `abort` con `{ once: true }`, función interna `ejecutar`, `finally` que limpia, y en el `catch` el orden `cancelada` → `tiempo-agotado` → `sin-red`. `enviarChat` usa `LIMITE_CHAT_MS` y las demás `LIMITE_GET_MS`.
-  - Pruebas: las 6 de arriba y las 12 de T3 en verde.
+  - Pruebas: las 6 de arriba y las 12 de T3 en verde con `pnpm test` a secas, sin variables de entorno extra. La prueba de RF-18 se queda como está, con `localStorage.length === 0` y `sessionStorage.length === 0`.
+  - Si la prueba de RF-18 sigue fallando por el almacenamiento (por ejemplo, `localStorage.length` da `undefined`) o aparece `Cannot redefine property`, responde `BLOQUEADO:` con lo medido, sin probar otras soluciones:
+    - La salida de `node --version`.
+    - La salida de `pnpm test`.
+    - El resultado de agregar temporalmente `console.log(typeof Reflect.get(globalThis, "jsdom"), localStorage.length);` como primera línea de esa prueba. Quítalo después.
   - Comando: `pnpm lint && pnpm typecheck && pnpm build && pnpm test`
-  - Hecho cuando: el comando sale con 0 y `git grep -n --untracked "AbortSignal.timeout\|AbortSignal.any" -- src` no da resultados.
+  - Hecho cuando: el comando sale con 0 sin `NODE_OPTIONS`, `git grep -n --untracked "AbortSignal.timeout\|AbortSignal.any" -- src` no da resultados, y `git grep -n --untracked "localStorage" -- src ':!*.test.*'` no da resultados todavía (`cache-medellin.ts` llega en T5).
 
-- [ ] **T5. Copia de Medellín en el navegador.** RF-21, RF-23 a RF-28, RNF-3
+- [x] **T5. Copia de Medellín en el navegador.** RF-21, RF-23 a RF-28, RNF-3
   - Skills: `sdd`, `ui-mi-eps`.
   - Archivos: crear `<raiz>/src/lib/cache-medellin.test.ts`, `<raiz>/src/lib/cache-medellin.servidor.test.ts` y `<raiz>/src/lib/cache-medellin.ts`.
   - Pasos:
@@ -260,7 +270,7 @@ Para leer el estado en las pruebas del hook se usa `const { result } = renderHoo
   - Comando: `pnpm lint && pnpm typecheck && pnpm build && pnpm test`
   - Hecho cuando: el comando sale con 0 y `git grep -n --untracked "localStorage" -- src ':!*.test.*'` solo da líneas de `src/lib/cache-medellin.ts`.
 
-- [ ] **T6. Almacén y hook `useEstadoBack`: arranque, contador y `listo`.** RF-28 a RF-36
+- [x] **T6. Almacén y hook `useEstadoBack`: arranque, contador y `listo`.** RF-28 a RF-36
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: crear `<raiz>/src/hooks/useEstadoBack.arranque.test.ts`, `<raiz>/src/hooks/useEstadoBack.servidor.test.ts`, `<raiz>/src/lib/estado-back.ts` y `<raiz>/src/hooks/useEstadoBack.ts`.
   - Pasos:
@@ -327,7 +337,7 @@ Para leer el estado en las pruebas del hook se usa `const { result } = renderHoo
   - Comando: `pnpm lint && pnpm typecheck && pnpm build && pnpm test`
   - Hecho cuando: el comando sale con 0 y ni `estado-back.ts` ni `useEstadoBack.ts` contienen `fetch(`, `localStorage`, `process.env` ni `"use client"`.
 
-- [ ] **T7. Ventana de conexión: reintentos, vencimiento y `reintentar`.** RF-35, RF-37 a RF-40
+- [x] **T7. Ventana de conexión: reintentos, vencimiento y `reintentar`.** RF-35, RF-37 a RF-40
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: crear `<raiz>/src/hooks/useEstadoBack.ventana.test.ts`; modificar `<raiz>/src/lib/estado-back.ts`.
   - Pasos:
@@ -361,7 +371,7 @@ Para leer el estado en las pruebas del hook se usa `const { result } = renderHoo
   - Comando: `pnpm lint && pnpm typecheck && pnpm build && pnpm test`
   - Hecho cuando: el comando sale con 0.
 
-- [ ] **T8. Actualización de la copia de Medellín.** RF-20, RF-25 a RF-27, RF-41 a RF-43
+- [x] **T8. Actualización de la copia de Medellín.** RF-20, RF-25 a RF-27, RF-41 a RF-43
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: crear `<raiz>/src/hooks/useEstadoBack.actualizacion.test.ts`; modificar `<raiz>/src/lib/estado-back.ts`.
   - Pasos:
@@ -393,7 +403,7 @@ Para leer el estado en las pruebas del hook se usa `const { result } = renderHoo
   - Comando: `pnpm lint && pnpm typecheck && pnpm build && pnpm test`
   - Hecho cuando: el comando sale con 0.
 
-- [ ] **T9. Verificación final.** RF-1 a RF-43, RNF-1 a RNF-9
+- [x] **T9. Verificación final.** RF-1 a RF-43, RNF-1 a RNF-9
   - Skills: `sdd`, `ui-mi-eps`.
   - Archivos: ninguno. Si algo falla, no corrijas aquí: responde `BLOQUEADO:` con la comprobación que falló.
   - Pasos y pruebas:

@@ -1,0 +1,127 @@
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useEstadoBack } from "@/hooks/useEstadoBack";
+import { reiniciarParaPruebas } from "@/lib/estado-back";
+import { respaldoMedellin } from "@/lib/respaldo/medellin";
+import type { PanoramaResponse } from "@/lib/tipos-api";
+
+const BASE = "https://x/api/v1";
+const CLAVE = "mieps:medellin";
+const COPIA_2026_06: PanoramaResponse = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-06" } };
+const fetchFalso = vi.fn<typeof fetch>();
+
+function respuestaJson(cuerpo: unknown, estado = 200): Response {
+  return new Response(JSON.stringify(cuerpo), { status: estado, headers: { "Content-Type": "application/json" } });
+}
+function salud(datosHasta: string): Response {
+  return respuestaJson({ data: { estado: "ok", datosHasta }, meta: { datosHasta } });
+}
+function nuncaResponde(_url: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  return new Promise((_resolver, rechazar) => {
+    init?.signal?.addEventListener("abort", () => rechazar(new DOMException("Abortada", "AbortError")));
+  });
+}
+function urlPedida(indice: number): string {
+  return String(fetchFalso.mock.calls[indice]?.[0]);
+}
+function initPedido(indice: number): RequestInit | undefined {
+  return fetchFalso.mock.calls[indice]?.[1];
+}
+async function avanzar(ms: number): Promise<void> {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+    for (let i = 0; i < 5; i += 1) await vi.advanceTimersByTimeAsync(0);
+  });
+}
+function enrutar(respuestaSalud: () => Response, respuestaPanorama: () => Response): void {
+  fetchFalso.mockImplementation(async (url) => (String(url).endsWith("/salud") ? respuestaSalud() : respuestaPanorama()));
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date", "performance"] });
+  vi.stubEnv("NEXT_PUBLIC_API_URL", BASE);
+  fetchFalso.mockReset();
+  fetchFalso.mockImplementation(nuncaResponde);
+  vi.stubGlobal("fetch", fetchFalso);
+  localStorage.clear();
+});
+afterEach(() => {
+  cleanup();
+  reiniciarParaPruebas();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.useRealTimers();
+  localStorage.clear();
+});
+
+describe("useEstadoBack: actualización", () => {
+  it("con datosHasta distinto pide el panorama sin caché, lo guarda y lo entrega", async () => {
+    enrutar(() => salud("2026-06"), () => respuestaJson(COPIA_2026_06));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(fetchFalso).toHaveBeenCalledTimes(2);
+    expect(urlPedida(1)).toBe("https://x/api/v1/panorama/medellin");
+    expect(initPedido(1)?.cache).toBe("no-store");
+    expect(result.current.estado).toBe("listo");
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+    expect(localStorage.getItem(CLAVE)).toBe(JSON.stringify(COPIA_2026_06));
+    expect(Object.keys(localStorage)).toEqual(["mieps:medellin"]);
+  });
+
+  it("trata un /salud sin datosHasta de texto como distinto", async () => {
+    enrutar(() => respuestaJson({ data: { estado: "ok" }, meta: { datosHasta: "x" } }), () => respuestaJson(COPIA_2026_06));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(result.current.estado).toBe("listo");
+    expect(fetchFalso).toHaveBeenCalledTimes(2);
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+  });
+
+  it("con datosHasta igual no pide el panorama", async () => {
+    localStorage.setItem(CLAVE, JSON.stringify(COPIA_2026_06));
+    enrutar(() => salud("2026-06"), () => respuestaJson(COPIA_2026_06));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(fetchFalso).toHaveBeenCalledTimes(1);
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+  });
+
+  it("si la actualización falla conserva la copia y sigue en listo", async () => {
+    enrutar(() => salud("2026-06"), () => new Response(null, { status: 500 }));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(fetchFalso).toHaveBeenCalledTimes(2);
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("ejemplo");
+    expect(localStorage.getItem(CLAVE)).toBeNull();
+    expect(result.current.estado).toBe("listo");
+  });
+
+  it("no guarda una actualización con forma inválida", async () => {
+    enrutar(() => salud("2026-06"), () => respuestaJson({ data: {} }));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("ejemplo");
+    expect(localStorage.getItem(CLAVE)).toBeNull();
+  });
+
+  it("si guardar falla usa igual la copia nueva", async () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Lleno", "QuotaExceededError");
+    });
+    enrutar(() => salud("2026-06"), () => respuestaJson(COPIA_2026_06));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+    expect(result.current.estado).toBe("listo");
+  });
+
+  it("los componentes ya montados reciben la copia nueva", async () => {
+    enrutar(() => salud("2026-06"), () => respuestaJson(COPIA_2026_06));
+    const a = renderHook(() => useEstadoBack());
+    const b = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(a.result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+    expect(b.result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+  });
+});

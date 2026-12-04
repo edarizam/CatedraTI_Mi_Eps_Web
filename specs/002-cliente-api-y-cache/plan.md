@@ -18,7 +18,8 @@ El estado del back vive en un almacén de módulo (`src/lib/estado-back.ts`) le�
 | `eslint.config.mjs` | modifica (T1) | Ignorar el archivo generado `src/lib/api-types.ts` | RF-4 |
 | `src/lib/tipos-api.ts` | crea (T1) | Alias de los 7 esquemas que usa el front | RF-5 |
 | `package.json`, `pnpm-lock.yaml` | modifica (T2) | 4 dependencias de desarrollo exactas y el script `test` | RNF-6, RNF-7 |
-| `vitest.config.mts` | crea (T2) | Entorno jsdom, alias `@/` e inclusión de pruebas | RNF-6 |
+| `vitest.config.mts` | crea (T2) y modifica (T4) | Entorno jsdom, alias `@/`, inclusión de pruebas y archivo de preparación | RNF-6 |
+| `vitest.preparar-jsdom.ts` | crea (T4) | En el entorno jsdom, devolver a `globalThis` el `localStorage`, el `sessionStorage` y el `Storage` de jsdom (sección 3.10). En el entorno node no hace nada. | RNF-6 (permite probar RF-18, RF-23 a RF-27 y RF-41 a RF-43) |
 | `src/lib/respaldo/medellin.ts` | crea (T2) | Copia de Medellín de ejemplo incluida en el build | RF-19 (build), RF-21, RF-22 |
 | `src/lib/respaldo/medellin.test.ts` | crea (T2) | Pruebas del respaldo | RF-21, RF-22 |
 | `src/lib/api-client.ts` | crea (T3) y modifica (T4) | Único `fetch`: URLs, límites, cancelación y errores tipados | RF-6 a RF-18, RF-20, RNF-2, RNF-4 |
@@ -210,6 +211,8 @@ export default defineConfig({
 });
 ```
 
+T4 agrega una línea a ese archivo (sección 3.10). Dentro de `test`, después de `include`, va `setupFiles: ["./vitest.preparar-jsdom.ts"],`. No cambia nada más.
+
 ### 3.6 `src/lib/respaldo/medellin.ts` (contenido exacto)
 
 Va con anotación de tipo y no como `.json`. Así TypeScript da a cada literal (`"sube"`, `"medellin"`) el tipo del contrato y `pnpm typecheck` falla si algo no cumple `PanoramaResponse`, sin `as` (RF-21). Para cambiarlo por datos reales se pega la respuesta real después de `=` y se conserva la anotación.
@@ -351,6 +354,46 @@ export function useEstadoBack(): ValorEstadoBack;
 //   useEffect(() => { iniciarSecuencia(); }, []);
 //   return { estado: instantanea.estado, contador: instantanea.contador, reintentar, copiaMedellin: instantanea.copiaMedellin };
 ```
+
+### 3.10 `vitest.preparar-jsdom.ts` (enmienda de T4)
+
+**Problema medido en T4:** con Node 25.2.1, el `localStorage` global experimental de Node (Web Storage, activo por defecto desde Node 22+/25) tapa al de jsdom en Vitest. `localStorage.length` da `undefined`, lo que rompe toda prueba que use almacenamiento: RF-18 en T4 y, después, T5, T6 y T8. La bandera `--no-experimental-webstorage` lo arregla, pero no existe en Node 20 (`engines` es `>=20.9.0`), así que **no** se pone en el script `test` ni en `NODE_OPTIONS`.
+
+**Solución:** un archivo de preparación de Vitest que, solo en el entorno jsdom, toma `localStorage`, `sessionStorage` y `Storage` de la ventana de jsdom y los define en `globalThis` con `Object.defineProperty` (`configurable`, `writable` y `enumerable` en `true`).
+- Funciona igual en Node 20 a 25: si Node no trae almacenamiento propio, vuelve a definir el mismo objeto de jsdom.
+- Incluye `Storage` para que `vi.spyOn(Storage.prototype, …)` espíe la clase de jsdom y no la de Node.
+- La instancia de jsdom se lee del global `jsdom` que crea el entorno jsdom de Vitest. En el entorno node no existe, así que el archivo no hace nada; en las pruebas `.servidor.` el servidor sigue sin almacenamiento propio (RF-28, RF-30) y esas pruebas lo simulan con `vi.stubGlobal`.
+- Va en la raíz del repositorio y no en `src/`. Así no altera las búsquedas de RNF-3 (`git grep "localStorage" -- src ':!*.test.*'`), y `tsconfig.json` igual lo revisa.
+
+**El código bajo prueba no cambia:** `cache-medellin.ts` sigue usando `window.localStorage` sin ramas ni detecciones especiales para pruebas. Ningún archivo de `src/` importa este archivo.
+
+Contenido exacto:
+
+```ts
+// Preparación de Vitest (spec 002, enmienda de T4).
+// Node 22+ trae un almacenamiento web global propio que, en Vitest, tapa al de jsdom.
+// En el entorno jsdom se reponen en globalThis los objetos de la ventana de jsdom.
+// En el entorno node no existe el global `jsdom` y este archivo no hace nada.
+const NOMBRES = ["localStorage", "sessionStorage", "Storage"] as const;
+
+const instancia: unknown = Reflect.get(globalThis, "jsdom");
+
+if (typeof instancia === "object" && instancia !== null && "window" in instancia) {
+  const ventana: unknown = instancia.window;
+  if (typeof ventana === "object" && ventana !== null) {
+    for (const nombre of NOMBRES) {
+      const valor: unknown = Reflect.get(ventana, nombre);
+      if (valor !== undefined) {
+        Object.defineProperty(globalThis, nombre, { value: valor, configurable: true, writable: true, enumerable: true });
+      }
+    }
+  }
+}
+
+export {};
+```
+
+`export {};` hace falta porque `tsconfig.json` usa `isolatedModules` y un archivo sin `import` ni `export` se trata como script global.
 
 ## 4. Algoritmos
 
@@ -522,6 +565,7 @@ El orden de los temporizadores a los 90 000 ms es seguro: el de la ventana se cr
 | `gen:api` escribe en la cabecera el origen relativo (`contrato/openapi.provisional.json`). | Dejar la ruta absoluta: cambia en cada máquina (incumple RF-4 entre computadores) y expone el usuario del sistema en el repositorio. |
 | ESLint ignora `src/lib/api-types.ts`. | Lintear el archivo generado: una regla nueva podría romper `pnpm lint` por código que no se edita a mano. |
 | Pruebas con temporizadores falsos explícitos: `vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date", "performance"] })`. | Los valores por defecto: cambian entre versiones de Vitest y podrían no incluir `performance`. |
+| (Enmienda de T4) Archivo de preparación `vitest.preparar-jsdom.ts`, que en el entorno jsdom devuelve a `globalThis` el `localStorage`, el `sessionStorage` y el `Storage` de jsdom (sección 3.10). | `NODE_OPTIONS=--no-experimental-webstorage` en el script `test`: la bandera no existe en Node 20 y el script fallaría. `environmentOptions` o `happy-dom`: no resuelven que Node tape el global, o agregan una dependencia. Una rama "si estamos en pruebas" en `cache-medellin.ts`: el código de producción no debe saber que lo prueban. Ponerlo en `src/test/`: rompería la búsqueda de RNF-3 que fija la spec. |
 | `cleanup()` explícito en `afterEach`. | Confiar en la limpieza automática de Testing Library: solo se registra con `globals: true`, que no se usa. |
 
 **Dependencias nuevas** (solo de desarrollo, versión exacta): `vitest@3.2.4`, `jsdom@26.1.0`, `@testing-library/react@16.3.0` y `@testing-library/dom@10.4.0`. No hay más.
@@ -558,6 +602,7 @@ Las tareas fijan cada caso con su entrada y salida. Resumen por RF:
 | `Response`, `Headers` o `DOMException` no existen en el entorno jsdom | `ReferenceError` en las pruebas | `BLOQUEADO` |
 | `mockResolvedValue` reutiliza el mismo `Response` y la segunda lectura del cuerpo falla | Un caso da `sin-red` cuando se esperaba otra cosa | Las tareas usan siempre `mockImplementation(async () => respuestaJson(…))`, que crea un `Response` nuevo por llamada |
 | `next build` revisa los tipos de las pruebas y de `vitest.config.mts` (los incluye `tsconfig.json`) | Error de tipos en `pnpm build` | Se corrige en la misma tarea, sin `any`, sin `as` y sin `@ts-ignore`; si no se puede, `BLOQUEADO` |
+| (Enmienda de T4) La preparación no repone el almacenamiento de jsdom en el entorno real: Vitest no expone el global `jsdom`, `Object.defineProperty` lanza porque Node define `localStorage` como no configurable, o `localStorage.length` sigue en `undefined` | La prueba de RF-18 falla sin `NODE_OPTIONS`, o aparece un `TypeError: Cannot redefine property` | `BLOQUEADO` con lo medido: `node --version`, salida de `pnpm test` y el resultado de agregar temporalmente `console.log(typeof Reflect.get(globalThis, "jsdom"), localStorage.length)` al principio de la prueba de RF-18, quitándolo después. No probar otras soluciones por cuenta propia. |
 | Hay un `.env*` local con `NEXT_PUBLIC_API_URL` que Next carga en el build | Nada visible: el build no hace peticiones porque ningún componente usa el hook en esta spec | No leer ni listar el contenido de `.env*`; RF-19 se prueba con `env -u NEXT_PUBLIC_API_URL` |
 
 ## 8. Skills para el implementador
