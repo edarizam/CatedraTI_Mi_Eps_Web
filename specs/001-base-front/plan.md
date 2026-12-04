@@ -20,7 +20,7 @@ Los colores viven solo en `src/lib/eps-colores.ts` y llegan a Tailwind como vari
 | `eslint.config.mjs` | crea (de la plantilla, sin cambios) | Reglas `eslint-config-next` | RF-3 |
 | `src/app/favicon.ico` | crea (de la plantilla, sin cambios) | Evitar el 404 del favicon en consola | RNF-5 |
 | `src/lib/eps-colores.ts` | crea | Fuente única de los 7 colores y sus variables CSS | RF-8, RF-9, RF-10 |
-| `src/app/globals.css` | reemplaza | Importar Tailwind, mapear variables a clases `eps-*` y regla de foco | RF-9, RF-24 |
+| `src/app/globals.css` | reemplaza (T2) y modifica (T10) | Importar Tailwind, mapear variables a clases `eps-*`, regla de foco y colores fijos del `body` sin capas | RF-9, RF-23, RF-24, RF-28, RNF-4 |
 | `src/app/layout.tsx` | reemplaza | Marco común: `lang`, variables de color, encabezado, aviso, `main` y espaciador | RF-9, RF-11, RF-12, RF-23 |
 | `src/components/Encabezado.tsx` | crea | Nombre del sitio y enlace "Sobre el proyecto" | RF-13, RF-14, RF-15, RF-25 |
 | `src/components/AvisoDiscreto.tsx` | crea | Aviso con texto fijo y botón "Cerrar aviso" (estado en memoria) | RF-16, RF-17, RF-18, RF-25 |
@@ -79,6 +79,10 @@ export default function Sobre(): ReactElement;
 1. `@import "tailwindcss";`
 2. Un bloque `@theme inline { … }` con 7 líneas `--color-eps-<id>: var(--eps-<id>);` (una por cada `IdColor`, en el orden de `IDS_COLOR`). Así existen las clases `bg-eps-savia`, `text-eps-sura`, etc. para las specs 003 y 004, sin hexadecimales en el CSS.
 3. Regla de foco: `:where(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }`
+4. (Cambio C-1, tarea T10) Al final del archivo, fuera de cualquier `@layer` y de cualquier `@media`: `html body { background-color: #FFFFFF; color: var(--color-gray-900); }`
+   - Va sin capas porque el CSS de la 404 de Next.js (`@media (prefers-color-scheme:dark){body{color:#fff;background:#000}}`) tampoco tiene capas y le gana a cualquier utilidad de Tailwind, que sí está en capas.
+   - Usa el selector `html body` (especificidad 0,0,2), mayor que el `body` (0,0,1) de Next.js, porque el `<style>` de la 404 puede cargarse después de `globals.css` y, con la misma especificidad, ganaría el último.
+   - `var(--color-gray-900)` es el mismo valor que `text-gray-900` del `<body>`, así que el texto no cambia en modo claro.
 
 Nada más: sin modo oscuro, sin `font-family` (Tailwind ya usa la fuente del sistema) y sin variables de Geist.
 
@@ -156,6 +160,7 @@ stdout "gen:api: escrito " + SALIDA + " desde " + origen
 | El muestrario usa `style={{ backgroundColor: COLORES_EPS[id] }}`. | Clases dinámicas `bg-eps-${id}`: Tailwind no las detecta y habría que listar las 7 clases a mano. |
 | Fuente del sistema (la `font-sans` por defecto de Tailwind) y se quita Geist de la plantilla. | `next/font/google` con Geist: descarga la fuente al construir y adelanta una decisión visual que es del prototipo (S-1). |
 | Sin modo oscuro. | Mantener el `prefers-color-scheme` de la plantilla contradice "fondo claro" (RNF-6) y el fondo `#FFFFFF`. |
+| (C-1) Fijar el fondo y el texto del `body` con la regla sin capas `html body { … }` de `globals.css`, para que gane al CSS de modo oscuro de la 404 de Next.js (RF-28). | Reemplazar la 404 por una `not-found.tsx` propia: contradice H-5. Poner `!important` en las utilidades de Tailwind: afecta a todo y complica la 003 y la 004. `color-scheme: light` en `<html>`: no anula el `@media` de Next.js. |
 | `typecheck` = `next typegen && tsc --noEmit`. | Solo `tsc --noEmit`: `next-env.d.ts` está ignorado en git y no existe en un clon limpio, así que fallaría. |
 | Foco con una regla global `:where(a, button):focus-visible` y `currentColor`. | Clases `focus-visible:` en cada elemento: se repiten y se olvidan en componentes futuros. |
 | El estado del aviso vive en `useState` dentro de `AvisoDiscreto`, montado en el layout raíz, que no se desmonta al navegar (decisión H-2). | Context o `sessionStorage`: no hacen falta, y la spec prohíbe guardar en el navegador. |
@@ -174,7 +179,7 @@ No hay librería de pruebas. Cada RF se comprueba así:
 | RF-1, RNF-2 | `rm -rf node_modules .next && pnpm install --frozen-lockfile` | Sale con 0. `ls package-lock.json yarn.lock` dice que no existen. |
 | RF-2 | `pnpm dev` y abrir `http://localhost:3000/` | Se ven el encabezado y el aviso |
 | RF-3, RF-4, RF-5 | `pnpm lint && pnpm typecheck && pnpm build` | Sale con 0 |
-| RF-6 | `OPENAPI_PATH=<tmp>/openapi.json pnpm gen:api`, con el archivo mínimo `{"openapi":"3.1.0","info":{"title":"prueba","version":"1"},"paths":{}}` | Sale con 0. `src/lib/api-types.ts` empieza con `// Generado por pnpm gen:api desde` y contiene `export interface paths` (luego se borra). |
+| RF-6 | `OPENAPI_PATH=<tmp>/openapi.json pnpm gen:api`, con el archivo mínimo de una ruta `{"openapi":"3.1.0","info":{"title":"prueba","version":"1"},"paths":{"/x":{"get":{"responses":{"200":{"description":"ok"}}}}}}`. Con `"paths":{}`, openapi-typescript 7 emite `export type paths = Record<string, never>;` y no una interfaz. | Sale con 0. `src/lib/api-types.ts` empieza con `// Generado por pnpm gen:api desde` y contiene `export interface paths` y `"/x"` (luego se borra). |
 | RF-7 | `OPENAPI_PATH=/ruta/que/no/existe/openapi.json pnpm gen:api; echo "salida=$?"` | stderr contiene `/ruta/que/no/existe/openapi.json` y se imprime `salida=1` |
 | RF-8, RF-9 | `for c in D85A30 378ADD 7F77DD D4537E BA7517 1D9E75 374151; do git grep -il --untracked "#$c" -- . ':!specs' ':!docs' ':!.claude'; done` | 7 líneas, todas `src/lib/eps-colores.ts` |
 | RF-9 | DevTools `evaluate_script`: `() => ["coosalud","nueva-eps","savia","sanitas","salud-total","sura","medellin"].map(id => getComputedStyle(document.documentElement).getPropertyValue("--eps-" + id).trim())` | `["#D85A30","#378ADD","#7F77DD","#D4537E","#BA7517","#1D9E75","#374151"]` |
@@ -192,6 +197,7 @@ No hay librería de pruebas. Cada RF se comprueba así:
 | RF-24 | Tab desde el inicio de la página; tras cada Tab, `() => [document.activeElement.textContent?.trim() \|\| document.activeElement.getAttribute("aria-label"), getComputedStyle(document.activeElement).outlineStyle]` | Orden "Mi EPS en cifras" → "Sobre el proyecto" → "Cerrar aviso", cada uno con `"solid"` |
 | RF-25 | `() => [...document.querySelectorAll("header a, section[aria-label='Aviso'] button")].map(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })` | Todos `true` |
 | RF-26, RF-27 | A 375 × 812 y a 1280 × 800: `() => [document.documentElement.scrollWidth <= innerWidth, getComputedStyle(document.body).fontSize]` | `[true, "16px"]` |
+| RF-28, RF-23, RNF-4 | 1) Sin emulación, en `/`: `() => getComputedStyle(document.body).color` y anotar el valor como `C`. 2) Emular `colorScheme: dark` y, en `/`, `/sobre` y `/no-existe`: `() => [matchMedia("(prefers-color-scheme: dark)").matches, getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector("header a")).color]` | `[true, C, "rgb(255, 255, 255)", C]` en las tres rutas. Antes de T10, `/no-existe` da `[true, "rgb(255, 255, 255)", "rgb(0, 0, 0)", …]`. |
 | RNF-5 | `list_console_messages` tras cargar `/` y `/sobre` en los dos tamaños | Sin errores ni advertencias de hidratación |
 
 **Verificación visual estándar (VV)**, la que piden las tareas visibles:
@@ -212,6 +218,8 @@ No hay librería de pruebas. Cada RF se comprueba así:
 | Advertencias de hidratación causadas por extensiones del navegador | Consola en T9 | Verificar en el perfil limpio que abre el MCP |
 | Tailwind solo se procesa con Turbopack (el loader de `next.config.ts`). Con `--webpack` el CSS saldría sin procesar. | Página sin estilos o clases inexistentes | No usar `--webpack` en ningún script. `dev` y `build` usan Turbopack, que es lo predeterminado en Next.js 16. |
 | `cacheComponents: true` de la plantilla exige `<Suspense>` para datos dinámicos | Error de compilación o de prerenderizado en `pnpm build` | En 001 no hay datos dinámicos. Si aparece, `BLOQUEADO` (no se toca `next.config.ts`). |
+| (C-1) CSS sin capas de Next.js (la 404 por defecto) le gana a las utilidades de Tailwind en modo oscuro | Texto blanco sobre fondo claro en el encabezado y el aviso de `/no-existe` al emular `colorScheme: dark` | Regla `html body` de T10. Si una versión futura de Next.js usa un selector más específico, la comprobación de RF-28 en T9 lo detecta y se pide `/sdd-change`. |
+| `--color-gray-900` no se emite como variable CSS | En `/` sin emulación, `getComputedStyle(document.body).color` deja de ser `C`, o el texto sale negro puro | `BLOQUEADO` (no se cambia a un valor literal por cuenta propia) |
 | Las clases `bg-eps-*` no se generan mientras ningún componente las use (Tailwind 4 solo genera lo que detecta) | No aplica en 001 | RF-9 se comprueba con las variables CSS. Las specs 003 y 004 usarán clases literales. |
 | La API de `openapi-typescript` 7 cambia (`openapiTS` o `astToString`) | `gen:api` falla con un archivo válido en T8 | `BLOQUEADO` |
 
@@ -220,5 +228,8 @@ No hay librería de pruebas. Cada RF se comprueba así:
 - `sdd`: siempre.
 - `ui-mi-eps`: en toda tarea que cambie algo visible (T2 a T7 y T9).
 - `vercel-react-best-practices`: componentes React y layout (T2 a T6).
-- `web-design-guidelines`: accesibilidad y revisión final (T3, T4 y T9).
+- `web-design-guidelines`: accesibilidad y revisión final (T3, T4, T10 y T9).
+- `ui-mi-eps` también en T10.
+
+Orden de ejecución: T1 a T8, luego T10 (cambio C-1) y por último T9.
 - `frontend-design`: no hace falta; el diseño queda fijado en este plan.

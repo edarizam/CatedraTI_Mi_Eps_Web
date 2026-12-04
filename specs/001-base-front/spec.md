@@ -1,5 +1,5 @@
 # Spec 001 — Base del front
-Estado: aprobada
+Estado: implementada
 Responsable: Camila y José · Repositorio: CatedraTI_Mi_Eps_Web · Depende de: ninguna (ver supuesto S-1)
 
 ## Contexto y objetivo
@@ -79,7 +79,7 @@ El stack ya está decidido en `AGENTS.md` y `docs/proyecto/arquitectura.md` (Nex
 - RF-20: EL SISTEMA muestra en `/`, dentro del marco común, la línea "El panorama de Medellín estará aquí pronto".
 - RF-21: EL SISTEMA muestra en `/` un muestrario con los 7 colores de la fuente única (las seis EPS y `medellin`), en el orden de la tabla de Definiciones; cada entrada es una muestra cuadrada del color junto a su `epsId` escrito en el color de texto del cuerpo (neutro oscuro), nunca en el color de la EPS.
 - RF-22: EL SISTEMA muestra en `/sobre`, dentro del marco común, una página provisional mínima con el título "Sobre el proyecto" y la línea "Esta sección estará disponible pronto"; la spec 007 la reemplaza.
-- RF-23: SI la persona abre una URL que no existe en la aplicación (por ejemplo `/no-existe`), ENTONCES EL SISTEMA responde con la página 404 por defecto de Next.js dentro del marco común.
+- RF-23: SI la persona abre una URL que no existe en la aplicación (por ejemplo `/no-existe`), ENTONCES EL SISTEMA responde con la página 404 por defecto de Next.js dentro del marco común, legible también con el modo oscuro del sistema (RF-28).
 
 ### Accesibilidad y adaptación
 
@@ -87,13 +87,14 @@ El stack ya está decidido en `AGENTS.md` y `docs/proyecto/arquitectura.md` (Nex
 - RF-25: EL SISTEMA ofrece en el marco común objetivos táctiles de al menos 44 × 44 px para cada enlace y botón.
 - RF-26: MIENTRAS el ancho de la ventana es de 375 px, EL SISTEMA muestra el encabezado, el aviso, `/` y `/sobre` sin desplazamiento horizontal y con texto de cuerpo de al menos 16 px.
 - RF-27: MIENTRAS el ancho de la ventana es de 1280 px, EL SISTEMA muestra el encabezado, el aviso, `/` y `/sobre` sin desplazamiento horizontal.
+- RF-28: MIENTRAS el sistema o el navegador prefieren el modo oscuro (`prefers-color-scheme: dark`), EL SISTEMA muestra `/`, `/sobre` y la 404 con fondo `#FFFFFF` y el texto del cuerpo en el mismo neutro oscuro que en modo claro. La app no tiene modo oscuro, y ningún estilo de Next.js (como el de su 404 por defecto) cambia esos colores.
 
 ## Requisitos no funcionales
 
 - RNF-1: TypeScript en modo estricto; ningún `any` explícito en el código de esta spec.
 - RNF-2: Solo existe el lockfile de pnpm; no hay `package-lock.json` ni `yarn.lock`. El gestor y su versión quedan declarados en el proyecto (requisito de Vercel según `docs/proyecto/arquitectura.md`).
 - RNF-3: Solo se agregan las dependencias que nombre el plan.
-- RNF-4: Contraste AA (≥ 4,5:1 para texto normal) en todo texto del marco común, de las páginas provisionales y de la 404.
+- RNF-4: Contraste AA (≥ 4,5:1 para texto normal) en todo texto del marco común, de las páginas provisionales y de la 404, tanto con el modo claro como con el modo oscuro del sistema.
 - RNF-5: La consola del navegador queda sin errores ni advertencias de hidratación al cargar `/` y `/sobre` a 375 px y a 1280 px.
 - RNF-6: Estilo sobrio de informe público según `docs/diseno.md`: fondo claro e interfaz en neutros; los colores de EPS solo aparecen en las muestras del muestrario de `/`, no en el marco común ni en textos.
 - RNF-7: Ningún archivo `.env*` se lee, imprime ni sube. `OPENAPI_PATH` se toma del entorno del comando `gen:api`, no de un `.env`.
@@ -107,6 +108,7 @@ El stack ya está decidido en `AGENTS.md` y `docs/proyecto/arquitectura.md` (Nex
 - Aviso cerrado y navegación entre `/` y `/sobre` por los enlaces de la app: el aviso sigue cerrado (RF-17). Tras recargar, siempre vuelve (RF-18).
 - Página más corta que la ventana: el espaciador del chat sigue presente (RF-19).
 - URL inexistente: 404 por defecto de Next.js con encabezado y aviso (RF-23). La 404 amable de una EPS que no existe es de la spec 005.
+- Sistema en modo oscuro: la 404 por defecto de Next.js trae su propio CSS para modo oscuro (texto blanco, fondo negro). Aun así, `/`, `/sobre` y `/no-existe` mantienen el fondo `#FFFFFF` y el texto en el neutro oscuro, y el encabezado y el aviso se leen (RF-28). El texto de la 404 sigue en inglés (H-5).
 - JavaScript desactivado o aún sin hidratar: el encabezado y el aviso se ven (se dibujan en el servidor); "Cerrar aviso" puede no responder hasta hidratar.
 - `localStorage` bloqueado: esta spec no lo usa (RF-17).
 - `pnpm gen:api` sin conexión o sin `openapi.json` publicado en el back: falla con mensaje claro (RF-7) y no afecta a `lint`, `typecheck` ni `build`.
@@ -135,7 +137,12 @@ El stack ya está decidido en `AGENTS.md` y `docs/proyecto/arquitectura.md` (Nex
 - Al final de `/` (página corta), el área de 56 × 56 px a 16 px de los bordes inferior y derecho no tapa contenido (RF-19).
 - Abrir `/no-existe` muestra la 404 por defecto de Next.js con el encabezado y el aviso (RF-23).
 - Recorrido con teclado que muestra foco visible en el orden de los casos límite (RF-24).
+- Emulando `colorScheme: dark` con Chrome DevTools, en `/`, `/sobre` y `/no-existe` el fondo del `body` es `rgb(255, 255, 255)` y su color de texto es el mismo que en modo claro. Se adjunta la captura de `/no-existe` (RF-23, RF-28, RNF-4).
 
 ## Dudas abiertas
 
 (ninguna; D-1 a D-5 y hallazgos H-1 a H-7 del revisor resueltos por Camila el 3 de diciembre de 2026)
+
+## Cambios
+
+- C-1 (3 de diciembre de 2026, hallazgo de T9). En modo oscuro, la 404 por defecto de Next.js dejaba el encabezado y el aviso ilegibles. Camila decidió fijar el fondo y el texto del marco con una regla sin capas, sin reemplazar la 404 (H-5 se mantiene) y sin dependencias nuevas. Se añadió RF-28 y se reforzaron RF-23 y RNF-4.

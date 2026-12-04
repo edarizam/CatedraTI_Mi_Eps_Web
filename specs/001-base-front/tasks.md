@@ -1,6 +1,6 @@
 # Tareas 001 — Base del front
 
-Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/CoursesExercises/CatedraTI_Mi_Eps_Web`. "VV" es la verificación visual estándar del plan (sección 6). Cada tarea se hace en orden y deja `pnpm lint && pnpm typecheck && pnpm build` en verde. Si algo no coincide con lo escrito aquí, responde `BLOQUEADO:` y no improvises.
+Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/CoursesExercises/CatedraTI_Mi_Eps_Web`. "VV" es la verificación visual estándar del plan (sección 6). Orden de ejecución: T1 a T8, luego T10 (cambio C-1) y por último T9. Cada tarea se hace en orden y deja `pnpm lint && pnpm typecheck && pnpm build` en verde. Si algo no coincide con lo escrito aquí, responde `BLOQUEADO:` y no improvises.
 
 - [x] **T1. Esqueleto de Next.js 16 con pnpm y scripts.** RF-1, RF-2, RF-3, RF-4, RF-5, RNF-1, RNF-2
   - Skills: `sdd`.
@@ -99,7 +99,7 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
   - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: el comando sale con 0, las dos pruebas dan lo esperado y VV en `/sobre` y en `/no-existe` pasa. El texto en inglés de la 404 es esperado (riesgo aceptado en el plan).
 
-- [ ] **T8. Script `gen:api`.** RF-6, RF-7, RNF-7
+- [x] **T8. Script `gen:api`.** RF-6, RF-7, RNF-7
   - Skills: `sdd`.
   - Archivos: crear `<raiz>/scripts/gen-api.mjs`; modificar `<raiz>/package.json` y `<raiz>/pnpm-lock.yaml`.
   - Pasos:
@@ -108,13 +108,28 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
     3. `scripts/gen-api.mjs` con los imports y las constantes exactas del plan (sección 3) y el algoritmo de la sección 4, con los mensajes literales indicados (stderr con `console.error` y stdout con `console.log`). No leas archivos `.env`.
   - Pruebas (antes del paso 2, `pnpm gen:api` falla con "Missing script"):
     - `cd <raiz> && OPENAPI_PATH=/ruta/que/no/existe/openapi.json pnpm gen:api; echo "salida=$?"` → stderr contiene `gen:api: no se pudo leer openapi.json en /ruta/que/no/existe/openapi.json` y la salida termina en `salida=1`.
-    - `F=$(mktemp -d)/openapi.json && printf '%s' '{"openapi":"3.1.0","info":{"title":"prueba","version":"1"},"paths":{}}' > "$F" && cd <raiz> && OPENAPI_PATH="$F" pnpm gen:api; echo "salida=$?"` → `salida=0`. `head -1 src/lib/api-types.ts` empieza con `// Generado por pnpm gen:api desde` y `grep -c "export interface paths" src/lib/api-types.ts` da `1`.
+    - `F=$(mktemp -d)/openapi.json && printf '%s' '{"openapi":"3.1.0","info":{"title":"prueba","version":"1"},"paths":{"/x":{"get":{"responses":{"200":{"description":"ok"}}}}}}' > "$F" && cd <raiz> && OPENAPI_PATH="$F" pnpm gen:api; echo "salida=$?"` → `salida=0`. `head -1 src/lib/api-types.ts` empieza con `// Generado por pnpm gen:api desde`, `grep -c "export interface paths" src/lib/api-types.ts` da `1` y `grep -c '"/x"' src/lib/api-types.ts` da al menos `1`. El archivo trae una ruta porque con `"paths":{}` openapi-typescript 7 emite `export type paths = Record<string, never>;`.
     - `cd <raiz> && pnpm gen:api; echo "salida=$?"` (sin `OPENAPI_PATH`) → sale con 0, o sale con 1 y un mensaje que contiene `https://raw.githubusercontent.com/edarizam/CatedraTI_Mi_Eps_Api/main/openapi.json`. Los dos resultados son válidos.
     - Al terminar: `rm -f <raiz>/src/lib/api-types.ts` (lo genera y versiona la spec 002).
   - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: las tres pruebas dan lo esperado, el comando sale con 0 y `src/lib/api-types.ts` no existe al terminar.
 
-- [ ] **T9. Verificación final completa.** RF-1 a RF-27, RNF-1 a RNF-9
+- [x] **T10. Colores fijos del `body` frente al modo oscuro (cambio C-1). Se ejecuta antes de T9.** RF-23, RF-28, RNF-4
+  - Skills: `sdd`, `ui-mi-eps`, `web-design-guidelines`.
+  - Archivos: modificar solo `<raiz>/src/app/globals.css`. No crees `not-found.tsx`, no toques `next.config.ts` y no agregues dependencias.
+  - Pruebas primero (en rojo antes del cambio):
+    1. `pnpm dev` en segundo plano. Con el MCP chrome-devtools y sin emular esquema de color, abre `/` y evalúa `() => getComputedStyle(document.body).color`. Anota el resultado como `C`.
+    2. Emula `colorScheme: dark`, abre `/no-existe` y evalúa `() => [matchMedia("(prefers-color-scheme: dark)").matches, getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector("header a")).color]`. Antes del cambio esperas `[true, "rgb(255, 255, 255)", "rgb(0, 0, 0)", …]` (en rojo). Si ya da `[true, C, "rgb(255, 255, 255)", C]`, responde `BLOQUEADO:` porque el hallazgo no se reproduce.
+  - Pasos:
+    1. Al final de `src/app/globals.css`, después de la regla de foco y fuera de cualquier `@layer` o `@media`, agrega una línea en blanco y exactamente: `html body { background-color: #FFFFFF; color: var(--color-gray-900); }`. No cambies nada más del archivo.
+  - Pruebas (en verde después del cambio):
+    - Con `colorScheme: dark`, la evaluación del paso 2 en `/`, `/sobre` y `/no-existe` → `[true, C, "rgb(255, 255, 255)", C]` en las tres. Toma una captura de `/no-existe` en modo oscuro a 375 × 812.
+    - Sin emulación (modo claro), en `/` → `[false, C, "rgb(255, 255, 255)", C]`.
+    - `for c in D85A30 378ADD 7F77DD D4537E BA7517 1D9E75 374151; do git grep -il --untracked "#$c" -- . ':!specs' ':!docs' ':!.claude'; done` → 7 líneas, todas `src/lib/eps-colores.ts`.
+  - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
+  - Hecho cuando: el comando sale con 0, la prueba del paso 2 pasó de rojo a `[true, C, "rgb(255, 255, 255)", C]` en las tres rutas, el modo claro no cambió y VV en `/no-existe` pasa.
+
+- [x] **T9. Verificación final completa (después de T10).** RF-1 a RF-28, RNF-1 a RNF-9
   - Skills: `sdd`, `ui-mi-eps`, `web-design-guidelines`.
   - Archivos: ninguno. Si algo falla, no corrijas aquí: responde `BLOQUEADO:` con la prueba que falló.
   - Pasos:
@@ -123,11 +138,13 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
     3. `pnpm dev` y corre con el MCP chrome-devtools todas las comprobaciones de la tabla de la sección 6 del plan, en `/`, `/sobre` y `/no-existe`, a 375 × 812 y a 1280 × 800.
     4. Teclado en `/` (recién cargada): pulsa Tab 3 veces y, tras cada una, evalúa `() => [document.activeElement.textContent?.trim() || document.activeElement.getAttribute("aria-label"), getComputedStyle(document.activeElement).outlineStyle]`. Toma una captura con el foco en "Cerrar aviso".
     5. `() => [document.documentElement.scrollWidth <= innerWidth, getComputedStyle(document.body).fontSize]` en `/` y `/sobre` a los dos tamaños.
+    6. Modo oscuro: sin emulación, en `/`, anota `C` = `getComputedStyle(document.body).color`. Luego emula `colorScheme: dark` y, en `/`, `/sobre` y `/no-existe`, evalúa `() => [matchMedia("(prefers-color-scheme: dark)").matches, getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector("header a")).color]`. Toma una captura de `/no-existe` en modo oscuro.
   - Pruebas:
+    - Paso 6 → `[true, C, "rgb(255, 255, 255)", C]` en las tres rutas.
     - Paso 1 → salida 0.
     - Paso 2 → 7 líneas `src/lib/eps-colores.ts`.
     - Paso 4 → `["Mi EPS en cifras","solid"]`, `["Sobre el proyecto","solid"]`, `["Cerrar aviso","solid"]`.
     - Paso 5 → `[true, "16px"]` en los 4 casos.
     - `list_console_messages` → sin errores ni advertencias de hidratación en `/` y `/sobre` (en `/no-existe` se admite solo el 404 del documento).
   - Comando: `cd <raiz> && pnpm install --frozen-lockfile && pnpm lint && pnpm typecheck && pnpm build`
-  - Hecho cuando: todas las pruebas dan lo esperado y el informe incluye las capturas (o su descripción) de `/` y `/sobre` a 375 y 1280 px y la de foco. No marques la spec como `implementada`: lo hace el orquestador.
+  - Hecho cuando: todas las pruebas dan lo esperado y el informe incluye las capturas (o su descripción) de `/` y `/sobre` a 375 y 1280 px, la de foco y la de `/no-existe` en modo oscuro. No marques la spec como `implementada`: lo hace el orquestador.

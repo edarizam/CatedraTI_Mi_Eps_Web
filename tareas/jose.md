@@ -6,7 +6,7 @@
 
 ## Specs
 
-- [ ] **001-base-front** (con Camila) · Ver `camila.md`.
+- [x] **001-base-front** (con Camila) · Ver `camila.md`.
 
 - [ ] **002-cliente-api-y-cache** · Depende de: 001
   `pnpm gen:api` genera `src/lib/api-types.ts` desde el `openapi.json` del back. `src/lib/api-client.ts` con funciones tipadas (`obtenerSalud`, `obtenerPanoramaMedellin`, `compararEps`, `obtenerFicha`, `obtenerMetadatos`, `enviarChat`), tiempo límite y errores `problem+json` tipados. `src/lib/cache-medellin.ts` (clave `mieps:medellin`, `try/catch`) y respaldo en `src/lib/respaldo/medellin.json`. Hook `useEstadoBack` con estados `conectando` / `listo` / `sin-conexion` y contador. Mientras no exista Render, usar los ejemplos de la arquitectura.

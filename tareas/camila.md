@@ -6,7 +6,7 @@
 
 ## Specs
 
-- [ ] **001-base-front** (con José) · Depende de: prototipo
+- [x] **001-base-front** (con José) · Depende de: prototipo
   Next.js con App Router, TypeScript estricto, Tailwind, ESLint, pnpm. Scripts `dev`, `build`, `lint`, `typecheck`, `gen:api`. Layout con encabezado ("Sobre el proyecto", "Mi reclamo"), aviso discreto cerrable y espacio para el botón del chat. Colores de EPS en `src/lib/eps-colores.ts`. Página `/` provisional. Verificación a 375 px y 1280 px.
 
 - [ ] **003-panorama-medellin** · Depende de: 002
