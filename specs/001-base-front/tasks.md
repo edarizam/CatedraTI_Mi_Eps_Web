@@ -34,7 +34,7 @@ Plan: `specs/001-base-front/plan.md`. `<raiz>` = `/Users/softwaresolenium/Course
   - Comando: `cd <raiz> && pnpm lint && pnpm typecheck && pnpm build`
   - Hecho cuando: el comando sale con 0, las cuatro pruebas dan lo esperado y VV en `/` pasa sin errores de consola.
 
-- [ ] **T3. Encabezado.** RF-11, RF-13, RF-14, RF-15, RF-25
+- [x] **T3. Encabezado.** RF-11, RF-13, RF-14, RF-15, RF-25
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`, `web-design-guidelines`.
   - Archivos: crear `<raiz>/src/components/Encabezado.tsx`; modificar `<raiz>/src/app/layout.tsx`.
   - Pasos:
