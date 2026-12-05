@@ -1,5 +1,5 @@
 # Spec 009 — Rediseño de la interfaz
-Estado: aprobada
+Estado: implementada
 Responsable: José · Repositorio: CatedraTI_Mi_Eps_Web · Depende de: 003-panorama-medellin, 004-comparacion-eps, 005-ficha-eps, 006-chat, 007-sobre-y-aviso
 
 ## Contexto y objetivo

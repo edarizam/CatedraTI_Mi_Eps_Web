@@ -20,6 +20,9 @@
 - [ ] **008-despliegue-vercel** · Depende de: 003, 006
   Proyecto en Vercel desde `main`, `NEXT_PUBLIC_API_URL` con la URL de Render, dominio público. Avisar a Andrés la URL para `CORS_ORIGIN`. Verificar en celular, con back dormido y sin `localStorage`.
 
+- [x] **009-rediseno** · Depende de: 003, 004, 005, 006, 007
+  Rediseño visual: encabezado y hero oscuros, píldoras de EPS, tarjetas con títulos en pregunta, Public Sans, favicon nuevo.
+
 ## Otras tareas
 
 - [ ] 5 preguntas de prueba del chat (en `tests/preguntas_chat.md` del back).
