@@ -3,7 +3,7 @@ import { CLAVE_CACHE_MEDELLIN, esCopiaValida, guardarCopiaMedellin, leerCopiaMed
 import { respaldoMedellin } from "@/lib/respaldo/medellin";
 import type { RespuestaPanorama } from "@/lib/tipos-api";
 
-const COPIA_2026_06: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-06" } };
+const COPIA_2026_05: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-05" } };
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -22,14 +22,14 @@ describe("cache-medellin", () => {
     expect(esCopiaValida({ meta: { datosHasta: "x" } })).toBe(false);
   });
 
-  it("el respaldo tiene forma válida y datosHasta ejemplo", () => {
+  it("el respaldo tiene forma válida y datosHasta 2026-06", () => {
     expect(esCopiaValida(respaldoMedellin)).toBe(true);
-    expect(respaldoMedellin.meta.datosHasta).toBe("ejemplo");
+    expect(respaldoMedellin.meta.datosHasta).toBe("2026-06");
   });
 
   it("lee la copia guardada válida", () => {
-    localStorage.setItem(CLAVE_CACHE_MEDELLIN, JSON.stringify(COPIA_2026_06));
-    expect(leerCopiaMedellin()).toEqual(COPIA_2026_06);
+    localStorage.setItem(CLAVE_CACHE_MEDELLIN, JSON.stringify(COPIA_2026_05));
+    expect(leerCopiaMedellin()).toEqual(COPIA_2026_05);
   });
 
   it("devuelve el respaldo si no hay copia, si está corrupta o si su forma no es válida", () => {
@@ -50,8 +50,8 @@ describe("cache-medellin", () => {
   });
 
   it("guarda la copia completa bajo mieps:medellin y ninguna otra clave", () => {
-    guardarCopiaMedellin(COPIA_2026_06);
-    expect(localStorage.getItem("mieps:medellin")).toBe(JSON.stringify(COPIA_2026_06));
+    guardarCopiaMedellin(COPIA_2026_05);
+    expect(localStorage.getItem("mieps:medellin")).toBe(JSON.stringify(COPIA_2026_05));
     expect(Object.keys(localStorage)).toEqual(["mieps:medellin"]);
   });
 
@@ -59,6 +59,6 @@ describe("cache-medellin", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new DOMException("Lleno", "QuotaExceededError");
     });
-    expect(() => guardarCopiaMedellin(COPIA_2026_06)).not.toThrow();
+    expect(() => guardarCopiaMedellin(COPIA_2026_05)).not.toThrow();
   });
 });

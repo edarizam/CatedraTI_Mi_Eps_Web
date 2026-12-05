@@ -924,7 +924,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0 y `rg -n 'ejemplo|Ejemplo' src --glob '!*.test.*' --glob '!src/lib/respaldo/medellin.ts' --glob '!src/lib/api-types.ts'` no da resultados.
 
-- [ ] **T14. Respaldo real de Medellín.** RF-21, RF-22, RF-47, RF-48
+- [x] **T14. Respaldo real de Medellín.** RF-21, RF-22, RF-47, RF-48
   - Skills: `sdd`, `ui-mi-eps`.
   - Archivos: mover `respaldo_panorama_medellin.json` a `contrato/respaldo_panorama_medellin.json`; regenerar `src/lib/respaldo/medellin.ts`; reescribir `src/lib/respaldo/medellin.test.ts`; modificar `src/lib/cache-medellin.test.ts`, `src/hooks/useEstadoBack.arranque.test.ts`, `src/hooks/useEstadoBack.servidor.test.ts`, `src/hooks/useEstadoBack.ventana.test.ts`, `src/hooks/useEstadoBack.actualizacion.test.ts` y `src/components/panorama/PanelPanorama.test.ts`.
   - Pasos:

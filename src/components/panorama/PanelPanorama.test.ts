@@ -94,6 +94,16 @@ describe("PanelPanorama en el navegador", () => {
     expect(screen.getAllByText("Fuente: Supersalud y ADRES · Semestre 2026-S1")).toHaveLength(5);
   });
 
+  it("sin URL y sin copia muestra el Medellín real del respaldo, sin marcas de origen (RF-21, RF-48)", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "");
+    render(createElement(PanelPanorama));
+    await avanzar(0);
+    expect(screen.getByText("No pudimos conectar con los datos. Ves la última copia guardada (datos hasta 2026-06).")).toBeTruthy();
+    expect(screen.getByText("6. EPS Sura")).toBeTruthy();
+    expect(screen.queryAllByText("No hay datos para este semestre.")).toHaveLength(0);
+    expect(document.body.textContent).not.toContain("ejemplo");
+  });
+
   it("con copia real, el aviso de ejemplo nunca entra al DOM y se ve el panorama guardado (RF-8, RF-32, RF-34)", async () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     localStorage.setItem(CLAVE, JSON.stringify(panoramaCompleto));

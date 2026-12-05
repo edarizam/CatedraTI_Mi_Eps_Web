@@ -8,7 +8,7 @@ import type { RespuestaPanorama } from "@/lib/tipos-api";
 
 const BASE = "https://x/api/v1";
 const CLAVE = "mieps:medellin";
-const COPIA_2026_06: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-06" } };
+const COPIA_2026_05: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-05" } };
 const fetchFalso = vi.fn<typeof fetch>();
 
 function respuestaJson(cuerpo: unknown, estado = 200): Response {
@@ -58,7 +58,7 @@ describe("useEstadoBack: arranque", () => {
       vistos.push(`${v.estado}|${v.contador}|${v.copiaMedellin.meta.datosHasta}`);
       return v;
     });
-    expect(vistos[0]).toBe("conectando|0|ejemplo");
+    expect(vistos[0]).toBe("conectando|0|2026-06");
   });
 
   it("sin la variable queda en sin-conexion y no pide nada", async () => {
@@ -69,7 +69,7 @@ describe("useEstadoBack: arranque", () => {
       vistos.push(`${v.estado}|${v.contador}|${v.copiaMedellin.meta.datosHasta}`);
       return v;
     });
-    expect(vistos[0]).toBe("sin-conexion|0|ejemplo");
+    expect(vistos[0]).toBe("sin-conexion|0|2026-06");
     await avanzar(100_000);
     expect(result.current.estado).toBe("sin-conexion");
     expect(result.current.contador).toBe(0);
@@ -77,16 +77,16 @@ describe("useEstadoBack: arranque", () => {
   });
 
   it("pone la copia guardada después del primer render", async () => {
-    localStorage.setItem(CLAVE, JSON.stringify(COPIA_2026_06));
+    localStorage.setItem(CLAVE, JSON.stringify(COPIA_2026_05));
     const vistos: string[] = [];
     const { result } = renderHook(() => {
       const v = useEstadoBack();
       vistos.push(`${v.estado}|${v.contador}|${v.copiaMedellin.meta.datosHasta}`);
       return v;
     });
-    expect(vistos[0]).toBe("conectando|0|ejemplo");
+    expect(vistos[0]).toBe("conectando|0|2026-06");
     await avanzar(0);
-    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2026-05");
   });
 
   it("hace una sola secuencia con Strict Mode y con dos componentes", async () => {
@@ -121,7 +121,7 @@ describe("useEstadoBack: arranque", () => {
 
   it("pasa a listo y congela el contador", async () => {
     fetchFalso.mockImplementationOnce(() => new Promise((resolver) => {
-      setTimeout(() => resolver(salud("ejemplo")), 8_000);
+      setTimeout(() => resolver(salud("2026-06")), 8_000);
     }));
     const { result } = renderHook(() => useEstadoBack());
     await avanzar(8_000);
