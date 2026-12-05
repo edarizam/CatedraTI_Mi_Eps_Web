@@ -979,7 +979,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0, las cuatro pruebas dan lo esperado y `rg -n 'ejemplo' src --glob '!*.test.*' --glob '!src/lib/api-types.ts'` no da resultados.
 
-- [ ] **T15. Selector de semestre con la etiqueta del back.** RF-45
+- [x] **T15. Selector de semestre con la etiqueta del back.** RF-45
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos: modificar `src/hooks/usePanorama.test.ts`, `src/hooks/usePanorama.comparacion.test.ts`, `src/components/panorama/PanelPanorama.test.ts`, `src/hooks/usePanorama.ts` y `src/components/panorama/SelectorSemestre.tsx`.
   - Pasos:

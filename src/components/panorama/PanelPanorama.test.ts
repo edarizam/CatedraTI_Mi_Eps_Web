@@ -202,4 +202,18 @@ describe("PanelPanorama en el navegador", () => {
     expect(screen.getByText("Prueba: resumen del panorama de 2025-S2.")).toBeTruthy();
     expect(semestres[0].signal?.aborted).toBe(true);
   });
+
+  it("el selector muestra la etiqueta de cada semestre y pide con su código (RF-45 de la 002)", async () => {
+    localStorage.setItem(CLAVE, JSON.stringify(panoramaCompleto));
+    render(createElement(PanelPanorama));
+    await avanzar(0);
+    const select = screen.getByRole<HTMLSelectElement>("combobox");
+    expect(Array.from(select.options).map((o) => [o.value, o.textContent])).toEqual([
+      ["2026-S1", "Primer semestre de 2026"],
+      ["2025-S2", "Segundo semestre de 2025"],
+      ["2025-S1", "Primer semestre de 2025"],
+    ]);
+    fireEvent.change(select, { target: { value: "2025-S1" } });
+    expect(semestres[0].url).toBe(`${BASE}/panorama/medellin?semestre=2025-S1`);
+  });
 });

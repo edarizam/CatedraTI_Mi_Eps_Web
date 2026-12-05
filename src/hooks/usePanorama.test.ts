@@ -148,7 +148,11 @@ describe("usePanorama: copia en uso", () => {
     const { result } = await listoConCopiaReal();
     expect(result.current.estado).toBe("listo");
     expect(result.current.selectorHabilitado).toBe(true);
-    expect(result.current.opcionesSemestre).toEqual(["2026-S1", "2025-S2", "2025-S1"]);
+    expect(result.current.opcionesSemestre).toEqual([
+      { codigo: "2026-S1", etiqueta: "Primer semestre de 2026" },
+      { codigo: "2025-S2", etiqueta: "Segundo semestre de 2025" },
+      { codigo: "2025-S1", etiqueta: "Primer semestre de 2025" },
+    ]);
     expect(result.current.semestreSeleccionado).toBe("2026-S1");
   });
 });
@@ -242,7 +246,11 @@ describe("usePanorama: semestre elegido", () => {
     await avanzar(0);
     expect(result.current.fase).toBe("semestre");
     expect(result.current.semestreSeleccionado).toBe("2025-S2");
-    expect(result.current.opcionesSemestre).toEqual(["2025-S2", "2026-S2", "2026-S1"]);
+    expect(result.current.opcionesSemestre).toEqual([
+      { codigo: "2025-S2", etiqueta: "2025-S2" },
+      { codigo: "2026-S2", etiqueta: "Segundo semestre de 2026" },
+      { codigo: "2026-S1", etiqueta: "Primer semestre de 2026" },
+    ]);
   });
 
   it("desmontar con la petición en curso la cancela sin error (RF-31)", async () => {

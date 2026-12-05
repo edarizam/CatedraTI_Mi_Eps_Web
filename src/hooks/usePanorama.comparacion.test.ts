@@ -268,7 +268,7 @@ describe("usePanorama: modo comparación", () => {
     await avanzar(0);
     await resolverComparacion(0, respuestaJson(panoramaComparacion({ eps: ["savia"], titulo: "T", semestre: "2024-S2" })));
     expect(result.current.semestreSeleccionado).toBe("2024-S2");
-    expect(result.current.opcionesSemestre[0]).toBe("2024-S2");
+    expect(result.current.opcionesSemestre[0]).toEqual({ codigo: "2024-S2", etiqueta: "2024-S2" });
   });
 
   it("el respaldo con estado listo habilita la comparación y el selector de semestre (RF-48)", async () => {

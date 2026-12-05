@@ -5,7 +5,7 @@ import { esCopiaValida } from "@/lib/cache-medellin";
 import type { EstadoBack } from "@/lib/estado-back";
 import { type AnuncioComparacion, listaSegura, TEXTO_AYUDA_CON_SELECCION, TEXTO_AYUDA_SIN_SELECCION, TITULO_COMPARACION } from "@/lib/panorama-vista";
 import { alternarEnSeleccion, quitarDeSeleccion } from "@/lib/seleccion-url";
-import type { RespuestaPanorama } from "@/lib/tipos-api";
+import type { OpcionSemestreDto, RespuestaPanorama } from "@/lib/tipos-api";
 import { useCopiaLeida } from "@/hooks/useCopiaLeida";
 import { useEstadoBack } from "@/hooks/useEstadoBack";
 import { useSeleccionEps } from "@/hooks/useSeleccionEps";
@@ -24,7 +24,7 @@ export interface VistaPanorama {
   readonly panoramaMostrado: RespuestaPanorama | null;
   readonly titulo: string;
   readonly semestreSeleccionado: string;
-  readonly opcionesSemestre: readonly string[];
+  readonly opcionesSemestre: readonly OpcionSemestreDto[];
   readonly selectorHabilitado: boolean;
   readonly elegirSemestre: (semestre: string) => void;
   readonly reintentarPeticion: () => void;
@@ -135,8 +135,10 @@ export function usePanorama(): VistaPanorama {
     fase === "comparacion" && panoramaMostrado !== null
       ? panoramaMostrado.data.semestre // RF-28a, D-6
       : (semestreVigente ?? copia.data.semestre);
-  const lista = listaSegura(copia.data.semestresDisponibles).map((opcion) => opcion.codigo);
-  const opcionesSemestre = lista.includes(semestreSeleccionado) ? lista : [semestreSeleccionado, ...lista];
+  const lista = listaSegura(copia.data.semestresDisponibles);
+  const opcionesSemestre: readonly OpcionSemestreDto[] = lista.some((opcion) => opcion.codigo === semestreSeleccionado)
+    ? lista
+    : [{ codigo: semestreSeleccionado, etiqueta: semestreSeleccionado }, ...lista];
   const textoAyudaEps = comparacionHabilitada
     ? null
     : seleccion.length === 0 ? TEXTO_AYUDA_SIN_SELECCION : TEXTO_AYUDA_CON_SELECCION; // RF-19, RF-20, RF-21a
