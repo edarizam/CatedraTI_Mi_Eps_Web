@@ -12,8 +12,9 @@ export function SelectorSemestre({ opciones, seleccionado, habilitado, onElegir 
   const id = useId();
   const idAyuda = useId();
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-base font-medium text-gray-900">
+    <div className="flex shrink-0 flex-col gap-1 px-1 lg:max-w-xs">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
+      <label htmlFor={id} className="text-sm font-medium text-suave">
         Semestre
       </label>
       <select
@@ -22,7 +23,7 @@ export function SelectorSemestre({ opciones, seleccionado, habilitado, onElegir 
         disabled={!habilitado}
         aria-describedby={habilitado ? undefined : idAyuda}
         onChange={(e) => onElegir(e.target.value)}
-        className="min-h-11 w-full rounded-md border border-gray-400 bg-white px-3 text-base text-gray-900 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-700 sm:w-56"
+        className="min-h-11 w-full rounded-[10px] border border-borde bg-white px-3 text-base font-medium text-tinta disabled:cursor-not-allowed disabled:bg-fondo disabled:text-suave sm:w-64"
       >
         {opciones.map((opcion, i) => (
           <option key={`${opcion.codigo}-${i}`} value={opcion.codigo}>
@@ -30,8 +31,9 @@ export function SelectorSemestre({ opciones, seleccionado, habilitado, onElegir 
           </option>
         ))}
       </select>
+      </div>
       {!habilitado && (
-        <p id={idAyuda} className="text-base text-gray-700">
+        <p id={idAyuda} className="text-base text-suave">
           Podrás cambiar de semestre cuando conectemos con los datos.
         </p>
       )}

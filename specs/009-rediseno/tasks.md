@@ -95,7 +95,7 @@ Cómo trabajar estas tareas:
   - Comando: el de verificación.
   - Hecho cuando: el comando termina en 0.
 
-- [ ] **T6. Componentes nuevos: píldoras, tarjeta de controles y hero.** RF-12 a RF-22
+- [x] **T6. Componentes nuevos: píldoras, tarjeta de controles y hero.** RF-12 a RF-22
   - Archivos:
     - `src/components/panorama/PildorasEps.tsx` (crear)
     - `src/components/panorama/TarjetaControles.tsx` (crear)
