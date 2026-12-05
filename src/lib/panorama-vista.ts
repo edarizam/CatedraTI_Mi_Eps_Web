@@ -2,6 +2,11 @@ import type { EstadoBack } from "@/lib/estado-back";
 import type { Tendencia } from "@/lib/tipos-api";
 
 export const TEXTO_MENOS_DE_5 = "menos de 5 reclamos";
+export const TEXTO_SIN_COMPARAR = "Sin dato para comparar";
+
+export function textoPuesto(posicion: number | null, nombre: string): string {
+  return posicion === null ? nombre : `${posicion}. ${nombre}`;
+}
 export const CLASE_BOTON = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-400 bg-white px-4 text-base font-medium text-gray-900 hover:bg-gray-100";
 
 export const TEXTOS_ANUNCIO: Readonly<Record<EstadoBack, string>> = {

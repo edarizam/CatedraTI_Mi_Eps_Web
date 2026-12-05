@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { TENDENCIAS } from "@/lib/panorama-vista";
+import { TENDENCIAS, TEXTO_SIN_COMPARAR } from "@/lib/panorama-vista";
 import type { VariacionDto } from "@/lib/tipos-api";
 
 interface Props {
@@ -8,8 +8,11 @@ interface Props {
 }
 
 export function TextoVariacion({ variacion, semestreBase }: Props): ReactElement {
+  if (semestreBase === null) {
+    return <p className="text-base text-gray-700">{TEXTO_SIN_COMPARAR}</p>;
+  }
   if (variacion === null) {
-    return <p className="text-base text-gray-700">{`Sin dato para comparar con ${semestreBase}`}</p>;
+    return <p className="text-base text-gray-700">{`${TEXTO_SIN_COMPARAR} con ${semestreBase}`}</p>;
   }
   const { flecha, lector } = TENDENCIAS[variacion.tendencia];
   return (

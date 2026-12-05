@@ -6,7 +6,7 @@ import { esIdEps } from "@/lib/catalogo-eps";
 import { rutaFicha } from "@/lib/ficha-vista";
 import { largosRelativos } from "@/lib/geometria-dibujo";
 import { colorSerie } from "@/lib/eps-colores";
-import { textoCifra } from "@/lib/panorama-vista";
+import { textoCifra, textoPuesto } from "@/lib/panorama-vista";
 import type { PuestoRankingDto } from "@/lib/tipos-api";
 
 interface Props {
@@ -24,14 +24,14 @@ export function GraficoRanking({ ranking, semestreBase }: Props): ReactElement {
             {esIdEps(r.epsId) ? (
               <Link
                 href={rutaFicha(r.epsId)}
-                aria-label={`${r.posicion}. ${r.nombre}, ver ficha`}
+                aria-label={`${textoPuesto(r.posicion, r.nombre)}, ver ficha`}
                 className="inline-flex min-h-11 items-center text-base font-medium text-gray-900 underline underline-offset-4 hover:text-gray-700"
               >
-                {`${r.posicion}. ${r.nombre}`}
+                {textoPuesto(r.posicion, r.nombre)}
                 <span className="sr-only">, ver ficha</span>
               </Link>
             ) : (
-              <span className="text-base font-medium text-gray-900">{`${r.posicion}. ${r.nombre}`}</span>
+              <span className="text-base font-medium text-gray-900">{textoPuesto(r.posicion, r.nombre)}</span>
             )}
             <span className="text-base font-semibold tabular-nums text-gray-900">{textoCifra(r.valor, r.texto)}</span>
           </div>

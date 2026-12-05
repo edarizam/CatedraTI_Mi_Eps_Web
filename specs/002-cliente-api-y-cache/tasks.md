@@ -1116,7 +1116,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0 y `rg -n 'nombreNivel|NOMBRES_NIVEL' src` no da resultados.
 
-- [ ] **T17. Valores `null` del contrato real.** RF-46, RF-49 (D-10)
+- [x] **T17. Valores `null` del contrato real.** RF-46, RF-49 (D-10)
   - Skills: `sdd`, `ui-mi-eps`.
   - Archivos: crear `src/components/panorama/valores-nulos.test.ts`; modificar `src/lib/panorama-vista.ts`, `src/components/panorama/GraficoRanking.tsx` y `src/components/panorama/TextoVariacion.tsx`.
   - Pasos:
