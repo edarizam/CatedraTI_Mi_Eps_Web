@@ -167,7 +167,7 @@ Cómo trabajar estas tareas:
   - Comando: `rg -n "barra lateral|bottom sheet" docs/diseno.md`
   - Hecho cuando: `rg` solo encuentra la frase "sin barra lateral ni panel inferior".
 
-- [ ] **T10. Verificación visual con Chrome DevTools.** RF-1 a RF-33, RNF-8
+- [x] **T10. Verificación visual con Chrome DevTools.** RF-1 a RF-33, RNF-8
   - Archivos: ninguno (no se modifica el repo).
   - Pasos:
     1. Copiar el repo a `/tmp/claude-1000/s/240145324434/scratchpad/dev-copia` (MEMORY: `next dev` reescribe `AGENTS.md`).
