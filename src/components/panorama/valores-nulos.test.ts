@@ -18,15 +18,15 @@ const UNIDAD = "reclamos por cada 10.000 afiliados";
 
 describe("valores nulos del contrato real (spec 002)", () => {
   it("un puesto sin posición muestra el nombre sin número (RF-49)", () => {
-    const { container } = render(createElement(GraficoRanking, { ranking: [PUESTO_SIN_POSICION], semestreBase: "2025-S1" }));
+    const { container } = render(createElement(GraficoRanking, { ranking: [PUESTO_SIN_POSICION], comparando: false }));
     const enlace = container.querySelector('a[href="/eps/sura"]');
-    expect(enlace?.textContent).toBe("EPS Sura, ver ficha");
+    expect(enlace?.textContent).toBe("EPS Sura");
     expect(enlace?.getAttribute("aria-label")).toBe("EPS Sura, ver ficha");
     expect(container.textContent).not.toContain("null");
   });
 
   it("un valor nulo en el ranking muestra 'menos de 5 reclamos' (RF-46)", () => {
-    const { container } = render(createElement(GraficoRanking, { ranking: [PUESTO_SIN_POSICION], semestreBase: "2025-S1" }));
+    const { container } = render(createElement(GraficoRanking, { ranking: [PUESTO_SIN_POSICION], comparando: false }));
     expect(container.textContent).toContain("menos de 5 reclamos");
     expect(container.textContent).not.toContain("0,0");
   });

@@ -99,7 +99,7 @@ describe("PanelPanorama en el navegador", () => {
     render(createElement(PanelPanorama));
     await avanzar(0);
     expect(screen.getByText("No pudimos conectar con los datos. Ves la última copia guardada (datos hasta 2026-06).")).toBeTruthy();
-    expect(screen.getByText("6. EPS Sura")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "6. EPS Sura, ver ficha" })).toBeTruthy();
     expect(screen.queryAllByText("No hay datos para este semestre.")).toHaveLength(0);
     expect(document.body.textContent).not.toContain("ejemplo");
   });
@@ -123,7 +123,7 @@ describe("PanelPanorama en el navegador", () => {
     expect(textos.some((t) => t.includes("de ejemplo"))).toBe(false);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Todo Medellín");
     expect(screen.getByText("Prueba: resumen del panorama de 2026-S1.")).toBeTruthy();
-    const sura = screen.getByText("6. Sura").closest("li");
+    const sura = screen.getByRole("link", { name: "6. Sura, ver ficha" }).closest("li");
     expect(sura?.textContent).toContain("menos de 5 reclamos");
     const trato = screen.getByText("Trato del personal de salud").closest("li");
     expect(trato?.textContent).toContain("menos de 5 reclamos");

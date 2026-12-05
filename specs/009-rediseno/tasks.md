@@ -77,7 +77,7 @@ Cómo trabajar estas tareas:
   - Comando: el de verificación.
   - Hecho cuando: el comando termina en 0 y el botón no tiene `aria-label`.
 
-- [ ] **T5. Ranking con chips y atenuación.** RF-25, RF-26, RF-27, RF-28
+- [x] **T5. Ranking con chips y atenuación.** RF-25, RF-26, RF-27, RF-28
   - Archivos:
     - `src/components/panorama/ChipVariacion.tsx` (crear)
     - `src/components/panorama/ChipVariacion.test.ts` (crear)

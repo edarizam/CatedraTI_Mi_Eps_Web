@@ -5,7 +5,7 @@ import { GraficoTendencia } from "@/components/panorama/GraficoTendencia";
 import { ListaMotivos } from "@/components/panorama/ListaMotivos";
 import { RepartoRiesgo } from "@/components/panorama/RepartoRiesgo";
 import { TarjetaIndicador } from "@/components/panorama/TarjetaIndicador";
-import { lineaFuente, listaSegura } from "@/lib/panorama-vista";
+import { esComparacion, lineaFuente, listaSegura, notaRanking } from "@/lib/panorama-vista";
 import type { RespuestaPanorama } from "@/lib/tipos-api";
 
 interface Props {
@@ -32,7 +32,10 @@ export function BloquesPanorama({ panorama }: Props): ReactElement {
         </ul>
       </BloquePanorama>
       <BloquePanorama titulo="Ranking de EPS por tasa de reclamos" linea={linea} vacio={ranking.length === 0}>
-        <GraficoRanking ranking={ranking} semestreBase={semestreBase} />
+        <>
+          <GraficoRanking ranking={ranking} comparando={esComparacion(panorama)} />
+          <p className="text-sm text-suave">{notaRanking(panorama)}</p>
+        </>
       </BloquePanorama>
       <BloquePanorama titulo="Tendencia mensual" linea={linea} vacio={series.length === 0}>
         <GraficoTendencia series={series} />
