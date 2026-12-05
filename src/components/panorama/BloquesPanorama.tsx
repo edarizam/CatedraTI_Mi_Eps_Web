@@ -6,10 +6,10 @@ import { ListaMotivos } from "@/components/panorama/ListaMotivos";
 import { RepartoRiesgo } from "@/components/panorama/RepartoRiesgo";
 import { TarjetaIndicador } from "@/components/panorama/TarjetaIndicador";
 import { lineaFuente, listaSegura } from "@/lib/panorama-vista";
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { RespuestaPanorama } from "@/lib/tipos-api";
 
 interface Props {
-  readonly panorama: PanoramaResponse;
+  readonly panorama: RespuestaPanorama;
 }
 
 export function BloquesPanorama({ panorama }: Props): ReactElement {

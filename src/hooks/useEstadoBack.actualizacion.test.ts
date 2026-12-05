@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useEstadoBack } from "@/hooks/useEstadoBack";
 import { reiniciarParaPruebas } from "@/lib/estado-back";
 import { respaldoMedellin } from "@/lib/respaldo/medellin";
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { RespuestaPanorama } from "@/lib/tipos-api";
 
 const BASE = "https://x/api/v1";
 const CLAVE = "mieps:medellin";
-const COPIA_2026_06: PanoramaResponse = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-06" } };
+const COPIA_2026_06: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-06" } };
 const fetchFalso = vi.fn<typeof fetch>();
 
 function respuestaJson(cuerpo: unknown, estado = 200): Response {

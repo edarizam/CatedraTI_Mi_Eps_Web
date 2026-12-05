@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { listaSegura, textoCifra } from "@/lib/panorama-vista";
-import type { Serie } from "@/lib/tipos-api";
+import type { SerieDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly series: readonly Serie[];
+  readonly series: readonly SerieDto[];
   readonly id: string;
   readonly oculta: boolean;
 }

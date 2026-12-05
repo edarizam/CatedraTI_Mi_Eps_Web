@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { createElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { GraficoTendencia } from "@/components/panorama/GraficoTendencia";
-import type { Serie } from "@/lib/tipos-api";
+import type { SerieDto } from "@/lib/tipos-api";
 import { panoramaCompleto } from "@/test/panorama-completo.test.datos";
 
 afterEach(() => cleanup());
@@ -10,7 +10,7 @@ afterEach(() => cleanup());
 const ETIQUETA_SVG = "Gráfico de líneas de la tendencia mensual; los valores están en la tabla";
 const TEXTO_NO_ALINEADAS = "No podemos dibujar el gráfico de estos datos; aquí están en tabla.";
 
-function serieSentinela(): Serie[] {
+function serieSentinela(): SerieDto[] {
   return [
     {
       serieId: "medellin",
@@ -81,7 +81,7 @@ describe("GraficoTendencia", () => {
   });
 
   it("la leyenda muestra la etiqueta de cada serie", () => {
-    const dosSeries: Serie[] = [
+    const dosSeries: SerieDto[] = [
       { serieId: "medellin", etiqueta: "Medellín", puntos: [{ mes: "M1", valor: 1, texto: "1,0" }] },
       { serieId: "savia", etiqueta: "Savia Salud", puntos: [{ mes: "M1", valor: 2, texto: "2,0" }] },
     ];

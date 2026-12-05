@@ -431,7 +431,7 @@ Reglas adicionales para T10 a T19:
 - "Reemplaza A por B" significa: busca el texto exacto A en el archivo nombrado (aparece una sola vez salvo que la tarea diga "todas") y ponlo como B.
 - No toques `src/lib/api-types.ts` a mano: solo `pnpm gen:api` lo escribe.
 
-- [ ] **T10. Alias con los nombres reales del contrato (renombre sin cambio de forma).** RF-44
+- [x] **T10. Alias con los nombres reales del contrato (renombre sin cambio de forma).** RF-44
   - Skills: `sdd`.
   - Archivos: modificar `src/lib/tipos-api.ts` y cada archivo de `src/` que el comando del paso 3 cambie.
   - Pasos:

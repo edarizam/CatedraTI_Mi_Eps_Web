@@ -1,7 +1,7 @@
 import { esObjeto } from "@/lib/cache-medellin";
 import type { IdEps } from "@/lib/catalogo-eps";
 import { listaSegura } from "@/lib/panorama-vista";
-import type { FichaEpsResponse, MotivoItem, MotivosSerie, RiesgoSerie, Serie } from "@/lib/tipos-api";
+import type { RespuestaFicha, MotivoPrincipalDto, SerieMotivosDto, SerieRiesgoDto, SerieDto } from "@/lib/tipos-api";
 
 export const TEXTO_CARGANDO_FICHA = "Cargando la ficha…";
 export const TEXTO_ESPERA_FICHA = "La ficha aparecerá cuando conectemos con los datos.";
@@ -17,7 +17,7 @@ export function rutaComparar(epsId: IdEps): string {
 }
 
 // Forma mínima que el front necesita para dibujar la ficha; no valida cifras.
-export function esFichaValida(valor: unknown): valor is FichaEpsResponse {
+export function esFichaValida(valor: unknown): valor is RespuestaFicha {
   return (
     esObjeto(valor) &&
     esObjeto(valor.data) &&
@@ -28,15 +28,15 @@ export function esFichaValida(valor: unknown): valor is FichaEpsResponse {
   );
 }
 
-export function seriesTendencia(ficha: FichaEpsResponse): readonly Serie[] {
+export function seriesTendencia(ficha: RespuestaFicha): readonly SerieDto[] {
   const serie = ficha.data.serie;
   return esObjeto(serie) && listaSegura(serie.puntos).length > 0 ? [serie] : [];
 }
 
-export function motivosComoSerie(ficha: FichaEpsResponse, motivos: readonly MotivoItem[] | null | undefined): readonly MotivosSerie[] {
+export function motivosComoSerie(ficha: RespuestaFicha, motivos: readonly MotivoPrincipalDto[] | null | undefined): readonly SerieMotivosDto[] {
   return [{ serieId: ficha.data.epsId, etiqueta: ficha.data.nombre, motivos: [...listaSegura(motivos)] }];
 }
 
-export function riesgoComoSerie(ficha: FichaEpsResponse): readonly RiesgoSerie[] {
+export function riesgoComoSerie(ficha: RespuestaFicha): readonly SerieRiesgoDto[] {
   return [{ serieId: ficha.data.epsId, etiqueta: ficha.data.nombre, niveles: [...listaSegura(ficha.data.riesgo)] }];
 }

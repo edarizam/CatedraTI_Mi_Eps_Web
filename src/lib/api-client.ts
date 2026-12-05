@@ -1,4 +1,4 @@
-import type { ChatRequest, ChatResponse, FichaEpsResponse, MetadatosResponse, PanoramaResponse, ProblemaDto, SaludResponse } from "@/lib/tipos-api";
+import type { ChatRequest, ChatResponse, RespuestaFicha, RespuestaMetadatos, RespuestaPanorama, ProblemaDto, RespuestaSalud } from "@/lib/tipos-api";
 
 export const LIMITE_GET_MS = 10_000;
 export const LIMITE_CHAT_MS = 25_000;
@@ -103,31 +103,31 @@ export function tieneUrlBase(): boolean {
   return leerUrlBase() !== null;
 }
 
-export async function obtenerSalud(signal?: AbortSignal): Promise<ResultadoApi<SaludResponse>> {
-  return pedir<SaludResponse>({ metodo: "GET", ruta: "/salud", consulta: [], limiteMs: LIMITE_GET_MS, signal });
+export async function obtenerSalud(signal?: AbortSignal): Promise<ResultadoApi<RespuestaSalud>> {
+  return pedir<RespuestaSalud>({ metodo: "GET", ruta: "/salud", consulta: [], limiteMs: LIMITE_GET_MS, signal });
 }
 
-export async function obtenerPanoramaMedellin(semestre?: string, signal?: AbortSignal): Promise<ResultadoApi<PanoramaResponse>> {
-  return pedir<PanoramaResponse>({ metodo: "GET", ruta: "/panorama/medellin", consulta: consultaSemestre(semestre), limiteMs: LIMITE_GET_MS, signal });
+export async function obtenerPanoramaMedellin(semestre?: string, signal?: AbortSignal): Promise<ResultadoApi<RespuestaPanorama>> {
+  return pedir<RespuestaPanorama>({ metodo: "GET", ruta: "/panorama/medellin", consulta: consultaSemestre(semestre), limiteMs: LIMITE_GET_MS, signal });
 }
 
-export async function obtenerPanoramaMedellinSinCache(signal?: AbortSignal): Promise<ResultadoApi<PanoramaResponse>> {
-  return pedir<PanoramaResponse>({ metodo: "GET", ruta: "/panorama/medellin", consulta: [], limiteMs: LIMITE_GET_MS, sinCache: true, signal });
+export async function obtenerPanoramaMedellinSinCache(signal?: AbortSignal): Promise<ResultadoApi<RespuestaPanorama>> {
+  return pedir<RespuestaPanorama>({ metodo: "GET", ruta: "/panorama/medellin", consulta: [], limiteMs: LIMITE_GET_MS, sinCache: true, signal });
 }
 
-export async function compararEps(eps: readonly string[], semestre?: string, signal?: AbortSignal): Promise<ResultadoApi<PanoramaResponse>> {
+export async function compararEps(eps: readonly string[], semestre?: string, signal?: AbortSignal): Promise<ResultadoApi<RespuestaPanorama>> {
   if (!tieneUrlBase()) return { ok: false, error: { tipo: "sin-configuracion" } };
   if (eps.length === 0) return { ok: false, error: { tipo: "peticion-invalida" } };
   const consulta: ReadonlyArray<readonly [string, string]> = [["eps", eps.map((id) => encodeURIComponent(id)).join(",")], ...consultaSemestre(semestre)];
-  return pedir<PanoramaResponse>({ metodo: "GET", ruta: "/panorama/comparacion", consulta, limiteMs: LIMITE_GET_MS, signal });
+  return pedir<RespuestaPanorama>({ metodo: "GET", ruta: "/panorama/comparacion", consulta, limiteMs: LIMITE_GET_MS, signal });
 }
 
-export async function obtenerFicha(epsId: string, semestre?: string, signal?: AbortSignal): Promise<ResultadoApi<FichaEpsResponse>> {
-  return pedir<FichaEpsResponse>({ metodo: "GET", ruta: "/eps/" + encodeURIComponent(epsId), consulta: consultaSemestre(semestre), limiteMs: LIMITE_GET_MS, signal });
+export async function obtenerFicha(epsId: string, semestre?: string, signal?: AbortSignal): Promise<ResultadoApi<RespuestaFicha>> {
+  return pedir<RespuestaFicha>({ metodo: "GET", ruta: "/eps/" + encodeURIComponent(epsId), consulta: consultaSemestre(semestre), limiteMs: LIMITE_GET_MS, signal });
 }
 
-export async function obtenerMetadatos(signal?: AbortSignal): Promise<ResultadoApi<MetadatosResponse>> {
-  return pedir<MetadatosResponse>({ metodo: "GET", ruta: "/metadatos", consulta: [], limiteMs: LIMITE_GET_MS, signal });
+export async function obtenerMetadatos(signal?: AbortSignal): Promise<ResultadoApi<RespuestaMetadatos>> {
+  return pedir<RespuestaMetadatos>({ metodo: "GET", ruta: "/metadatos", consulta: [], limiteMs: LIMITE_GET_MS, signal });
 }
 
 export async function enviarChat(cuerpo: ChatRequest, signal?: AbortSignal): Promise<ResultadoApi<ChatResponse>> {

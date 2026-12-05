@@ -2,14 +2,14 @@ import { cleanup, render } from "@testing-library/react";
 import { createElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { GraficoRanking } from "@/components/panorama/GraficoRanking";
-import type { PosicionRanking } from "@/lib/tipos-api";
+import type { PuestoRankingDto } from "@/lib/tipos-api";
 import { panoramaCompleto } from "@/test/panorama-completo.test.datos";
 
 afterEach(() => cleanup());
 
 const SENTINELAS = ["777", "333", "42.91", "100"];
 
-function ranking(): PosicionRanking[] {
+function ranking(): PuestoRankingDto[] {
   return [
     { epsId: "savia", nombre: "Uno", posicion: 1, tasa: 777.125, texto: "AAA", variacion: null, elegida: false },
     { epsId: "sura", nombre: "Dos", posicion: 2, tasa: 333.5, texto: "BBB", variacion: null, elegida: false },

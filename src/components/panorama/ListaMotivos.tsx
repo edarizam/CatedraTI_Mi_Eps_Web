@@ -3,10 +3,10 @@ import { BarraHorizontal } from "@/components/panorama/BarraHorizontal";
 import { largoPorcentaje } from "@/lib/geometria-dibujo";
 import { colorSerie } from "@/lib/eps-colores";
 import { listaSegura, textoCifra } from "@/lib/panorama-vista";
-import type { MotivosSerie } from "@/lib/tipos-api";
+import type { SerieMotivosDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly motivos: readonly MotivosSerie[];
+  readonly motivos: readonly SerieMotivosDto[];
 }
 
 export function ListaMotivos({ motivos }: Props): ReactElement {

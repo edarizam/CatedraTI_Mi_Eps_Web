@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { TEXTO_SIN_FUENTES } from "@/lib/sobre-vista";
-import type { MetadatosResponse } from "@/lib/tipos-api";
+import type { RespuestaMetadatos } from "@/lib/tipos-api";
 
 // RF-4, RF-5: textos tal cual los manda el back.
-export function ListaFuentes({ metadatos }: { readonly metadatos: MetadatosResponse }): ReactElement {
+export function ListaFuentes({ metadatos }: { readonly metadatos: RespuestaMetadatos }): ReactElement {
   const { territorio, mesDesde, mesHasta, fuentes } = metadatos.data;
   return (
     <div className="flex flex-col gap-3">

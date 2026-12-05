@@ -1,5 +1,5 @@
 import { esObjeto } from "@/lib/cache-medellin";
-import type { MetadatosResponse } from "@/lib/tipos-api";
+import type { RespuestaMetadatos } from "@/lib/tipos-api";
 
 export interface SeccionFija {
   readonly titulo: string;
@@ -81,7 +81,7 @@ function esFuenteValida(valor: unknown): boolean {
   return esObjeto(valor) && typeof valor.nombre === "string" && typeof valor.url === "string" && typeof valor.licencia === "string";
 }
 
-export function esMetadatosValido(valor: unknown): valor is MetadatosResponse {
+export function esMetadatosValido(valor: unknown): valor is RespuestaMetadatos {
   if (!esObjeto(valor) || !esObjeto(valor.data)) return false;
   const d = valor.data;
   return (

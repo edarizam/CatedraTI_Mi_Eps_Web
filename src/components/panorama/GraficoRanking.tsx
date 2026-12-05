@@ -7,10 +7,10 @@ import { rutaFicha } from "@/lib/ficha-vista";
 import { largosRelativos } from "@/lib/geometria-dibujo";
 import { colorSerie } from "@/lib/eps-colores";
 import { textoCifra } from "@/lib/panorama-vista";
-import type { PosicionRanking } from "@/lib/tipos-api";
+import type { PuestoRankingDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly ranking: readonly PosicionRanking[];
+  readonly ranking: readonly PuestoRankingDto[];
   readonly semestreBase: string;
 }
 

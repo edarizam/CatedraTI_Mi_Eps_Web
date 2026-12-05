@@ -1,9 +1,9 @@
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { RespuestaPanorama } from "@/lib/tipos-api";
 
 // Copia de EJEMPLO armada con docs/proyecto/arquitectura.md (spec 002, S-2).
 // No son datos reales. Al reemplazarla por una respuesta real de
 // GET /panorama/medellin, meta.datosHasta pasa a ser el valor real (RF-22).
-export const respaldoMedellin: PanoramaResponse = {
+export const respaldoMedellin: RespuestaPanorama = {
   data: {
     alcance: { tipo: "medellin", eps: [] },
     titulo: "Todo Medellín",

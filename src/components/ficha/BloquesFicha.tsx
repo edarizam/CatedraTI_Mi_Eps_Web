@@ -5,10 +5,10 @@ import { ListaMotivos } from "@/components/panorama/ListaMotivos";
 import { RepartoRiesgo } from "@/components/panorama/RepartoRiesgo";
 import { motivosComoSerie, riesgoComoSerie, seriesTendencia } from "@/lib/ficha-vista";
 import { lineaFuente, listaSegura } from "@/lib/panorama-vista";
-import type { FichaEpsResponse } from "@/lib/tipos-api";
+import type { RespuestaFicha } from "@/lib/tipos-api";
 
 // RF-14 a RF-16: los cuatro bloques de la ficha con los componentes del panorama.
-export function BloquesFicha({ ficha }: { readonly ficha: FichaEpsResponse }): ReactElement {
+export function BloquesFicha({ ficha }: { readonly ficha: RespuestaFicha }): ReactElement {
   const linea = lineaFuente(ficha);
   const series = seriesTendencia(ficha);
   const generales = listaSegura(ficha.data.motivos);

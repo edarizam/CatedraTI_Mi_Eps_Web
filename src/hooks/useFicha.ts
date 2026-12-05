@@ -3,7 +3,7 @@ import { obtenerFicha, tieneUrlBase } from "@/lib/api-client";
 import type { IdEps } from "@/lib/catalogo-eps";
 import type { EstadoBack } from "@/lib/estado-back";
 import { esFichaValida } from "@/lib/ficha-vista";
-import type { FichaEpsResponse } from "@/lib/tipos-api";
+import type { RespuestaFicha } from "@/lib/tipos-api";
 import { useCopiaLeida } from "@/hooks/useCopiaLeida";
 import { useEstadoBack } from "@/hooks/useEstadoBack";
 
@@ -16,13 +16,13 @@ export interface VistaFicha {
   readonly puedeReintentarConexion: boolean;
   readonly reintentarConexion: () => void;
   readonly fase: FaseFicha;
-  readonly ficha: FichaEpsResponse | null; // no null solo en "lista"
+  readonly ficha: RespuestaFicha | null; // no null solo en "lista"
   readonly reintentarFicha: () => void;
 }
 
 interface ResultadoFicha {
   readonly clave: string;
-  readonly ficha: FichaEpsResponse | null; // null = error
+  readonly ficha: RespuestaFicha | null; // null = error
 }
 
 // Pide la ficha cuando el back está listo, sin semestre (D-1, D-5). No guarda nada.

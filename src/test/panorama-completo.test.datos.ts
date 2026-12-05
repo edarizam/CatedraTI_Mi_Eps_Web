@@ -1,6 +1,6 @@
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { RespuestaPanorama } from "@/lib/tipos-api";
 
-export const panoramaCompleto: PanoramaResponse = {
+export const panoramaCompleto: RespuestaPanorama = {
   data: {
     alcance: { tipo: "medellin", eps: [] },
     titulo: "Todo Medellín",
@@ -61,7 +61,7 @@ export const panoramaCompleto: PanoramaResponse = {
   meta: { datosHasta: "2026-06", unidad: "reclamos por cada 10.000 afiliados" },
 };
 
-export function variantePanorama(cambios: { semestre: string; datosHasta?: string; semestresDisponibles?: string[] }): PanoramaResponse {
+export function variantePanorama(cambios: { semestre: string; datosHasta?: string; semestresDisponibles?: string[] }): RespuestaPanorama {
   return {
     data: {
       ...panoramaCompleto.data,
@@ -73,7 +73,7 @@ export function variantePanorama(cambios: { semestre: string; datosHasta?: strin
   };
 }
 
-export function panoramaComparacion(cambios: { eps: string[]; titulo: string; semestre?: string }): PanoramaResponse {
+export function panoramaComparacion(cambios: { eps: string[]; titulo: string; semestre?: string }): RespuestaPanorama {
   const semestre = cambios.semestre ?? panoramaCompleto.data.semestre;
   return {
     data: {

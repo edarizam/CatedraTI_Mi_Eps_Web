@@ -1,6 +1,6 @@
-import type { FichaEpsResponse, MotivoItem } from "@/lib/tipos-api";
+import type { RespuestaFicha, MotivoPrincipalDto } from "@/lib/tipos-api";
 
-export const fichaCompleta: FichaEpsResponse = {
+export const fichaCompleta: RespuestaFicha = {
   data: {
     epsId: "savia", nombre: "Savia Salud",
     resumen: "Prueba: resumen de la ficha de Savia Salud en 2026-S1.",
@@ -25,7 +25,7 @@ export const fichaCompleta: FichaEpsResponse = {
   meta: { datosHasta: "2026-06", unidad: "reclamos por cada 10.000 afiliados" },
 };
 
-export function varianteFicha(cambios: { epsId?: string; nombre?: string; datosHasta?: string; motivosEspecificos?: MotivoItem[] }): FichaEpsResponse {
+export function varianteFicha(cambios: { epsId?: string; nombre?: string; datosHasta?: string; motivosEspecificos?: MotivoPrincipalDto[] }): RespuestaFicha {
   return {
     data: {
       ...fichaCompleta.data,

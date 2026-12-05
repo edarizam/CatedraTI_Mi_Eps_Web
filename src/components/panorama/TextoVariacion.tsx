@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { TENDENCIAS } from "@/lib/panorama-vista";
-import type { Variacion } from "@/lib/tipos-api";
+import type { VariacionDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly variacion: Variacion | null;
+  readonly variacion: VariacionDto | null;
   readonly semestreBase: string;
 }
 

@@ -1,10 +1,10 @@
 import type { ReactElement } from "react";
 import { TextoVariacion } from "@/components/panorama/TextoVariacion";
 import { textoCifra } from "@/lib/panorama-vista";
-import type { Indicador } from "@/lib/tipos-api";
+import type { IndicadorDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly indicador: Indicador;
+  readonly indicador: IndicadorDto;
   readonly unidad: string | undefined;
   readonly semestreBase: string;
 }

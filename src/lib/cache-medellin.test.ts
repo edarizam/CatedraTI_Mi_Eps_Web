@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CLAVE_CACHE_MEDELLIN, esCopiaValida, guardarCopiaMedellin, leerCopiaMedellin } from "@/lib/cache-medellin";
 import { respaldoMedellin } from "@/lib/respaldo/medellin";
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { RespuestaPanorama } from "@/lib/tipos-api";
 
-const COPIA_2026_06: PanoramaResponse = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-06" } };
+const COPIA_2026_06: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2026-06" } };
 
 afterEach(() => {
   vi.restoreAllMocks();

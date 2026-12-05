@@ -5,7 +5,7 @@ import { esCopiaValida } from "@/lib/cache-medellin";
 import type { EstadoBack } from "@/lib/estado-back";
 import { type AnuncioComparacion, esCopiaEjemplo, listaSegura, TEXTO_AYUDA_CON_SELECCION, TEXTO_AYUDA_SIN_SELECCION, TITULO_COMPARACION } from "@/lib/panorama-vista";
 import { alternarEnSeleccion, quitarDeSeleccion } from "@/lib/seleccion-url";
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { RespuestaPanorama } from "@/lib/tipos-api";
 import { useCopiaLeida } from "@/hooks/useCopiaLeida";
 import { useEstadoBack } from "@/hooks/useEstadoBack";
 import { useSeleccionEps } from "@/hooks/useSeleccionEps";
@@ -19,10 +19,10 @@ export interface VistaPanorama {
   readonly contador: number;
   readonly puedeReintentarConexion: boolean;
   readonly reintentarConexion: () => void;
-  readonly copiaMedellin: PanoramaResponse;
+  readonly copiaMedellin: RespuestaPanorama;
   readonly copiaEsEjemplo: boolean;
   readonly fase: FasePanorama;
-  readonly panoramaMostrado: PanoramaResponse | null;
+  readonly panoramaMostrado: RespuestaPanorama | null;
   readonly titulo: string;
   readonly semestreSeleccionado: string;
   readonly opcionesSemestre: readonly string[];
@@ -40,7 +40,7 @@ export interface VistaPanorama {
 
 interface ResultadoPeticion {
   readonly clave: string;
-  readonly panorama: PanoramaResponse | null; // null significa error
+  readonly panorama: RespuestaPanorama | null; // null significa error
 }
 
 const SIN_SELECCION: readonly IdEps[] = [];
@@ -128,7 +128,7 @@ export function usePanorama(): VistaPanorama {
     : vigente.panorama === null ? "error"
     : tipoPeticion === "comparacion" ? "comparacion"
     : "semestre";
-  const panoramaMostrado: PanoramaResponse | null = fase === "copia" ? copia : (vigente?.panorama ?? null);
+  const panoramaMostrado: RespuestaPanorama | null = fase === "copia" ? copia : (vigente?.panorama ?? null);
   const titulo =
     modo === "comparacion" && (fase === "cargando" || fase === "error")
       ? TITULO_COMPARACION

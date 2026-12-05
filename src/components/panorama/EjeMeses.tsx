@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { AlineacionEtiqueta, EtiquetaEje } from "@/lib/geometria-dibujo";
-import type { PuntoSerie } from "@/lib/tipos-api";
+import type { PuntoDto } from "@/lib/tipos-api";
 
 const CLASE_ALINEACION: Readonly<Record<AlineacionEtiqueta, string>> = {
   inicio: "absolute top-0 whitespace-nowrap text-sm text-gray-700",
@@ -10,7 +10,7 @@ const CLASE_ALINEACION: Readonly<Record<AlineacionEtiqueta, string>> = {
 
 interface Props {
   readonly etiquetas: readonly EtiquetaEje[];
-  readonly puntos: readonly PuntoSerie[];
+  readonly puntos: readonly PuntoDto[];
   readonly visibilidad: "celular" | "escritorio";
 }
 

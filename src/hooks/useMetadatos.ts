@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { obtenerMetadatos, tieneUrlBase } from "@/lib/api-client";
 import type { EstadoBack } from "@/lib/estado-back";
 import { esMetadatosValido } from "@/lib/sobre-vista";
-import type { MetadatosResponse } from "@/lib/tipos-api";
+import type { RespuestaMetadatos } from "@/lib/tipos-api";
 import { useCopiaLeida } from "@/hooks/useCopiaLeida";
 import { useEstadoBack } from "@/hooks/useEstadoBack";
 
@@ -15,13 +15,13 @@ export interface VistaMetadatos {
   readonly puedeReintentarConexion: boolean;
   readonly reintentarConexion: () => void;
   readonly fase: FaseMetadatos;
-  readonly metadatos: MetadatosResponse | null; // no null solo en "lista"
+  readonly metadatos: RespuestaMetadatos | null; // no null solo en "lista"
   readonly reintentarMetadatos: () => void;
 }
 
 interface Resultado {
   readonly clave: number;
-  readonly metadatos: MetadatosResponse | null; // null = error
+  readonly metadatos: RespuestaMetadatos | null; // null = error
 }
 
 // Pide /metadatos cuando el back está listo. No guarda nada (RF-3, RF-9).

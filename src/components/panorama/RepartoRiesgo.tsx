@@ -3,10 +3,10 @@ import { BarraHorizontal } from "@/components/panorama/BarraHorizontal";
 import { largoPorcentaje } from "@/lib/geometria-dibujo";
 import { colorSerie } from "@/lib/eps-colores";
 import { listaSegura, nombreNivel, textoCifra } from "@/lib/panorama-vista";
-import type { RiesgoSerie } from "@/lib/tipos-api";
+import type { SerieRiesgoDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly riesgo: readonly RiesgoSerie[];
+  readonly riesgo: readonly SerieRiesgoDto[];
 }
 
 export function RepartoRiesgo({ riesgo }: Props): ReactElement {
