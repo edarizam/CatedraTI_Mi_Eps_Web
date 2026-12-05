@@ -43,7 +43,7 @@ Cómo trabajar estas tareas:
   - Comando: el de verificación.
   - Hecho cuando: el comando termina en 0 y `next build` no muestra errores de `usePathname` ni de `Suspense`.
 
-- [ ] **T3. Contenedor por página, tarjetas de bloque y eje por contenedor.** RF-9, RF-10, RF-23, RF-29
+- [x] **T3. Contenedor por página, tarjetas de bloque y eje por contenedor.** RF-9, RF-10, RF-23, RF-29
   - Archivos:
     - `src/app/layout.tsx`
     - `src/app/sobre/page.tsx`

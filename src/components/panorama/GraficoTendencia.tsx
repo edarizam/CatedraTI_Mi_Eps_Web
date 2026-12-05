@@ -33,7 +33,7 @@ export function GraficoTendencia({ series }: Props): ReactElement {
   return (
     <div className="flex flex-col gap-3">
       <LeyendaSeries series={series} />
-      <div>
+      <div className="@container">
         <svg
           role="img"
           aria-label="Gráfico de líneas de la tendencia mensual; los valores están en la tabla"

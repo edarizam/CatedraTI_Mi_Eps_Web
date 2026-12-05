@@ -20,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className="flex min-h-dvh flex-col bg-fondo font-sans text-base text-tinta antialiased">
         <Encabezado />
         <AvisoDiscreto />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
+        <main className="flex w-full flex-1 flex-col">{children}</main>
         <EspacioBotonChat />
         <Chat />
       </body>

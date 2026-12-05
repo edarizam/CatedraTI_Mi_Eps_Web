@@ -16,7 +16,7 @@ interface Props {
 
 export function EjeMeses({ etiquetas, puntos, visibilidad }: Props): ReactElement {
   return (
-    <div aria-hidden="true" className={visibilidad === "celular" ? "relative h-6 lg:hidden" : "relative hidden h-6 lg:block"}>
+    <div aria-hidden="true" className={visibilidad === "celular" ? "relative h-6 @2xl:hidden" : "relative hidden h-6 @2xl:block"}>
       {etiquetas.map((e) => (
         <span key={e.indice} className={CLASE_ALINEACION[e.alineacion]} style={{ left: e.izquierda }}>
           {puntos[e.indice]?.etiqueta}
