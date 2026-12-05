@@ -143,7 +143,7 @@ Cómo trabajar estas tareas:
     - la tabla de rutas de `next build` lista `/icon.svg`;
     - `fd` imprime solo `src/app/icon.svg`.
 
-- [ ] **T9. Actualizar `docs/diseno.md`.** Criterios
+- [x] **T9. Actualizar `docs/diseno.md`.** Criterios
   - Archivos: `docs/diseno.md`.
   - Pasos:
     1. Reemplazar las viñetas bajo "## Estructura de la página" por estas, con el mismo formato de lista:
