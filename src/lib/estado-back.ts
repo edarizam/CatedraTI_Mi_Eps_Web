@@ -131,8 +131,8 @@ export function reintentar(): void {
 }
 
 function leerDatosHastaSalud(salud: unknown): string | null {
-  if (!esObjeto(salud) || !esObjeto(salud.data)) return null;
-  const v = salud.data.datosHasta;
+  if (!esObjeto(salud) || !esObjeto(salud.meta)) return null;
+  const v = salud.meta.datosHasta;
   return typeof v === "string" ? v : null;
 }
 

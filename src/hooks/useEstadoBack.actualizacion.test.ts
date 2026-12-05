@@ -14,7 +14,7 @@ function respuestaJson(cuerpo: unknown, estado = 200): Response {
   return new Response(JSON.stringify(cuerpo), { status: estado, headers: { "Content-Type": "application/json" } });
 }
 function salud(datosHasta: string): Response {
-  return respuestaJson({ data: { estado: "ok", datosHasta }, meta: { datosHasta } });
+  return respuestaJson({ data: { estado: "ok", version: "0.1.0" }, meta: { datosHasta } });
 }
 function nuncaResponde(_url: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   return new Promise((_resolver, rechazar) => {
@@ -69,13 +69,35 @@ describe("useEstadoBack: actualización", () => {
     expect(Object.keys(localStorage)).toEqual(["mieps:medellin"]);
   });
 
-  it("trata un /salud sin datosHasta de texto como distinto", async () => {
-    enrutar(() => respuestaJson({ data: { estado: "ok" }, meta: { datosHasta: "x" } }), () => respuestaJson(COPIA_2026_06));
+  it("trata un /salud sin meta.datosHasta de texto como distinto (RF-41)", async () => {
+    enrutar(() => respuestaJson({ data: { estado: "ok", version: "0.1.0" }, meta: { datosHasta: 5 } }), () => respuestaJson(COPIA_2026_06));
     const { result } = renderHook(() => useEstadoBack());
     await avanzar(0);
     expect(result.current.estado).toBe("listo");
     expect(fetchFalso).toHaveBeenCalledTimes(2);
     expect(result.current.copiaMedellin.meta.datosHasta).toBe("2026-06");
+  });
+
+  it("toma la versión de meta.datosHasta e ignora data.datosHasta (RF-41, RF-42)", async () => {
+    const copia: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2030-01" } };
+    localStorage.setItem(CLAVE, JSON.stringify(copia));
+    enrutar(() => respuestaJson({ data: { estado: "ok", version: "0.1.0", datosHasta: "2030-02" }, meta: { datosHasta: "2030-01" } }), () => respuestaJson(copia));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(result.current.estado).toBe("listo");
+    expect(fetchFalso).toHaveBeenCalledTimes(1);
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2030-01");
+  });
+
+  it("pide el panorama si meta.datosHasta cambia aunque data.datosHasta coincida (RF-41)", async () => {
+    const copia: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2030-01" } };
+    const nueva: RespuestaPanorama = { ...respaldoMedellin, meta: { ...respaldoMedellin.meta, datosHasta: "2030-02" } };
+    localStorage.setItem(CLAVE, JSON.stringify(copia));
+    enrutar(() => respuestaJson({ data: { estado: "ok", version: "0.1.0", datosHasta: "2030-01" }, meta: { datosHasta: "2030-02" } }), () => respuestaJson(nueva));
+    const { result } = renderHook(() => useEstadoBack());
+    await avanzar(0);
+    expect(fetchFalso).toHaveBeenCalledTimes(2);
+    expect(result.current.copiaMedellin.meta.datosHasta).toBe("2030-02");
   });
 
   it("con datosHasta igual no pide el panorama", async () => {

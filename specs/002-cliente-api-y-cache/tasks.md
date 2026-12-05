@@ -809,7 +809,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0 y las seis pruebas dan lo esperado.
 
-- [ ] **T12. La versión de los datos sale de `meta.datosHasta` de `/salud`.** RF-41, RF-42 (D-9)
+- [x] **T12. La versión de los datos sale de `meta.datosHasta` de `/salud`.** RF-41, RF-42 (D-9)
   - Skills: `sdd`, `vercel-react-best-practices`.
   - Archivos: modificar `src/hooks/useEstadoBack.actualizacion.test.ts` y `src/lib/estado-back.ts`.
   - Pasos:
