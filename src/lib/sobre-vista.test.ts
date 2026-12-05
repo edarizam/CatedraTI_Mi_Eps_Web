@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REPOSITORIOS, SECCIONES_FIJAS, esMetadatosValido } from "@/lib/sobre-vista";
+import { REPOSITORIOS, SECCIONES_ANTES, SECCIONES_DESPUES, esMetadatosValido } from "@/lib/sobre-vista";
 
 const valido = {
   data: { territorio: "Medellín", mesDesde: "2025-01", mesHasta: "2026-06", fuentes: [{ nombre: "Supersalud", url: "https://x", licencia: "CC BY 4.0" }] },
@@ -7,11 +7,11 @@ const valido = {
 };
 
 describe("sobre-vista", () => {
-  it("V-1: las cuatro secciones fijas tienen título y texto, sin cifras", () => {
-    expect(SECCIONES_FIJAS.map((s) => s.titulo)).toEqual(["Quiénes somos", "Objetivo", "Método", "Límites"]);
-    for (const s of SECCIONES_FIJAS) {
-      expect(s.parrafos.length).toBeGreaterThan(0);
-      expect(s.parrafos.join(" ")).not.toMatch(/\d/);
+  it("V-1: las secciones fijas tienen título y contenido", () => {
+    expect(SECCIONES_ANTES.map((s) => s.titulo)).toEqual(["La pregunta", "Qué encuentras"]);
+    expect(SECCIONES_DESPUES.map((s) => s.titulo)).toEqual(["Cómo leer las cifras", "Privacidad", "Importante"]);
+    for (const s of [...SECCIONES_ANTES, ...SECCIONES_DESPUES]) {
+      expect(s.parrafos.length + (s.items?.length ?? 0)).toBeGreaterThan(0);
     }
   });
 

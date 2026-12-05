@@ -13,15 +13,17 @@ Contrato que ya existe (`obtenerMetadatos` de la 002): `GET /metadatos` devuelve
 
 **Supuesto S-2.** El back no está desplegado (MEMORY). Hoy `/sobre` pide `GET /salud` (lo hace el chat del marco común) y, sin URL, queda en "sin conexión": se ve el contenido fijo y un aviso en el bloque de fuentes.
 
+> Nota de cambio (2026-12-04): el texto definitivo de Andrés reemplaza el provisional (S-1). Secciones de `/sobre` en orden: introducción, "La pregunta", "Qué encuentras", "De dónde salen los datos" (fuentes de `/metadatos` y párrafo fijo de alcance), "Cómo leer las cifras", "Privacidad", "Importante" y "Repositorios". Se actualizan RF-1 y RF-3.
+
 ## Historias de usuario
 - HU-1. Como persona afiliada, quiero saber quién hace esta herramienta, con qué datos y qué límites tiene.
 - HU-2. Como persona afiliada, quiero ver las fuentes con su licencia y un enlace a cada una.
 - HU-3. Como persona que cerró el aviso, quiero que no vuelva a aparecer en mis próximas visitas.
 
 ## Requisitos funcionales (EARS)
-- RF-1: EL SISTEMA muestra en `/sobre`, sin esperar al back, el título "Sobre el proyecto" y las secciones fijas "Quiénes somos", "Objetivo", "Método" y "Límites", con el texto de `src/lib/sobre-vista.ts` (S-1).
+- RF-1: EL SISTEMA muestra en `/sobre`, sin esperar al back, el título "Sobre el proyecto", un párrafo de introducción y las secciones fijas "La pregunta", "Qué encuentras", "Cómo leer las cifras", "Privacidad" e "Importante", con el texto de Andrés de `src/lib/sobre-vista.ts` (S-1).
 - RF-2: EL SISTEMA muestra en `/sobre` una sección "Repositorios" con enlaces a los repositorios del front y del back (se abren en la misma pestaña, con nombre visible).
-- RF-3: EL SISTEMA muestra en `/sobre` la sección "Fuentes y licencias" que pide `obtenerMetadatos` cuando el estado del back es `listo`.
+- RF-3: EL SISTEMA muestra en `/sobre` la sección "De dónde salen los datos" (antes "Fuentes y licencias"), con la lista de fuentes que pide `obtenerMetadatos` cuando el estado del back es `listo`.
 - RF-4: CUANDO `/metadatos` responde con una respuesta válida (`data` objeto con `territorio`, `mesDesde` y `mesHasta` de tipo texto y `fuentes` lista), EL SISTEMA muestra el territorio y el rango `mesDesde` a `mesHasta` y, por cada fuente, su nombre como enlace a `url`, y su licencia, todo tal cual lo manda el back.
 - RF-5: SI la respuesta es válida pero `fuentes` está vacía, ENTONCES EL SISTEMA muestra "Aún no hay fuentes para mostrar." (estado vacío).
 - RF-6: MIENTRAS el estado del back es `conectando` o la petición está en curso, EL SISTEMA muestra un esqueleto con el texto accesible "Cargando las fuentes…".

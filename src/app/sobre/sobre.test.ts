@@ -54,11 +54,13 @@ afterEach(() => {
 });
 
 describe("/sobre (RF-1 a RF-9)", () => {
-  it("S-1: muestra título, secciones fijas y repositorios sin esperar al back", () => {
+  it("S-1: muestra título, intro, secciones fijas y repositorios sin esperar al back", () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     render(createElement(Sobre));
     expect(screen.getByRole("heading", { level: 1, name: "Sobre el proyecto" })).toBeTruthy();
-    for (const t of ["Quiénes somos", "Objetivo", "Método", "Límites", "Repositorios", "Fuentes y licencias"]) {
+    expect(screen.getByText(/Mi EPS en cifras muestra cómo les va a las EPS/)).toBeTruthy();
+    expect(screen.getByText(/Incluimos los reclamos de residentes de Medellín/)).toBeTruthy();
+    for (const t of ["La pregunta", "Qué encuentras", "De dónde salen los datos", "Cómo leer las cifras", "Privacidad", "Importante", "Repositorios"]) {
       expect(screen.getByRole("heading", { level: 2, name: t })).toBeTruthy();
     }
     const enlaces = screen.getAllByRole("link").map((a) => a.getAttribute("href"));

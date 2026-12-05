@@ -4,32 +4,60 @@ import type { MetadatosResponse } from "@/lib/tipos-api";
 export interface SeccionFija {
   readonly titulo: string;
   readonly parrafos: readonly string[];
+  readonly items?: readonly string[];
 }
 
-// TEXTO PROVISIONAL (spec 007, S-1): reemplazar por el texto de Andrés. Sin cifras.
-export const SECCIONES_FIJAS: readonly SeccionFija[] = [
+// Texto de Andrés (cambio a la spec 007, 2026-12-04). Copy fijo de la interfaz.
+export const INTRO_SOBRE =
+  "Mi EPS en cifras muestra cómo les va a las EPS en reclamos de salud en Medellín. Es un proyecto de la Cátedra Industria TI de la Universidad Nacional de Colombia, Sede Medellín, hecho por Juan José González Morales, Gerson Bedoya Hinestroza, María Camila Agudelo Espinosa, José Miguel Pulgarín Agudelo y Edinson Andrés Ariza Mendoza.";
+
+// Van antes de "De dónde salen los datos".
+export const SECCIONES_ANTES: readonly SeccionFija[] = [
   {
-    titulo: "Quiénes somos",
-    parrafos: ["Somos un equipo de la Cátedra Industria TI de la Universidad Nacional de Colombia, Sede Medellín."],
-  },
-  {
-    titulo: "Objetivo",
+    titulo: "La pregunta",
     parrafos: [
-      "Ayudar a las personas afiliadas en Medellín a entender cómo se reparten los reclamos contra las EPS, comparar entre ellas y saber cómo reclamar.",
+      "¿Qué EPS acumulan más reclamos por cada 10.000 afiliados en Medellín, y mejoraron o empeoraron entre el primer semestre de 2025 y el de 2026?",
     ],
   },
   {
-    titulo: "Método",
-    parrafos: [
-      "Usamos datos abiertos de reclamos y de afiliados. Todas las cifras se calculan en nuestro servidor a partir de esos datos y la interfaz solo las muestra.",
-      "El chat responde con esas mismas cifras; la inteligencia artificial solo redacta la respuesta.",
+    titulo: "Qué encuentras",
+    parrafos: [],
+    items: [
+      "El panorama de la ciudad y la comparación entre EPS.",
+      "La ficha de cada EPS: tendencia mensual, motivos más frecuentes y nivel de riesgo.",
+      "Un chat para preguntarle a los datos y orientarte sobre cómo reclamar.",
+    ],
+  },
+];
+
+export const TITULO_FUENTES = "De dónde salen los datos";
+
+// Texto fijo que va debajo de la lista de fuentes (la lista viene de /metadatos).
+export const PARRAFO_ALCANCE =
+  "Incluimos los reclamos de residentes de Medellín a las seis EPS con 1.000 afiliados o más: EPS Sura, Savia Salud, Salud Total, Nueva EPS, Sanitas y Coosalud. Periodo: enero de 2025 a junio de 2026.";
+
+// Van después de "De dónde salen los datos".
+export const SECCIONES_DESPUES: readonly SeccionFija[] = [
+  {
+    titulo: "Cómo leer las cifras",
+    parrafos: [],
+    items: [
+      "Comparamos por cada 10.000 afiliados para que EPS de distinto tamaño se puedan mirar juntas.",
+      "Los afiliados son una foto reciente y se usan para todos los semestres. Si una EPS ganó o perdió afiliados, el cambio de su tasa se distorsiona.",
+      "Los afiliados superan la población que proyecta el DANE para 2026: las tasas sirven para comparar EPS, no como porcentaje de la población.",
+      "Más reclamos puede reflejar peor servicio o más uso del canal de Supersalud.",
     ],
   },
   {
-    titulo: "Límites",
+    titulo: "Privacidad",
     parrafos: [
-      "Solo mostramos datos agregados de Medellín. Los conteos muy pequeños no se publican para proteger la privacidad.",
-      "Esta herramienta es informativa: no reemplaza la asesoría de la Superintendencia Nacional de Salud ni de tu EPS.",
+      "Solo publicamos totales, nunca datos de personas. No se muestran conteos de 1 a 4. Los mensajes del chat no los guardamos. Cuando el chat responde con inteligencia artificial, tus preguntas se procesan con Gemini, de Google: no escribas datos personales ni de salud que te identifiquen.",
+    ],
+  },
+  {
+    titulo: "Importante",
+    parrafos: [
+      "Esta app orienta; no es asesoría legal ni médica. Si hay riesgo para la vida o la integridad, acude primero a urgencias.",
     ],
   },
 ];

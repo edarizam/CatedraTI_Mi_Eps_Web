@@ -7,7 +7,7 @@ import { ListaFuentes } from "@/components/sobre/ListaFuentes";
 import { useAnuncioEstado } from "@/hooks/useAnuncioEstado";
 import { useMetadatos } from "@/hooks/useMetadatos";
 import { CLASE_BOTON } from "@/lib/panorama-vista";
-import { TEXTO_CARGANDO_FUENTES, TEXTO_ERROR_FUENTES, TEXTO_ESPERA_FUENTES } from "@/lib/sobre-vista";
+import { PARRAFO_ALCANCE, TEXTO_CARGANDO_FUENTES, TEXTO_ERROR_FUENTES, TEXTO_ESPERA_FUENTES, TITULO_FUENTES } from "@/lib/sobre-vista";
 
 export function PanelFuentes(): ReactElement {
   const vista = useMetadatos();
@@ -16,7 +16,7 @@ export function PanelFuentes(): ReactElement {
     <section aria-labelledby="titulo-fuentes" className="flex flex-col gap-3">
       <RegionEstado mensaje={anuncio} />
       <h2 id="titulo-fuentes" className="text-xl font-semibold text-gray-900">
-        Fuentes y licencias
+        {TITULO_FUENTES}
       </h2>
       {vista.montada && (
         <AvisoConexion
@@ -44,6 +44,7 @@ export function PanelFuentes(): ReactElement {
         </div>
       )}
       {vista.metadatos !== null && <ListaFuentes metadatos={vista.metadatos} />}
+      <p className="text-base text-gray-900">{PARRAFO_ALCANCE}</p>
     </section>
   );
 }
