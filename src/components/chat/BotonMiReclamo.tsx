@@ -10,7 +10,7 @@ export function BotonMiReclamo(): ReactElement {
       type="button"
       aria-haspopup="dialog"
       onClick={() => abrirChatConPregunta(PREGUNTA_MI_RECLAMO)}
-      className="inline-flex min-h-11 items-center rounded-md border border-gray-400 bg-white px-3 text-base font-medium text-gray-900 hover:bg-gray-100"
+      className="inline-flex min-h-11 items-center self-start rounded-full bg-ambar px-4.5 text-base font-semibold text-tinta hover:bg-[#F5C870] sm:self-auto"
     >
       {TEXTO_MI_RECLAMO}
     </button>

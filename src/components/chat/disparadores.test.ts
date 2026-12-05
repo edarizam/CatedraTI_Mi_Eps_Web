@@ -29,11 +29,11 @@ function dialogo(): HTMLDialogElement {
 }
 
 describe("Disparadores: Mi reclamo y Te orientamos (RF-2, RF-3, RF-5, RF-8)", () => {
-  it("T-1: el encabezado tiene Mi reclamo después de Sobre el proyecto", async () => {
+  it("T-1: el encabezado tiene Menú, Panorama, Sobre el proyecto y Mi reclamo", async () => {
     montarDisparadores();
     await avanzar(0);
     const textos = Array.from(document.querySelectorAll("header a, header button")).map((e) => e.textContent);
-    expect(textos).toEqual(["Mi EPS en cifras", "Sobre el proyecto", "Mi reclamo"]);
+    expect(textos).toEqual(["Mi EPS en cifras", "Menú", "Panorama", "Sobre el proyecto", "Mi reclamo"]);
     expect(screen.getByRole("button", { name: "Mi reclamo" }).getAttribute("aria-haspopup")).toBe("dialog");
   });
 

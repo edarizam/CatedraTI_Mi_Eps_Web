@@ -14,15 +14,15 @@ export function AvisoDiscreto(): ReactElement | null {
   }
 
   return (
-    <section aria-label="Aviso" className="border-b border-gray-200 bg-gray-100">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-1">
+    <section aria-label="Aviso" data-fondo="oscuro" className="border-t border-white/10 bg-tinta text-hero-texto">
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-2 px-4 py-1 sm:px-8">
         <p className="text-base">
           {TEXTO_AVISO_INICIO}{" "}
           <button
             type="button"
             aria-haspopup="dialog"
             onClick={() => abrirChatConPregunta(PREGUNTA_AVISO)}
-            className="inline-flex min-h-11 items-center font-medium underline underline-offset-2 hover:text-gray-700"
+            className="inline-flex min-h-11 items-center font-semibold text-ambar underline underline-offset-2 hover:text-white"
           >
             {TEXTO_BOTON_AVISO}
           </button>
@@ -31,7 +31,7 @@ export function AvisoDiscreto(): ReactElement | null {
           type="button"
           aria-label="Cerrar aviso"
           onClick={cerrarAviso}
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-2xl leading-none"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-2xl leading-none text-white hover:bg-white/10"
         >
           <span aria-hidden="true">×</span>
         </button>

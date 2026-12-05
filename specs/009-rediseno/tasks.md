@@ -27,7 +27,7 @@ Cómo trabajar estas tareas:
   - Comando: el de verificación.
   - Hecho cuando: el comando termina en 0 y los casos de 6.1 pasan.
 
-- [ ] **T2. Encabezado oscuro, menú, enlace activo y aviso.** RF-3, RF-4, RF-5, RF-6
+- [x] **T2. Encabezado oscuro, menú, enlace activo y aviso.** RF-3, RF-4, RF-5, RF-6
   - Archivos:
     - `src/components/Encabezado.tsx`
     - `src/components/MenuPrincipal.tsx` (crear)
