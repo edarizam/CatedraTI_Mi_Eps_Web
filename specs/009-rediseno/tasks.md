@@ -113,7 +113,7 @@ Cómo trabajar estas tareas:
   - Comando: el de verificación.
   - Hecho cuando: el comando termina en 0.
 
-- [ ] **T7. Integrar el panorama y borrar lo viejo.** RF-11, RF-16, RF-21, RF-22, RF-23, RF-24, RNF-5
+- [x] **T7. Integrar el panorama y borrar lo viejo.** RF-11, RF-16, RF-21, RF-22, RF-23, RF-24, RNF-5
   - Archivos:
     - `src/components/panorama/PanelPanorama.tsx`
     - `src/components/panorama/BloquesPanorama.tsx`

@@ -12,26 +12,6 @@ function BloquesGrises(): ReactElement {
   );
 }
 
-export function EsqueletoPanorama(): ReactElement {
-  return (
-    <div aria-busy="true" className="flex flex-col gap-6">
-      <p className="sr-only">Cargando el panorama…</p>
-      <div aria-hidden="true" className="h-9 w-48 animate-pulse rounded-md bg-gray-200 motion-reduce:animate-none" />
-      <div aria-hidden="true" className="h-6 w-full max-w-xl animate-pulse rounded-md bg-gray-200 motion-reduce:animate-none" />
-      <BloquesGrises />
-    </div>
-  );
-}
-
-export function EsqueletoResumen(): ReactElement {
-  return (
-    <div aria-busy="true">
-      <p className="sr-only">Cargando el panorama…</p>
-      <div aria-hidden="true" className="h-6 w-full max-w-xl animate-pulse rounded-md bg-gray-200 motion-reduce:animate-none" />
-    </div>
-  );
-}
-
 export function EsqueletoHero(): ReactElement {
   return (
     <div aria-busy="true" className="flex flex-col gap-4">

@@ -74,13 +74,13 @@ function vistaActiva(modo: "visible" | "hidden"): ReactElement {
 function h1(): string | null {
   return screen.getByRole("heading", { level: 1 }).textContent;
 }
-function hayQuitar(): boolean {
-  return document.querySelector('[aria-label^="Quitar "]') !== null;
+function hayElegida(): boolean {
+  return document.querySelector('[aria-pressed="true"]') !== null;
 }
-function casillaSavia(contenedor: HTMLElement): HTMLInputElement {
-  const casilla = within(contenedor.querySelector<HTMLElement>('[data-zona="barra-lateral"]') ?? contenedor).getByRole("checkbox", { name: "Savia Salud" });
-  if (!(casilla instanceof HTMLInputElement)) throw new Error("La casilla de Savia no es un input");
-  return casilla;
+function pildoraSavia(contenedor: HTMLElement): HTMLButtonElement {
+  const pildora = within(contenedor).getByRole("button", { name: "Savia Salud" });
+  if (!(pildora instanceof HTMLButtonElement)) throw new Error("La píldora de Savia no es un botón");
+  return pildora;
 }
 
 beforeEach(() => {
@@ -114,8 +114,8 @@ describe("PanelPanorama: navegación de Next y del navegador (B-1)", () => {
     expect(h1()).toBe("Comparación de 1 EPS");
     await navegarNext("/");
     expect(h1()).toBe("Todo Medellín");
-    expect(hayQuitar()).toBe(false);
-    expect(casillaSavia(container).checked).toBe(false);
+    expect(hayElegida()).toBe(false);
+    expect(pildoraSavia(container).getAttribute("aria-pressed")).toBe("false");
     expect(comparaciones).toHaveLength(1);
   });
 
@@ -161,7 +161,7 @@ describe("PanelPanorama: navegación de Next y del navegador (B-1)", () => {
     rerender(vistaActiva("visible"));
     await avanzar(0);
     expect(h1()).toBe("Todo Medellín");
-    expect(hayQuitar()).toBe(false);
+    expect(hayElegida()).toBe(false);
     expect(comparaciones).toHaveLength(1);
   });
 

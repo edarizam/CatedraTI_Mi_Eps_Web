@@ -91,7 +91,7 @@ describe("PanelPanorama en el navegador", () => {
     expect(screen.getByText("Podrás cambiar de semestre cuando conectemos con los datos.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Reintentar" })).toBeNull();
     expect(screen.getByRole<HTMLSelectElement>("combobox").disabled).toBe(true);
-    expect(screen.getAllByText("Fuente: Supersalud y ADRES · Semestre 2026-S1")).toHaveLength(5);
+    expect(screen.getAllByText("Fuente: Supersalud y ADRES · Semestre 2026-S1")).toHaveLength(4);
   });
 
   it("sin URL y sin copia muestra el Medellín real del respaldo, sin marcas de origen (RF-21, RF-48)", async () => {
@@ -123,6 +123,7 @@ describe("PanelPanorama en el navegador", () => {
     expect(textos.some((t) => t.includes("de ejemplo"))).toBe(false);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Todo Medellín");
     expect(screen.getByText("Prueba: resumen del panorama de 2026-S1.")).toBeTruthy();
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["¿Qué EPS recibe más reclamos?", "Mes a mes", "¿Por qué reclama la gente?", "¿Qué tan urgentes son?"]);
     const sura = screen.getByRole("link", { name: "6. Sura, ver ficha" }).closest("li");
     expect(sura?.textContent).toContain("menos de 5 reclamos");
     const trato = screen.getByText("Trato del personal de salud").closest("li");

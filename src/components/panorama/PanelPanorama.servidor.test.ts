@@ -25,10 +25,11 @@ describe("PanelPanorama en el servidor", () => {
     expect(html).not.toContain("<h1");
   });
 
-  it("pinta el selector de EPS sin marcar y deshabilitado, sin etiquetas (RF-13)", () => {
+  it("pinta las píldoras sin presionar y deshabilitadas (RF-17, RF-22)", () => {
     const html = renderToString(createElement(PanelPanorama));
-    expect(html.split('type="checkbox"').length - 1).toBe(6);
-    expect(html).not.toContain('checked=""');
+    expect(html.split('aria-pressed="false"').length - 1).toBe(6);
+    expect(html).not.toContain('aria-pressed="true"');
+    expect(html).not.toContain('type="checkbox"');
     expect(html.split('disabled=""').length - 1).toBeGreaterThanOrEqual(6);
     expect(html).toContain("Podrás comparar EPS cuando conectemos con los datos.");
     expect(html).not.toContain("Quitar ");
