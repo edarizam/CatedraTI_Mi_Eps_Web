@@ -1235,7 +1235,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm install --frozen-lockfile && pnpm lint && pnpm typecheck && pnpm build && pnpm test`
   - Hecho cuando: las nueve comprobaciones dan lo esperado y el informe incluye la salida del paso 5.
 
-- [ ] **T19. Verificación visual con Chrome DevTools: back real y back apagado.** RF-45, RF-46, RF-48, RF-49, RNF-9
+- [x] **T19. Verificación visual con Chrome DevTools: back real y back apagado.** RF-45, RF-46, RF-48, RF-49, RNF-9
   - Skills: `sdd`, `ui-mi-eps`, `web-design-guidelines`.
   - Archivos: ninguno. Si algo falla, no corrijas: responde `BLOQUEADO:` con la captura, la URL, el ancho y lo que se vio.
   - Revisión común (la "revisión R"), en cada página y en cada ancho, con el MCP chrome-devtools:
