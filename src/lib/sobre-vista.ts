@@ -78,7 +78,7 @@ export const TEXTO_ERROR_FUENTES = "No pudimos cargar las fuentes.";
 export const TEXTO_SIN_FUENTES = "Aún no hay fuentes para mostrar.";
 
 function esFuenteValida(valor: unknown): boolean {
-  return esObjeto(valor) && typeof valor.nombre === "string" && typeof valor.url === "string" && typeof valor.licencia === "string";
+  return esObjeto(valor) && typeof valor.nombre === "string" && typeof valor.licencia === "string";
 }
 
 export function esMetadatosValido(valor: unknown): valor is RespuestaMetadatos {
@@ -86,8 +86,8 @@ export function esMetadatosValido(valor: unknown): valor is RespuestaMetadatos {
   const d = valor.data;
   return (
     typeof d.territorio === "string" &&
-    typeof d.mesDesde === "string" &&
-    typeof d.mesHasta === "string" &&
+    esObjeto(d.periodo) &&
+    typeof d.periodo.texto === "string" &&
     Array.isArray(d.fuentes) &&
     d.fuentes.every(esFuenteValida)
   );

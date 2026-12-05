@@ -137,7 +137,7 @@ export function usePanorama(): VistaPanorama {
     fase === "comparacion" && panoramaMostrado !== null
       ? panoramaMostrado.data.semestre // RF-28a, D-6
       : (semestreVigente ?? copia.data.semestre);
-  const lista = listaSegura(copia.data.semestresDisponibles);
+  const lista = listaSegura(copia.data.semestresDisponibles).map((opcion) => opcion.codigo);
   const opcionesSemestre = lista.includes(semestreSeleccionado) ? lista : [semestreSeleccionado, ...lista];
   const textoAyudaEps = comparacionHabilitada
     ? null

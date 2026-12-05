@@ -26,8 +26,8 @@ export function TablaTendencia({ series, id, oculta }: Props): ReactElement {
           </thead>
           <tbody>
             {listaSegura(s.puntos).map((p, j) => (
-              <tr key={`${p.mes}-${j}`}>
-                <td className="border-b border-gray-200 py-2">{p.mes}</td>
+              <tr key={`${p.periodo}-${j}`}>
+                <td className="border-b border-gray-200 py-2">{p.periodo}</td>
                 <td className="border-b border-gray-200 py-2 tabular-nums">{textoCifra(p.valor, p.texto)}</td>
               </tr>
             ))}

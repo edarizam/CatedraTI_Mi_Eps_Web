@@ -474,7 +474,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0, `src/lib/api-types.ts` no cambió (`git diff --exit-code src/lib/api-types.ts` sale con 0) y las dos pruebas dan lo esperado.
 
-- [ ] **T11. Tipos del contrato real y todo compilando.** RF-1, RF-2, RF-4, RF-44, RF-45 (ficha, motivos, ranking y `/sobre`)
+- [x] **T11. Tipos del contrato real y todo compilando.** RF-1, RF-2, RF-4, RF-44, RF-45 (ficha, motivos, ranking y `/sobre`)
   - Skills: `sdd`, `ui-mi-eps`.
   - Archivos:
     - Generar `src/lib/api-types.ts`; borrar `contrato/openapi.provisional.json`.

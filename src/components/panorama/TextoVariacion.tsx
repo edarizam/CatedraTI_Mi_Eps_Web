@@ -4,7 +4,7 @@ import type { VariacionDto } from "@/lib/tipos-api";
 
 interface Props {
   readonly variacion: VariacionDto | null;
-  readonly semestreBase: string;
+  readonly semestreBase: string | null;
 }
 
 export function TextoVariacion({ variacion, semestreBase }: Props): ReactElement {

@@ -6,7 +6,7 @@ import type { IndicadorDto } from "@/lib/tipos-api";
 interface Props {
   readonly indicador: IndicadorDto;
   readonly unidad: string | undefined;
-  readonly semestreBase: string;
+  readonly semestreBase: string | null;
 }
 
 export function TarjetaIndicador({ indicador, unidad, semestreBase }: Props): ReactElement {

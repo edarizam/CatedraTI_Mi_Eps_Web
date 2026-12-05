@@ -11,11 +11,11 @@ import type { PuestoRankingDto } from "@/lib/tipos-api";
 
 interface Props {
   readonly ranking: readonly PuestoRankingDto[];
-  readonly semestreBase: string;
+  readonly semestreBase: string | null;
 }
 
 export function GraficoRanking({ ranking, semestreBase }: Props): ReactElement {
-  const largos = largosRelativos(ranking.map((r) => r.tasa));
+  const largos = largosRelativos(ranking.map((r) => r.valor));
   return (
     <ol className="flex flex-col gap-4">
       {ranking.map((r, i) => (
@@ -33,7 +33,7 @@ export function GraficoRanking({ ranking, semestreBase }: Props): ReactElement {
             ) : (
               <span className="text-base font-medium text-gray-900">{`${r.posicion}. ${r.nombre}`}</span>
             )}
-            <span className="text-base font-semibold tabular-nums text-gray-900">{textoCifra(r.tasa, r.texto)}</span>
+            <span className="text-base font-semibold tabular-nums text-gray-900">{textoCifra(r.valor, r.texto)}</span>
           </div>
           <BarraHorizontal largo={largos[i] ?? null} color={colorSerie(r.epsId)} />
           <TextoVariacion variacion={r.variacion} semestreBase={semestreBase} />

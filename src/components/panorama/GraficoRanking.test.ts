@@ -11,8 +11,8 @@ const SENTINELAS = ["777", "333", "42.91", "100"];
 
 function ranking(): PuestoRankingDto[] {
   return [
-    { epsId: "savia", nombre: "Uno", posicion: 1, tasa: 777.125, texto: "AAA", variacion: null, elegida: false },
-    { epsId: "sura", nombre: "Dos", posicion: 2, tasa: 333.5, texto: "BBB", variacion: null, elegida: false },
+    { epsId: "savia", nombre: "Uno", posicion: 1, valor: 777.125, texto: "AAA", variacion: null, elegida: false },
+    { epsId: "sura", nombre: "Dos", posicion: 2, valor: 333.5, texto: "BBB", variacion: null, elegida: false },
   ];
 }
 
@@ -43,7 +43,7 @@ describe("GraficoRanking", () => {
   it("una tasa nula muestra el texto fijo y no dibuja barra", () => {
     const { container } = render(
       createElement(GraficoRanking, {
-        ranking: [{ epsId: "sura", nombre: "Sura", posicion: 1, tasa: null, texto: "0,0", variacion: null, elegida: false }],
+        ranking: [{ epsId: "sura", nombre: "Sura", posicion: 1, valor: null, texto: "0,0", variacion: null, elegida: false }],
         semestreBase: "S0",
       }),
     );
@@ -62,7 +62,7 @@ describe("GraficoRanking", () => {
   it("no enlaza un epsId fuera del catálogo (RF-18)", () => {
     const { container } = render(
       createElement(GraficoRanking, {
-        ranking: [{ epsId: "otra", nombre: "Otra", posicion: 1, tasa: 10, texto: "10,0", variacion: null, elegida: false }],
+        ranking: [{ epsId: "otra", nombre: "Otra", posicion: 1, valor: 10, texto: "10,0", variacion: null, elegida: false }],
         semestreBase: "S0",
       }),
     );

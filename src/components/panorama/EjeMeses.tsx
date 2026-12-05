@@ -19,7 +19,7 @@ export function EjeMeses({ etiquetas, puntos, visibilidad }: Props): ReactElemen
     <div aria-hidden="true" className={visibilidad === "celular" ? "relative h-6 lg:hidden" : "relative hidden h-6 lg:block"}>
       {etiquetas.map((e) => (
         <span key={e.indice} className={CLASE_ALINEACION[e.alineacion]} style={{ left: e.izquierda }}>
-          {puntos[e.indice]?.mes}
+          {puntos[e.indice]?.periodo}
         </span>
       ))}
     </div>

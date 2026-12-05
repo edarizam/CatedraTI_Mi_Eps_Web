@@ -13,7 +13,7 @@ export function RepartoRiesgo({ riesgo }: Props): ReactElement {
   return (
     <div className="flex flex-col gap-6">
       {riesgo.map((s, i) => {
-        const niveles = listaSegura(s.niveles);
+        const niveles = listaSegura(s.clasificaciones);
         return (
           <div key={`${s.serieId}-${i}`} className="flex flex-col gap-3">
             <h3 className="text-lg font-medium text-gray-900">{s.etiqueta}</h3>
@@ -22,10 +22,10 @@ export function RepartoRiesgo({ riesgo }: Props): ReactElement {
             ) : (
               <ul className="flex flex-col gap-3">
                 {niveles.map((n, j) => (
-                  <li key={`${n.nivel}-${j}`} className="flex flex-col gap-1">
+                  <li key={`${n.clasificacion}-${j}`} className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                      <span className="text-base text-gray-900">{nombreNivel(n.nivel)}</span>
-                      <span className="text-base font-semibold tabular-nums text-gray-900">{textoCifra(n.porcentaje, n.texto)}</span>
+                      <span className="text-base text-gray-900">{nombreNivel(n.clasificacion)}</span>
+                      <span className="text-base font-semibold tabular-nums text-gray-900">{textoCifra(n.porcentaje, n.porcentajeTexto)}</span>
                     </div>
                     <BarraHorizontal largo={largoPorcentaje(n.porcentaje)} color={colorSerie("medellin")} />
                   </li>

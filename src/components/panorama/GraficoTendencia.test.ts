@@ -16,8 +16,8 @@ function serieSentinela(): SerieDto[] {
       serieId: "medellin",
       etiqueta: "Medellín",
       puntos: [
-        { mes: "M1", valor: 777.125, texto: "AAA" },
-        { mes: "M2", valor: 333.5, texto: "BBB" },
+        { periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 777.125, texto: "AAA" },
+        { periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 333.5, texto: "BBB" },
       ],
     },
   ];
@@ -57,7 +57,7 @@ describe("GraficoTendencia", () => {
   it("un valor nulo muestra el texto fijo en su celda", () => {
     const { container } = render(
       createElement(GraficoTendencia, {
-        series: [{ serieId: "medellin", etiqueta: "Medellín", puntos: [{ mes: "M1", valor: null, texto: "0,0" }, { mes: "M2", valor: 5, texto: "5,0" }] }],
+        series: [{ serieId: "medellin", etiqueta: "Medellín", puntos: [{ periodo: "$1", etiqueta: "E$1", semestre: "S", valor: null, texto: "0,0" }, { periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 5, texto: "5,0" }] }],
       }),
     );
     const celdas = Array.from(container.querySelectorAll("tbody td")).map((td) => td.textContent);
@@ -69,8 +69,8 @@ describe("GraficoTendencia", () => {
     const { container, queryByRole } = render(
       createElement(GraficoTendencia, {
         series: [
-          { serieId: "medellin", etiqueta: "Medellín", puntos: [{ mes: "M1", valor: 1, texto: "1,0" }, { mes: "M2", valor: 2, texto: "2,0" }] },
-          { serieId: "savia", etiqueta: "Savia Salud", puntos: [{ mes: "M1", valor: 1, texto: "1,0" }, { mes: "M2", valor: 2, texto: "2,0" }, { mes: "M3", valor: 3, texto: "3,0" }] },
+          { serieId: "medellin", etiqueta: "Medellín", puntos: [{ periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 1, texto: "1,0" }, { periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 2, texto: "2,0" }] },
+          { serieId: "savia", etiqueta: "Savia Salud", puntos: [{ periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 1, texto: "1,0" }, { periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 2, texto: "2,0" }, { periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 3, texto: "3,0" }] },
         ],
       }),
     );
@@ -82,8 +82,8 @@ describe("GraficoTendencia", () => {
 
   it("la leyenda muestra la etiqueta de cada serie", () => {
     const dosSeries: SerieDto[] = [
-      { serieId: "medellin", etiqueta: "Medellín", puntos: [{ mes: "M1", valor: 1, texto: "1,0" }] },
-      { serieId: "savia", etiqueta: "Savia Salud", puntos: [{ mes: "M1", valor: 2, texto: "2,0" }] },
+      { serieId: "medellin", etiqueta: "Medellín", puntos: [{ periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 1, texto: "1,0" }] },
+      { serieId: "savia", etiqueta: "Savia Salud", puntos: [{ periodo: "$1", etiqueta: "E$1", semestre: "S", valor: 2, texto: "2,0" }] },
     ];
     const { container } = render(createElement(GraficoTendencia, { series: dosSeries }));
     const leyenda = container.querySelector("ul")?.textContent ?? "";
