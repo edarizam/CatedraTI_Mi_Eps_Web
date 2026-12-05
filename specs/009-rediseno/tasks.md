@@ -130,7 +130,7 @@ Cómo trabajar estas tareas:
   - Comando: el de verificación.
   - Hecho cuando: el comando termina en 0 y la búsqueda con `rg` no imprime nada.
 
-- [ ] **T8. Favicon con la marca nueva.** RF-33
+- [x] **T8. Favicon con la marca nueva.** RF-33
   - Archivos: `src/app/icon.svg` (crear) y `src/app/favicon.ico` (borrar).
   - Pasos:
     1. Confirmar en `node_modules/next/dist/docs/app/getting-started/project-structure.md`, sección "App icons", que `icon` admite `.svg` dentro de `app/`. Si no lo admite, `BLOQUEADO:`.
