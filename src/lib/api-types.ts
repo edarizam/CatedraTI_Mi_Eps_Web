@@ -1,13 +1,14 @@
-// Generado por pnpm gen:api desde contrato/openapi.provisional.json. No editar a mano.
+// Generado por pnpm gen:api desde contrato/openapi.json. No editar a mano.
 export interface paths {
-    "/salud": {
+    "/api/v1/salud": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["obtenerSalud"];
+        /** Obtener Salud */
+        get: operations["obtener_salud_api_v1_salud_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -16,14 +17,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/panorama/medellin": {
+    "/api/v1/panorama/medellin": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["obtenerPanoramaMedellin"];
+        /** Panorama Medellin */
+        get: operations["panorama_medellin_api_v1_panorama_medellin_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -32,14 +34,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/panorama/comparacion": {
+    "/api/v1/panorama/comparacion": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["compararEps"];
+        /** Panorama Comparacion */
+        get: operations["panorama_comparacion_api_v1_panorama_comparacion_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -48,14 +51,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/eps/{epsId}": {
+    "/api/v1/eps/{epsId}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["obtenerFicha"];
+        /** Ficha Eps */
+        get: operations["ficha_eps_api_v1_eps__epsId__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -64,14 +68,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/metadatos": {
+    "/api/v1/metadatos": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["obtenerMetadatos"];
+        /** Obtener Metadatos */
+        get: operations["obtener_metadatos_api_v1_metadatos_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -80,7 +85,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/chat": {
+    "/api/v1/chat": {
         parameters: {
             query?: never;
             header?: never;
@@ -89,7 +94,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["enviarChat"];
+        /** Enviar Chat */
+        post: operations["enviar_chat_api_v1_chat_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -100,196 +106,389 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        Meta: {
-            datosHasta: string;
-            unidad?: string;
-        };
-        ErrorCampo: {
-            campo: string;
-            mensaje: string;
-        };
-        ProblemaDto: {
-            type: string;
-            title: string;
-            status: number;
-            detail?: string;
-            instance?: string;
-            errores?: components["schemas"]["ErrorCampo"][];
-        };
-        SaludDto: {
-            estado: string;
-            datosHasta: string;
-        };
-        SaludResponse: {
-            data: components["schemas"]["SaludDto"];
-            meta: components["schemas"]["Meta"];
-        };
-        /** @enum {string} */
-        Tendencia: "sube" | "baja" | "estable";
-        Variacion: {
-            porcentaje: number | null;
-            texto: string;
-            tendencia: components["schemas"]["Tendencia"];
-        };
-        Indicador: {
-            serieId: string;
-            etiqueta: string;
-            valor: number | null;
-            texto: string;
-            variacion: components["schemas"]["Variacion"] | null;
-        };
-        Alcance: {
-            /** @enum {string} */
-            tipo: "medellin" | "comparacion";
-            eps: string[];
-        };
-        PosicionRanking: {
-            epsId: string;
-            nombre: string;
-            posicion: number;
-            tasa: number | null;
-            texto: string;
-            variacion: components["schemas"]["Variacion"] | null;
-            elegida: boolean;
-        };
-        PuntoSerie: {
-            mes: string;
-            valor: number | null;
-            texto: string;
-        };
-        Serie: {
-            serieId: string;
-            etiqueta: string;
-            puntos: components["schemas"]["PuntoSerie"][];
-        };
-        MotivoItem: {
-            codigo: string;
-            etiqueta: string;
-            porcentaje: number | null;
-            texto: string;
-        };
-        MotivosSerie: {
-            serieId: string;
-            etiqueta: string;
-            motivos: components["schemas"]["MotivoItem"][];
-        };
-        NivelRiesgo: {
-            /** @enum {string} */
-            nivel: "simple" | "priorizado" | "vital";
-            porcentaje: number | null;
-            texto: string;
-        };
-        RiesgoSerie: {
-            serieId: string;
-            etiqueta: string;
-            niveles: components["schemas"]["NivelRiesgo"][];
-        };
-        PanoramaDto: {
-            alcance: components["schemas"]["Alcance"];
-            titulo: string;
-            resumen: string;
-            semestre: string;
-            semestreBase: string;
-            semestresDisponibles: string[];
-            indicadores: components["schemas"]["Indicador"][];
-            ranking: components["schemas"]["PosicionRanking"][];
-            series: components["schemas"]["Serie"][];
-            motivos: components["schemas"]["MotivosSerie"][];
-            riesgo: components["schemas"]["RiesgoSerie"][];
-        };
-        PanoramaResponse: {
-            data: components["schemas"]["PanoramaDto"];
-            meta: components["schemas"]["Meta"];
-        };
-        FichaEpsDto: {
-            epsId: string;
-            nombre: string;
-            resumen: string;
-            semestre: string;
-            semestreBase: string;
-            semestresDisponibles: string[];
-            indicadores: components["schemas"]["Indicador"][];
-            serie: components["schemas"]["Serie"];
-            motivos: components["schemas"]["MotivoItem"][];
-            motivosEspecificos: components["schemas"]["MotivoItem"][];
-            riesgo: components["schemas"]["NivelRiesgo"][];
-        };
-        FichaEpsResponse: {
-            data: components["schemas"]["FichaEpsDto"];
-            meta: components["schemas"]["Meta"];
-        };
-        Fuente: {
-            nombre: string;
-            url: string;
-            licencia: string;
-        };
-        MetadatosDto: {
-            territorio: string;
-            mesDesde: string;
-            mesHasta: string;
-            fuentes: components["schemas"]["Fuente"][];
-        };
-        MetadatosResponse: {
-            data: components["schemas"]["MetadatosDto"];
-            meta: components["schemas"]["Meta"];
-        };
-        MensajeChat: {
-            /** @enum {string} */
-            rol: "usuario" | "asistente";
-            texto: string;
-        };
-        ChatRequest: {
-            mensajes: components["schemas"]["MensajeChat"][];
-            epsSeleccionadas?: string[];
-        };
-        FuenteChat: {
-            herramienta: string;
-            semestre: string;
-        };
+        /** AccionChat */
         AccionChat: {
-            /** @enum {string} */
+            /**
+             * Tipo
+             * @enum {string}
+             */
             tipo: "ver-ficha" | "comparar";
+            /** Eps */
             eps: string[];
+            /** Texto */
             texto: string;
         };
+        /** AlcanceDto */
+        AlcanceDto: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "medellin" | "comparacion";
+            /** Eps */
+            eps: string[];
+        };
+        /** ChatDto */
         ChatDto: {
+            /** Respuesta */
             respuesta: string;
+            /** Fuentes */
             fuentes: components["schemas"]["FuenteChat"][];
+            /** Sugerencias */
             sugerencias: string[];
             accion: components["schemas"]["AccionChat"] | null;
-            /** @enum {string} */
+            /**
+             * Generadopor
+             * @enum {string}
+             */
             generadoPor: "ia" | "respaldo";
         };
+        /** ChatRequest */
+        ChatRequest: {
+            /** Mensajes */
+            mensajes: components["schemas"]["MensajeChat"][];
+            /** Epsseleccionadas */
+            epsSeleccionadas?: string[];
+        };
+        /**
+         * ChatResponse
+         * @description Respuesta de POST /api/v1/chat.
+         */
         ChatResponse: {
             data: components["schemas"]["ChatDto"];
             meta: components["schemas"]["Meta"];
         };
-    };
-    responses: {
-        /** @description Error RFC 9457 */
-        Problema: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/problem+json": components["schemas"]["ProblemaDto"];
-            };
+        /** ClasificacionRiesgoDto */
+        ClasificacionRiesgoDto: {
+            /**
+             * Clasificacion
+             * @enum {string}
+             */
+            clasificacion: "simple" | "priorizado" | "vital";
+            /** Etiqueta */
+            etiqueta: string;
+            /** Reclamos */
+            reclamos: number | null;
+            /** Reclamostexto */
+            reclamosTexto: string;
+            /** Porcentaje */
+            porcentaje: number | null;
+            /** Porcentajetexto */
+            porcentajeTexto: string;
+        };
+        /** EpsIncluidaDto */
+        EpsIncluidaDto: {
+            /** Epsid */
+            epsId: string;
+            /** Nombre */
+            nombre: string;
+            /** Afiliados */
+            afiliados: number;
+            /** Afiliadostexto */
+            afiliadosTexto: string;
+        };
+        /** ErrorCampoDto */
+        ErrorCampoDto: {
+            /** Campo */
+            campo: string;
+            /** Mensaje */
+            mensaje: string;
+        };
+        /** FichaDto */
+        FichaDto: {
+            /** Epsid */
+            epsId: string;
+            /** Nombre */
+            nombre: string;
+            /** Resumen */
+            resumen: string;
+            /** Semestre */
+            semestre: string;
+            /** Semestrebase */
+            semestreBase: string | null;
+            /** Semestresdisponibles */
+            semestresDisponibles: components["schemas"]["OpcionSemestreDto"][];
+            indicador: components["schemas"]["IndicadorDto"];
+            serie: components["schemas"]["SerieDto"];
+            motivos: components["schemas"]["SerieMotivosDto"];
+            motivosEspecificos: components["schemas"]["SerieMotivosDto"];
+            riesgo: components["schemas"]["SerieRiesgoDto"];
+        };
+        /** FuenteChat */
+        FuenteChat: {
+            /** Herramienta */
+            herramienta: string;
+            /** Semestre */
+            semestre: string;
+        };
+        /** FuenteDto */
+        FuenteDto: {
+            /** Nombre */
+            nombre: string;
+            /** Licencia */
+            licencia: string;
+        };
+        /** IndicadorDto */
+        IndicadorDto: {
+            /** Serieid */
+            serieId: string;
+            /** Etiqueta */
+            etiqueta: string;
+            /** Valor */
+            valor: number | null;
+            /** Texto */
+            texto: string;
+            /** Reclamos */
+            reclamos: number | null;
+            /** Reclamostexto */
+            reclamosTexto: string;
+            /** Afiliados */
+            afiliados: number;
+            /** Afiliadostexto */
+            afiliadosTexto: string;
+            variacion: components["schemas"]["VariacionDto"] | null;
+        };
+        /** MensajeChat */
+        MensajeChat: {
+            /**
+             * Rol
+             * @enum {string}
+             */
+            rol: "usuario" | "asistente";
+            /** Texto */
+            texto: string;
+        };
+        /** Meta */
+        Meta: {
+            /** Datoshasta */
+            datosHasta: string;
+        };
+        /** MetaPanorama */
+        MetaPanorama: {
+            /** Datoshasta */
+            datosHasta: string;
+            /** Unidad */
+            unidad: string;
+        };
+        /** MetadatosDto */
+        MetadatosDto: {
+            /** Territorio */
+            territorio: string;
+            periodo: components["schemas"]["PeriodoDto"];
+            /** Semestres */
+            semestres: components["schemas"]["OpcionSemestreDto"][];
+            /** Afiliadosdescargados */
+            afiliadosDescargados: string;
+            /** Afiliadosdescargadostexto */
+            afiliadosDescargadosTexto: string;
+            /** Filasleidas */
+            filasLeidas: number;
+            /** Filasleidastexto */
+            filasLeidasTexto: string;
+            /** Fuentes */
+            fuentes: components["schemas"]["FuenteDto"][];
+            /** Eps */
+            eps: components["schemas"]["EpsIncluidaDto"][];
+            /** Limites */
+            limites: string[];
+        };
+        /** MotivoPrincipalDto */
+        MotivoPrincipalDto: {
+            /** Codigo */
+            codigo: string;
+            /** Etiqueta */
+            etiqueta: string;
+            /** Reclamos */
+            reclamos: number;
+            /** Reclamostexto */
+            reclamosTexto: string;
+            /** Porcentaje */
+            porcentaje: number | null;
+            /** Porcentajetexto */
+            porcentajeTexto: string;
+        };
+        /** OpcionSemestreDto */
+        OpcionSemestreDto: {
+            /** Codigo */
+            codigo: string;
+            /** Etiqueta */
+            etiqueta: string;
+        };
+        /** PanoramaDto */
+        PanoramaDto: {
+            alcance: components["schemas"]["AlcanceDto"];
+            /** Titulo */
+            titulo: string;
+            /** Resumen */
+            resumen: string;
+            /** Semestre */
+            semestre: string;
+            /** Semestrebase */
+            semestreBase: string | null;
+            /** Semestresdisponibles */
+            semestresDisponibles: components["schemas"]["OpcionSemestreDto"][];
+            /** Indicadores */
+            indicadores: components["schemas"]["IndicadorDto"][];
+            /** Ranking */
+            ranking: components["schemas"]["PuestoRankingDto"][];
+            /** Series */
+            series: components["schemas"]["SerieDto"][];
+            /** Motivos */
+            motivos: components["schemas"]["SerieMotivosDto"][];
+            /** Riesgo */
+            riesgo: components["schemas"]["SerieRiesgoDto"][];
+        };
+        /** PeriodoDto */
+        PeriodoDto: {
+            /** Desde */
+            desde: string;
+            /** Hasta */
+            hasta: string;
+            /** Texto */
+            texto: string;
+        };
+        /** ProblemaDto */
+        ProblemaDto: {
+            /**
+             * Type
+             * @default about:blank
+             */
+            type: string;
+            /** Title */
+            title: string;
+            /** Status */
+            status: number;
+            /** Detail */
+            detail: string;
+            /** Instance */
+            instance: string;
+            /** Errores */
+            errores?: components["schemas"]["ErrorCampoDto"][] | null;
+        };
+        /** PuestoRankingDto */
+        PuestoRankingDto: {
+            /** Epsid */
+            epsId: string;
+            /** Nombre */
+            nombre: string;
+            /** Posicion */
+            posicion: number | null;
+            /** Valor */
+            valor: number | null;
+            /** Texto */
+            texto: string;
+            variacion: components["schemas"]["VariacionDto"] | null;
+            /** Elegida */
+            elegida: boolean;
+        };
+        /** PuntoDto */
+        PuntoDto: {
+            /** Periodo */
+            periodo: string;
+            /** Etiqueta */
+            etiqueta: string;
+            /** Semestre */
+            semestre: string;
+            /** Valor */
+            valor: number | null;
+            /** Texto */
+            texto: string;
+        };
+        /**
+         * RespuestaFicha
+         * @description Respuesta de GET /api/v1/eps/{epsId}.
+         */
+        RespuestaFicha: {
+            data: components["schemas"]["FichaDto"];
+            meta: components["schemas"]["MetaPanorama"];
+        };
+        /**
+         * RespuestaMetadatos
+         * @description Respuesta de GET /api/v1/metadatos.
+         */
+        RespuestaMetadatos: {
+            data: components["schemas"]["MetadatosDto"];
+            meta: components["schemas"]["Meta"];
+        };
+        /**
+         * RespuestaPanorama
+         * @description Respuesta de GET /api/v1/panorama/medellin y /api/v1/panorama/comparacion.
+         */
+        RespuestaPanorama: {
+            data: components["schemas"]["PanoramaDto"];
+            meta: components["schemas"]["MetaPanorama"];
+        };
+        /**
+         * RespuestaSalud
+         * @description Respuesta de GET /api/v1/salud.
+         */
+        RespuestaSalud: {
+            data: components["schemas"]["SaludDto"];
+            meta: components["schemas"]["Meta"];
+        };
+        /** SaludDto */
+        SaludDto: {
+            /**
+             * Estado
+             * @constant
+             */
+            estado: "ok";
+            /** Version */
+            version: string;
+        };
+        /** SerieDto */
+        SerieDto: {
+            /** Serieid */
+            serieId: string;
+            /** Etiqueta */
+            etiqueta: string;
+            /** Puntos */
+            puntos: components["schemas"]["PuntoDto"][];
+        };
+        /** SerieMotivosDto */
+        SerieMotivosDto: {
+            /** Serieid */
+            serieId: string;
+            /** Etiqueta */
+            etiqueta: string;
+            /** Principales */
+            principales: components["schemas"]["MotivoPrincipalDto"][];
+            /** Nota */
+            nota: string | null;
+        };
+        /** SerieRiesgoDto */
+        SerieRiesgoDto: {
+            /** Serieid */
+            serieId: string;
+            /** Etiqueta */
+            etiqueta: string;
+            /** Clasificaciones */
+            clasificaciones: components["schemas"]["ClasificacionRiesgoDto"][];
+            /** Nota */
+            nota: string | null;
+        };
+        /** VariacionDto */
+        VariacionDto: {
+            /** Porcentaje */
+            porcentaje: number;
+            /** Texto */
+            texto: string;
+            /**
+             * Tendencia
+             * @enum {string}
+             */
+            tendencia: "sube" | "baja" | "estable";
         };
     };
-    parameters: {
-        /** @description Por ejemplo 2026-S1. Por defecto, el ultimo. */
-        Semestre: string;
-        /** @description De 1 a 6 epsId separados por comas. */
-        Eps: string;
-        EpsId: string;
-    };
+    responses: never;
+    parameters: never;
     requestBodies: never;
     headers: never;
     pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    obtenerSalud: {
+    obtener_salud_api_v1_salud_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -298,23 +497,31 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Estado del back y version de los datos */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SaludResponse"];
+                    "application/json": components["schemas"]["RespuestaSalud"];
                 };
             };
-            500: components["responses"]["Problema"];
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
         };
     };
-    obtenerPanoramaMedellin: {
+    panorama_medellin_api_v1_panorama_medellin_get: {
         parameters: {
             query?: {
-                /** @description Por ejemplo 2026-S1. Por defecto, el ultimo. */
-                semestre?: components["parameters"]["Semestre"];
+                /** @description Semestre AAAA-S1 o AAAA-S2; por defecto, el último disponible. */
+                semestre?: string;
             };
             header?: never;
             path?: never;
@@ -322,26 +529,51 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Panorama de Medellin */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PanoramaResponse"];
+                    "application/json": components["schemas"]["RespuestaPanorama"];
                 };
             };
-            400: components["responses"]["Problema"];
-            404: components["responses"]["Problema"];
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description Semestre no disponible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
         };
     };
-    compararEps: {
+    panorama_comparacion_api_v1_panorama_comparacion_get: {
         parameters: {
             query: {
-                /** @description De 1 a 6 epsId separados por comas. */
-                eps: components["parameters"]["Eps"];
-                /** @description Por ejemplo 2026-S1. Por defecto, el ultimo. */
-                semestre?: components["parameters"]["Semestre"];
+                /** @description De 1 a 6 EPS separadas por coma, por ejemplo savia,sura. */
+                eps: string;
+                /** @description Semestre AAAA-S1 o AAAA-S2; por defecto, el último disponible. */
+                semestre?: string;
             };
             header?: never;
             path?: never;
@@ -349,47 +581,98 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Comparacion de EPS */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PanoramaResponse"];
+                    "application/json": components["schemas"]["RespuestaPanorama"];
                 };
             };
-            400: components["responses"]["Problema"];
-            404: components["responses"]["Problema"];
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description Semestre no disponible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
         };
     };
-    obtenerFicha: {
+    ficha_eps_api_v1_eps__epsId__get: {
         parameters: {
             query?: {
-                /** @description Por ejemplo 2026-S1. Por defecto, el ultimo. */
-                semestre?: components["parameters"]["Semestre"];
+                /** @description Semestre AAAA-S1 o AAAA-S2; por defecto, el último disponible. */
+                semestre?: string;
             };
             header?: never;
             path: {
-                epsId: components["parameters"]["EpsId"];
+                /** @description Identificador de la EPS, por ejemplo savia. */
+                epsId: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Ficha de una EPS */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FichaEpsResponse"];
+                    "application/json": components["schemas"]["RespuestaFicha"];
                 };
             };
-            400: components["responses"]["Problema"];
-            404: components["responses"]["Problema"];
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description EPS o semestre no encontrado */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
         };
     };
-    obtenerMetadatos: {
+    obtener_metadatos_api_v1_metadatos_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -398,18 +681,27 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Fuentes, licencias y rango de datos */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MetadatosResponse"];
+                    "application/json": components["schemas"]["RespuestaMetadatos"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
                 };
             };
         };
     };
-    enviarChat: {
+    enviar_chat_api_v1_chat_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -422,7 +714,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Respuesta del chat */
+            /** @description Successful Response */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -431,9 +723,33 @@ export interface operations {
                     "application/json": components["schemas"]["ChatResponse"];
                 };
             };
-            400: components["responses"]["Problema"];
-            429: components["responses"]["Problema"];
-            500: components["responses"]["Problema"];
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description Demasiadas solicitudes */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemaDto"];
+                };
+            };
         };
     };
 }

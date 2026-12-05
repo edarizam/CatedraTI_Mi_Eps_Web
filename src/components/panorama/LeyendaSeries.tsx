@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { colorSerie } from "@/lib/eps-colores";
-import type { Serie } from "@/lib/tipos-api";
+import type { SerieDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly series: readonly Serie[];
+  readonly series: readonly SerieDto[];
 }
 
 export function LeyendaSeries({ series }: Props): ReactElement {

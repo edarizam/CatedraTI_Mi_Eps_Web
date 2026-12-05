@@ -15,11 +15,10 @@ function json(cuerpo: unknown, estadoHttp = 200): Response {
 const completo = {
   data: {
     territorio: "Medellín",
-    mesDesde: "enero de 2025",
-    mesHasta: "junio de 2026",
+    periodo: { desde: "2025-01", hasta: "2026-06", texto: "enero de 2025 a junio de 2026" },
     fuentes: [
-      { nombre: "Supersalud", url: "https://datos.gov.co/a", licencia: "CC BY 4.0" },
-      { nombre: "ADRES", url: "https://datos.gov.co/b", licencia: "CC BY-SA 4.0" },
+      { nombre: "Supersalud", licencia: "CC BY 4.0" },
+      { nombre: "ADRES", licencia: "CC BY-SA 4.0" },
     ],
   },
   meta: { datosHasta: "2026-06" },
@@ -54,11 +53,13 @@ afterEach(() => {
 });
 
 describe("/sobre (RF-1 a RF-9)", () => {
-  it("S-1: muestra título, secciones fijas y repositorios sin esperar al back", () => {
+  it("S-1: muestra título, intro, secciones fijas y repositorios sin esperar al back", () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     render(createElement(Sobre));
     expect(screen.getByRole("heading", { level: 1, name: "Sobre el proyecto" })).toBeTruthy();
-    for (const t of ["Quiénes somos", "Objetivo", "Método", "Límites", "Repositorios", "Fuentes y licencias"]) {
+    expect(screen.getByText(/Mi EPS en cifras muestra cómo les va a las EPS/)).toBeTruthy();
+    expect(screen.getByText(/Incluimos los reclamos de residentes de Medellín/)).toBeTruthy();
+    for (const t of ["La pregunta", "Qué encuentras", "De dónde salen los datos", "Cómo leer las cifras", "Privacidad", "Importante", "Repositorios"]) {
       expect(screen.getByRole("heading", { level: 2, name: t })).toBeTruthy();
     }
     const enlaces = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
@@ -71,12 +72,12 @@ describe("/sobre (RF-1 a RF-9)", () => {
     expect(screen.getByText("Cargando las fuentes…")).toBeTruthy();
   });
 
-  it("S-3: con el back listo muestra territorio, rango, fuentes con enlace y licencia tal cual", async () => {
+  it("S-3: con el back listo muestra territorio, periodo y fuentes como texto, sin enlace (RF-45 de la 002, D-11)", async () => {
     render(createElement(Sobre));
     await avanzar();
     expect(screen.getByText("Medellín · enero de 2025 a junio de 2026")).toBeTruthy();
-    const enlace = screen.getByRole("link", { name: "Supersalud" });
-    expect(enlace.getAttribute("href")).toBe("https://datos.gov.co/a");
+    expect(screen.getByText("Supersalud · Licencia: CC BY 4.0")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Supersalud" })).toBeNull();
     expect(screen.getByText(/CC BY 4\.0/)).toBeTruthy();
     expect(screen.getByText(/CC BY-SA 4\.0/)).toBeTruthy();
     expect(screen.queryByText("Cargando las fuentes…")).toBeNull();
@@ -109,7 +110,7 @@ describe("/sobre (RF-1 a RF-9)", () => {
     expect(screen.getByText("No pudimos cargar las fuentes.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Reintentar" }));
     await avanzar();
-    expect(screen.getByRole("link", { name: "ADRES" })).toBeTruthy();
+    expect(screen.getByText("ADRES · Licencia: CC BY-SA 4.0")).toBeTruthy();
     expect(llamadas).toBe(2);
   });
 

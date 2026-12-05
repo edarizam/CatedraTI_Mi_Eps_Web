@@ -7,7 +7,6 @@ import { panoramaCompleto, variantePanorama } from "@/test/panorama-completo.tes
 
 const BASE = "https://x/api/v1";
 const CLAVE = "mieps:medellin";
-const TEXTO_EJEMPLO = "Estas cifras son de ejemplo, no son datos reales. Las reales aparecen cuando conectemos con los datos.";
 
 interface PeticionSemestre {
   readonly url: string;
@@ -82,17 +81,27 @@ afterEach(() => {
 });
 
 describe("PanelPanorama en el navegador", () => {
-  it("sin URL y sin copia: avisos de ejemplo y de conexión, selector deshabilitado y bloques vacíos", async () => {
+  it("sin URL y sin copia: sin aviso de ejemplo, con aviso de conexión, selector deshabilitado y la fuente normal (RF-22, RF-48)", async () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     render(createElement(PanelPanorama));
     await avanzar(0);
-    expect(screen.getByText(TEXTO_EJEMPLO)).toBeTruthy();
-    expect(screen.getByText("No pudimos conectar con los datos.")).toBeTruthy();
+    expect(screen.queryByText(/Estas cifras son de ejemplo/)).toBeNull();
+    expect(screen.queryByText("Cifras de ejemplo, no son datos reales")).toBeNull();
+    expect(screen.getByText(/^No pudimos conectar con los datos\. Ves la última copia guardada \(datos hasta /)).toBeTruthy();
     expect(screen.getByText("Podrás cambiar de semestre cuando conectemos con los datos.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Reintentar" })).toBeNull();
-    expect((screen.getByRole("combobox") as HTMLSelectElement).disabled).toBe(true);
-    expect(screen.getAllByText("No hay datos para este semestre.")).toHaveLength(3);
-    expect(screen.getAllByText("Cifras de ejemplo, no son datos reales")).toHaveLength(5);
+    expect(screen.getByRole<HTMLSelectElement>("combobox").disabled).toBe(true);
+    expect(screen.getAllByText("Fuente: Supersalud y ADRES · Semestre 2026-S1")).toHaveLength(5);
+  });
+
+  it("sin URL y sin copia muestra el Medellín real del respaldo, sin marcas de origen (RF-21, RF-48)", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "");
+    render(createElement(PanelPanorama));
+    await avanzar(0);
+    expect(screen.getByText("No pudimos conectar con los datos. Ves la última copia guardada (datos hasta 2026-06).")).toBeTruthy();
+    expect(screen.getByText("6. EPS Sura")).toBeTruthy();
+    expect(screen.queryAllByText("No hay datos para este semestre.")).toHaveLength(0);
+    expect(document.body.textContent).not.toContain("ejemplo");
   });
 
   it("con copia real, el aviso de ejemplo nunca entra al DOM y se ve el panorama guardado (RF-8, RF-32, RF-34)", async () => {
@@ -192,5 +201,19 @@ describe("PanelPanorama en el navegador", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Todo Medellín");
     expect(screen.getByText("Prueba: resumen del panorama de 2025-S2.")).toBeTruthy();
     expect(semestres[0].signal?.aborted).toBe(true);
+  });
+
+  it("el selector muestra la etiqueta de cada semestre y pide con su código (RF-45 de la 002)", async () => {
+    localStorage.setItem(CLAVE, JSON.stringify(panoramaCompleto));
+    render(createElement(PanelPanorama));
+    await avanzar(0);
+    const select = screen.getByRole<HTMLSelectElement>("combobox");
+    expect(Array.from(select.options).map((o) => [o.value, o.textContent])).toEqual([
+      ["2026-S1", "Primer semestre de 2026"],
+      ["2025-S2", "Segundo semestre de 2025"],
+      ["2025-S1", "Primer semestre de 2025"],
+    ]);
+    fireEvent.change(select, { target: { value: "2025-S1" } });
+    expect(semestres[0].url).toBe(`${BASE}/panorama/medellin?semestre=2025-S1`);
   });
 });

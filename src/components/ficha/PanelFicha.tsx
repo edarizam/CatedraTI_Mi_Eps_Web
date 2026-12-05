@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
 import { AvisoConexion } from "@/components/panorama/AvisoConexion";
-import { AvisoEjemplo } from "@/components/panorama/AvisoEjemplo";
 import { EsqueletoBloques } from "@/components/panorama/Esqueleto";
 import { RegionEstado } from "@/components/panorama/RegionEstado";
 import { BloquesFicha } from "@/components/ficha/BloquesFicha";
@@ -11,7 +10,7 @@ import { ErrorFicha } from "@/components/ficha/ErrorFicha";
 import { useAnuncioEstado } from "@/hooks/useAnuncioEstado";
 import { type IdEps, nombreEps } from "@/lib/catalogo-eps";
 import { rutaComparar, TEXTO_CARGANDO_FICHA, TEXTO_COMPARAR, TEXTO_ESPERA_FICHA } from "@/lib/ficha-vista";
-import { CLASE_BOTON, esCopiaEjemplo } from "@/lib/panorama-vista";
+import { CLASE_BOTON } from "@/lib/panorama-vista";
 import { useFicha } from "@/hooks/useFicha";
 
 export function PanelFicha({ epsId }: { readonly epsId: IdEps }): ReactElement {
@@ -30,13 +29,11 @@ export function PanelFicha({ epsId }: { readonly epsId: IdEps }): ReactElement {
           {TEXTO_COMPARAR}
         </Link>
       </div>
-      {ficha !== null && esCopiaEjemplo(ficha) && <AvisoEjemplo />}
       {vista.montada && (
         <AvisoConexion
           estado={vista.estado}
           contador={vista.contador}
-          copiaEsEjemplo={true}
-          datosHasta=""
+          datosHasta={null}
           puedeReintentar={vista.puedeReintentarConexion}
           onReintentar={vista.reintentarConexion}
         />

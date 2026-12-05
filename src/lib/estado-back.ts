@@ -1,14 +1,14 @@
 import { obtenerPanoramaMedellinSinCache, obtenerSalud, tieneUrlBase } from "@/lib/api-client";
 import { esCopiaValida, esObjeto, guardarCopiaMedellin, leerCopiaMedellin } from "@/lib/cache-medellin";
 import { respaldoMedellin } from "@/lib/respaldo/medellin";
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { RespuestaPanorama } from "@/lib/tipos-api";
 
 export type EstadoBack = "conectando" | "listo" | "sin-conexion";
 
 export interface InstantaneaBack {
   readonly estado: EstadoBack;
   readonly contador: number;
-  readonly copiaMedellin: PanoramaResponse;
+  readonly copiaMedellin: RespuestaPanorama;
 }
 
 export const VENTANA_MS = 90_000;
@@ -131,8 +131,8 @@ export function reintentar(): void {
 }
 
 function leerDatosHastaSalud(salud: unknown): string | null {
-  if (!esObjeto(salud) || !esObjeto(salud.data)) return null;
-  const v = salud.data.datosHasta;
+  if (!esObjeto(salud) || !esObjeto(salud.meta)) return null;
+  const v = salud.meta.datosHasta;
   return typeof v === "string" ? v : null;
 }
 

@@ -121,7 +121,7 @@ describe("useEstadoBack: ventana", () => {
   });
 
   it("reintentar no hace nada en listo", async () => {
-    fetchFalso.mockImplementation(async () => salud("ejemplo"));
+    fetchFalso.mockImplementation(async () => salud("2026-06"));
     const { result } = renderHook(() => useEstadoBack());
     await avanzar(0);
     expect(result.current.estado).toBe("listo");
@@ -146,7 +146,7 @@ describe("useEstadoBack: ventana", () => {
   });
 
   it("pasa a listo tras dos fallos", async () => {
-    fetchFalso.mockImplementation(async () => salud("ejemplo"));
+    fetchFalso.mockImplementation(async () => salud("2026-06"));
     fetchFalso.mockImplementationOnce(async () => new Response(null, { status: 503 }));
     fetchFalso.mockImplementationOnce(async () => new Response(null, { status: 503 }));
     const { result } = renderHook(() => useEstadoBack());

@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { AlineacionEtiqueta, EtiquetaEje } from "@/lib/geometria-dibujo";
-import type { PuntoSerie } from "@/lib/tipos-api";
+import type { PuntoDto } from "@/lib/tipos-api";
 
 const CLASE_ALINEACION: Readonly<Record<AlineacionEtiqueta, string>> = {
   inicio: "absolute top-0 whitespace-nowrap text-sm text-gray-700",
@@ -10,7 +10,7 @@ const CLASE_ALINEACION: Readonly<Record<AlineacionEtiqueta, string>> = {
 
 interface Props {
   readonly etiquetas: readonly EtiquetaEje[];
-  readonly puntos: readonly PuntoSerie[];
+  readonly puntos: readonly PuntoDto[];
   readonly visibilidad: "celular" | "escritorio";
 }
 
@@ -19,7 +19,7 @@ export function EjeMeses({ etiquetas, puntos, visibilidad }: Props): ReactElemen
     <div aria-hidden="true" className={visibilidad === "celular" ? "relative h-6 lg:hidden" : "relative hidden h-6 lg:block"}>
       {etiquetas.map((e) => (
         <span key={e.indice} className={CLASE_ALINEACION[e.alineacion]} style={{ left: e.izquierda }}>
-          {puntos[e.indice]?.mes}
+          {puntos[e.indice]?.etiqueta}
         </span>
       ))}
     </div>

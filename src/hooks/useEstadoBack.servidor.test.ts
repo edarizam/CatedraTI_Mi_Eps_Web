@@ -31,7 +31,7 @@ describe("useEstadoBack en el servidor", () => {
   it("con la variable da conectando, 0 y el respaldo sin pedir nada", () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "https://x/api/v1");
     const html = renderToString(createElement(Sonda));
-    expect(html).toContain("conectando|0|ejemplo");
+    expect(html).toContain("conectando|0|2026-06");
     expect(fetchFalso).toHaveBeenCalledTimes(0);
     expect(getItem).toHaveBeenCalledTimes(0);
     expect(setItem).toHaveBeenCalledTimes(0);
@@ -40,6 +40,6 @@ describe("useEstadoBack en el servidor", () => {
   it("sin la variable da sin-conexion", () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     const html = renderToString(createElement(Sonda));
-    expect(html).toContain("sin-conexion|0|ejemplo");
+    expect(html).toContain("sin-conexion|0|2026-06");
   });
 });

@@ -619,3 +619,212 @@ Las tareas fijan cada caso con su entrada y salida. Resumen por RF:
   - **B:** Vitest 5 y jsdom 31, como dice la guía de Next 16.5. Exige Node 24.15+ en todos los equipos y `@types/node@24`, y las versiones exactas se fijarían con `pnpm add -D --save-exact <paquete>@<mayor>` al instalar.
 
   Solo afecta a T2.
+
+---
+
+# Cambio 2026-12-04 — Contrato real, respaldo real y sin "ejemplo"
+
+Spec: `specs/002-cliente-api-y-cache/spec.md`, nota "Cambio 2026-12-04", T-1, RF-1 a RF-3, RF-21, RF-22, RF-41, RF-42, RF-44 a RF-49 y D-6 a D-11 (aprobados por José el 2026-12-04). Tareas T10 a T19 de `tasks.md`. Los comandos se corren en la raíz del repositorio.
+
+## C.1 Resumen
+
+1. Se renombran los alias de `src/lib/tipos-api.ts` a los nombres reales (T10, refactor puro) y se regeneran los tipos desde `contrato/openapi.json` (T11); `contrato/openapi.provisional.json` se borra.
+2. T11 deja todo compilando y en verde con cambios mínimos: renombres de campos que imponen los tipos, `/sobre` con `periodo.texto` y fuentes sin enlace (D-11), ficha con objetos de serie y datos de prueba en la forma real.
+3. `estado-back.ts` compara `meta.datosHasta` de `/salud` (D-9, T12). Se elimina todo lo de "ejemplo" (`esCopiaEjemplo`, `AvisoEjemplo`, la línea "Cifras de ejemplo" y el bloqueo del selector) (T13). El respaldo pasa a ser la respuesta real (T14).
+4. Vistas con los textos del back: selector con `etiqueta`/`codigo` (T15), eje y tabla con `puntos[].etiqueta` y riesgo con `clasificaciones[].etiqueta` (T16), y valores `null` de `posicion` y `semestreBase` (T17).
+5. T18 hace las comprobaciones automáticas y T19 la verificación visual con chrome-devtools, con el back real y con el back apagado.
+
+## C.2 Archivos
+
+| Archivo | Acción (tarea) | Única responsabilidad | RF |
+| --- | --- | --- | --- |
+| `contrato/openapi.json` | se versiona tal cual (ya existe, sin seguimiento) | Contrato real del back | RF-1, RF-2 |
+| `contrato/openapi.provisional.json` | borra (T11) | — | RF-1 |
+| `src/lib/api-types.ts` | regenera (T11) | Tipos del contrato real; no se edita a mano | RF-2, RF-4 |
+| `src/lib/tipos-api.ts` | modifica (T10, T11) | Alias con los nombres reales de los esquemas (C.3.1) | RF-5, RF-44 |
+| Todo archivo de `src/` que usa un alias viejo | modifica (T10, con un comando) | Renombre de tipos | RF-44 |
+| `contrato/respaldo_panorama_medellin.json` | se mueve desde la raíz (T14) | Fuente del respaldo y de su prueba | RF-21, RF-47 |
+| `src/lib/respaldo/medellin.ts` | modifica (T11), se regenera (T14) | Respaldo tipado: la respuesta real, sin cambios | RF-21, RF-22 |
+| `src/lib/respaldo/medellin.test.ts` | reescribe (T14) | Respaldo igual al JSON y `datosHasta` real | RF-21, RF-22 |
+| `src/lib/estado-back.ts` | modifica (T12) | `leerDatosHastaSalud` lee `meta.datosHasta` | RF-41, RF-42 |
+| `src/lib/panorama-vista.ts` | modifica (T13, T16, T17) | Textos fijos: sin "ejemplo", sin `nombreNivel`, con `textoPuesto` y `TEXTO_SIN_COMPARAR` | RF-22, RF-45, RF-49 |
+| `src/components/panorama/AvisoEjemplo.tsx` | borra (T13) | — | RF-22 |
+| `src/components/panorama/AvisoConexion.tsx` | modifica (T13) | Prop `datosHasta: string \| null` en vez de `copiaEsEjemplo` | RF-48 |
+| `PanelPanorama.tsx`, `ficha/PanelFicha.tsx`, `sobre/PanelFuentes.tsx`, `chat/VentanaChat.tsx` | modifica (T13) | Sin aviso de ejemplo; nueva prop del aviso | RF-22, RF-48 |
+| `src/hooks/usePanorama.ts` | modifica (T11, T13, T15) | Sin `copiaEsEjemplo`; selector según `estado`; opciones `{ codigo, etiqueta }` | RF-45, RF-48 |
+| `src/components/panorama/SelectorSemestre.tsx` | modifica (T15) | Muestra `etiqueta`, envía `codigo` | RF-45 |
+| `EjeMeses.tsx`, `TablaTendencia.tsx` | modifica (T11, T16) | `periodo` (T11) y luego `etiqueta` (T16) | RF-45 |
+| `ListaMotivos.tsx`, `RepartoRiesgo.tsx` | modifica (T11, T16) | `principales`/`clasificaciones`, `porcentajeTexto`, `etiqueta` del back | RF-45, RF-46 |
+| `GraficoRanking.tsx`, `TextoVariacion.tsx`, `TarjetaIndicador.tsx` | modifica (T11, T17) | `valor`, `semestreBase: string \| null`, `posicion` nula | RF-45, RF-46, RF-49 |
+| `src/lib/ficha-vista.ts`, `src/components/ficha/BloquesFicha.tsx` | modifica (T11) | Ficha con objetos de serie | RF-45 |
+| `src/lib/sobre-vista.ts`, `src/components/sobre/ListaFuentes.tsx` | modifica (T11) | `periodo.texto`; fuentes como texto, sin `url` | RF-45 (D-11) |
+| `src/test/panorama-completo.test.datos.ts`, `src/test/ficha-completa.test.datos.ts` | reescribe (T11) | Datos de prueba con la forma real | RF-44 |
+| Pruebas existentes (lista por tarea en `tasks.md`) | modifica (T11 a T15) | Siguen la forma real y el respaldo real | — |
+| `src/components/panorama/RepartoRiesgo.test.ts` | crea (T16) | Etiqueta del back | RF-45 |
+| `src/components/panorama/valores-nulos.test.ts` | crea (T17) | `null` en ranking, indicador, motivos y riesgo | RF-46, RF-49 |
+
+RF-3 no tiene archivo: es el procedimiento para cambios futuros. RF-47 tampoco: el procedimiento de renovación queda en C.4.3.
+
+## C.3 Interfaces
+
+### C.3.1 `src/lib/tipos-api.ts` después de T11 (contenido exacto)
+
+```ts
+import type { components } from "@/lib/api-types";
+
+type Esquemas = components["schemas"];
+
+export type RespuestaSalud = Esquemas["RespuestaSalud"];
+export type RespuestaPanorama = Esquemas["RespuestaPanorama"];
+export type RespuestaFicha = Esquemas["RespuestaFicha"];
+export type RespuestaMetadatos = Esquemas["RespuestaMetadatos"];
+export type ChatRequest = Esquemas["ChatRequest"];
+export type ChatResponse = Esquemas["ChatResponse"];
+export type MensajeChat = Esquemas["MensajeChat"];
+export type FuenteChat = Esquemas["FuenteChat"];
+export type AccionChat = Esquemas["AccionChat"];
+export type ProblemaDto = Esquemas["ProblemaDto"];
+
+export type IndicadorDto = Esquemas["IndicadorDto"];
+export type VariacionDto = Esquemas["VariacionDto"];
+export type Tendencia = VariacionDto["tendencia"];
+export type PuestoRankingDto = Esquemas["PuestoRankingDto"];
+export type PuntoDto = Esquemas["PuntoDto"];
+export type SerieDto = Esquemas["SerieDto"];
+export type MotivoPrincipalDto = Esquemas["MotivoPrincipalDto"];
+export type SerieMotivosDto = Esquemas["SerieMotivosDto"];
+export type ClasificacionRiesgoDto = Esquemas["ClasificacionRiesgoDto"];
+export type SerieRiesgoDto = Esquemas["SerieRiesgoDto"];
+export type OpcionSemestreDto = Esquemas["OpcionSemestreDto"];
+```
+
+En T10 los mismos nombres apuntan a los esquemas provisionales (`RespuestaPanorama = Esquemas["PanoramaResponse"]`…; tabla de renombre en `tasks.md`, T10). `Tendencia` no es un esquema del contrato real: es el tipo del campo `VariacionDto.tendencia` (T-1).
+
+### C.3.2 Funciones nuevas o cambiadas
+
+```ts
+// src/lib/estado-back.ts (T12) — interna
+function leerDatosHastaSalud(salud: unknown): string | null; // esObjeto(salud) && esObjeto(salud.meta) && typeof salud.meta.datosHasta === "string" ? ese valor : null
+
+// src/lib/ficha-vista.ts (T11)
+export function principalesDe(serie: SerieMotivosDto | null | undefined): readonly MotivoPrincipalDto[];   // esObjeto(serie) ? listaSegura(serie.principales) : []
+export function clasificacionesDe(serie: SerieRiesgoDto | null | undefined): readonly ClasificacionRiesgoDto[]; // esObjeto(serie) ? listaSegura(serie.clasificaciones) : []
+export function motivosComoSerie(ficha: RespuestaFicha, principales: readonly MotivoPrincipalDto[]): readonly SerieMotivosDto[];
+//   → [{ serieId: ficha.data.epsId, etiqueta: ficha.data.nombre, principales: [...principales], nota: null }]
+export function riesgoComoSerie(ficha: RespuestaFicha): readonly SerieRiesgoDto[];
+//   → [{ serieId: ficha.data.epsId, etiqueta: ficha.data.nombre, clasificaciones: [...clasificacionesDe(ficha.data.riesgo)], nota: null }]
+export function seriesTendencia(ficha: RespuestaFicha): readonly SerieDto[]; // sin cambios de lógica
+
+// src/lib/sobre-vista.ts (T11)
+export function esMetadatosValido(valor: unknown): valor is RespuestaMetadatos;
+//   data con territorio texto, periodo objeto con texto de tipo texto, y fuentes lista de { nombre: texto, licencia: texto }
+
+// src/lib/panorama-vista.ts
+//   T13: se borran DATOS_HASTA_EJEMPLO, TEXTO_FUENTE_EJEMPLO y esCopiaEjemplo; lineaFuente siempre da `Fuente: Supersalud y ADRES · Semestre ${semestre}`.
+//   T16: se borran NOMBRES_NIVEL y nombreNivel.
+//   T17: se agregan:
+export const TEXTO_SIN_COMPARAR = "Sin dato para comparar";
+export function textoPuesto(posicion: number | null, nombre: string): string; // null → nombre; si no → `${posicion}. ${nombre}`
+
+// src/components/panorama/AvisoConexion.tsx (T13)
+interface Props {
+  readonly estado: EstadoBack;
+  readonly contador: number;
+  readonly datosHasta: string | null; // null: la vista no muestra la copia de Medellín (ficha, /sobre, chat)
+  readonly puedeReintentar: boolean;
+  readonly onReintentar: () => void;
+}
+//   sin-conexion: datosHasta === null → "No pudimos conectar con los datos."
+//                 si no → `No pudimos conectar con los datos. Ves la última copia guardada (datos hasta ${datosHasta}).`
+
+// src/hooks/usePanorama.ts
+//   T13: se quita `copiaEsEjemplo` de VistaPanorama; selectorHabilitado = copiaLeida && estado === "listo".
+//   T15: readonly opcionesSemestre: readonly OpcionSemestreDto[];
+// src/components/panorama/SelectorSemestre.tsx (T15)
+//   readonly opciones: readonly OpcionSemestreDto[]; cada <option value={codigo}>{etiqueta}</option>
+
+// TextoVariacion, TarjetaIndicador y GraficoRanking (T11): readonly semestreBase: string | null;
+```
+
+## C.4 Algoritmos
+
+### C.4.1 Opciones del selector (T15)
+
+```
+lista = listaSegura(copia.data.semestresDisponibles)                // OpcionSemestreDto[]
+si lista tiene alguna opción con codigo === semestreSeleccionado: opciones = lista
+si no: opciones = [{ codigo: semestreSeleccionado, etiqueta: semestreSeleccionado }, ...lista]
+```
+
+### C.4.2 Variación sin semestre base (T17, RF-49)
+
+```
+si semestreBase === null: "Sin dato para comparar"                  (sin nombrar semestre, aunque haya variación)
+si variacion === null:    "Sin dato para comparar con " + semestreBase
+si no:                    flecha + lector + variacion.texto + " frente a " + semestreBase   (como hoy)
+```
+
+### C.4.3 Generar el respaldo (T14 y renovación futura, RF-47)
+
+El JSON real vive en `contrato/respaldo_panorama_medellin.json` y `src/lib/respaldo/medellin.ts` se genera con este comando, que solo envuelve el JSON con la anotación de tipo (D-C1):
+
+```sh
+node -e 'const fs = require("node:fs"); const datos = JSON.parse(fs.readFileSync("contrato/respaldo_panorama_medellin.json", "utf8")); const cabecera = ["import type { RespuestaPanorama } from \"@/lib/tipos-api\";", "", "// Respuesta real de GET /panorama/medellin sin semestre, copiada de contrato/respaldo_panorama_medellin.json.", "// No se edita a mano (spec 002, RF-21 y RF-47).", ""].join("\n"); fs.writeFileSync("src/lib/respaldo/medellin.ts", cabecera + "export const respaldoMedellin: RespuestaPanorama = " + JSON.stringify(datos, null, 2) + ";\n");'
+```
+
+Renovar (fuera de este cambio): reemplazar el JSON por otra respuesta completa de `GET /panorama/medellin` sin `semestre` y volver a correr el comando.
+
+## C.5 Decisiones
+
+| Decisión | Alternativa descartada y por qué |
+| --- | --- |
+| **D-C1.** El respaldo sigue siendo un módulo `.ts` con anotación `RespuestaPanorama`, generado desde el JSON con el comando de C.4.3. | Importar el `.json`: TypeScript ensancha `"sube"` a `string` y no cumple el tipo sin `as` (RF-21). |
+| **D-C2.** El JSON de la raíz se **mueve** a `contrato/respaldo_panorama_medellin.json` (sale de la raíz, no se borra). | Borrarlo: la spec pide una prueba que compare el respaldo campo por campo con ese JSON (criterios del cambio) y RF-47 necesita la fuente para renovar. Dejarlo en la raíz: ensucia la raíz. **Pendiente de confirmar con José**: el orquestador pidió borrarlo. |
+| **D-C3.** Primero un renombre puro de alias (T10) con los tipos provisionales; después la regeneración (T11). | Hacerlo todo en T11: la tarea más grande se volvería inmanejable. Mantener los alias viejos (`MotivoItem` para `MotivoPrincipalDto`): nombres que ya no dicen la forma real. |
+| **D-C4.** T11 solo hace los cambios que imponen los tipos y conserva lo que se ve (por ejemplo, el eje usa `periodo` hasta T16 y el selector usa `codigo` hasta T15). El respaldo de ejemplo se adapta a la forma real y sigue con `"ejemplo"` hasta T14. | Meter el respaldo real en T11: rompe a la vez decenas de pruebas que dependen de `"ejemplo"`. |
+| **D-C5.** Orden "quitar ejemplo" (T13) antes de "respaldo real" (T14). Las aserciones de T13 se escriben para que valgan con los dos respaldos (regex en el aviso de conexión, línea de fuente `Semestre 2026-S1`). | El orden inverso obliga a editar dos veces las pruebas de `copiaEsEjemplo`. |
+| **D-C6.** `AvisoConexion` recibe `datosHasta: string \| null`. `null` reemplaza al truco `copiaEsEjemplo={true}` que usaban ficha, `/sobre` y chat para el texto corto. | Conservar un booleano con otro nombre: dos props para un solo dato. |
+| **D-C7.** `/sobre` muestra `` `${territorio} · ${periodo.texto}` `` y cada fuente como `` `${nombre} · Licencia: ${licencia}` ``, sin `<a>` (D-11). | Enlazar a un sitio fijo: el contrato no trae `url` y el front no inventa datos. |
+| **D-C8.** Opción de semestre ausente en la lista: se antepone `{ codigo, etiqueta: codigo }` (C.4.1). | Ocultarla: el `<select>` no puede mostrar un valor sin su opción. Buscar la etiqueta en la comparación: más lógica para un caso límite. |
+| **D-C9.** Con `semestreBase` en `null` se muestra "Sin dato para comparar" aunque haya variación (lectura literal de RF-49). | Mostrar la variación sin "frente a": la spec no lo pide. |
+| **D-C10.** La ficha conserva `serieId = epsId` y `etiqueta = nombre` al envolver motivos y riesgo (como en la spec 005); `nota` va en `null` porque no se muestra. | Usar el objeto de serie del back tal cual: no sabemos qué `serieId` manda en la ficha y de él depende el color. |
+| **D-C11.** Las pruebas de T12 usan versiones `"2030-01"` y `"2030-02"`. | Usar `"2026-06"`: el reemplazo masivo de T14 (`2026-06` → `2026-07`) las rompería. |
+| **D-C12.** Renombres masivos con `rg -l … \| xargs perl -pi -e …` (perl está en Linux y macOS). | `sed` (prohibido por las reglas del equipo) o `sd` (no consta que esté instalado). |
+
+## C.6 Pruebas
+
+| RF | Tarea | Caso (entrada → salida) |
+| --- | --- | --- |
+| RF-44 | T10 | `rg` de los 13 alias viejos fuera de `api-types.ts` y `tipos-api.ts` → sin resultados; `pnpm typecheck` en 0 |
+| RF-1, RF-2, RF-4 | T11, T18 | Cabecera `… desde contrato/openapi.json. …`; 6 rutas `/api/v1/…`; los 32 esquemas; regenerar dos veces → `cmp` en 0; el provisional no existe |
+| RF-45 (sobre) | T11 | Metadatos con `periodo.texto = "enero de 2025 a junio de 2026"` → "Medellín · enero de 2025 a junio de 2026"; fuente → "Supersalud · Licencia: CC BY 4.0" y ningún enlace "Supersalud" |
+| RF-45 (ficha) | T11 | `motivosComoSerie` y `riesgoComoSerie` con `principales` y `clasificaciones`; `principalesDe(undefined)` → `[]` |
+| RF-41, RF-42 | T12 | Copia `2030-01`; `/salud` con `meta.datosHasta = "2030-01"` y `data.datosHasta = "2030-02"` → 1 llamada. Con `meta = "2030-02"` y `data = "2030-01"` → 2 llamadas y copia `2030-02`. `meta.datosHasta = 5` → 2 llamadas |
+| RF-22, RF-48 | T13 | Ficha con `datosHasta: "ejemplo"` → sin "Estas cifras son de ejemplo" y 4 líneas "Fuente: … 2026-S1"; respaldo listo → selector habilitado |
+| RF-21, RF-22 | T14 | `respaldoMedellin` `toStrictEqual` al JSON; `datosHasta === "2026-06"`; `"subiendo"` rompe `pnpm typecheck`; panel sin URL → "6. EPS Sura", aviso "(datos hasta 2026-06)" y ningún "ejemplo" |
+| RF-45 (selector) | T15 | Opciones `[["2026-S1", "Primer semestre de 2026"], …]`; elegir `2025-S1` pide `…/panorama/medellin?semestre=2025-S1` |
+| RF-45 (tendencia, riesgo) | T16 | Puntos `2025-01`/`ene 2025` → tabla y eje con "ene 2025" y sin "2025-01"; riesgo con etiqueta "Riesgo bajo (texto del back)" → la muestra y no "Simple" |
+| RF-46, RF-49 | T17 | Puesto `posicion: null` → enlace "EPS Sura, ver ficha"; `valor: null` y `porcentaje: null` → "menos de 5 reclamos"; `semestreBase: null` → "Sin dato para comparar", sin "con", sin "frente a" ni "null" |
+| Criterios del cambio | T18 | Búsquedas de la spec y de RNF-1 a RNF-5, build sin variable |
+| RF-45, RF-48, RNF-9 | T19 | Chrome DevTools a 375 × 812 y 1280 × 800, back real y back apagado (detalle en la tarea) |
+
+## C.7 Riesgos
+
+| Riesgo | Cómo se nota | Qué hacer |
+| --- | --- | --- |
+| T11 es la tarea más grande (~300 líneas a mano, más el archivo generado) | Tarda más de 30 min o el modelo se pierde | Sigue el orden de la tarea; si `pnpm typecheck` falla en un archivo que la tarea no lista, `BLOQUEADO` |
+| openapi-typescript genera `ProblemaDto.type` como obligatorio por su `default` | Nada en tiempo de ejecución; el tipo difiere de T-1 | Se acepta: el cliente no valida el problema |
+| Los `description` del contrato ("por ejemplo savia") entran como comentarios en `api-types.ts` | El `rg` del criterio de la spec encuentra `ejemplo` en `src/lib/api-types.ts` | T18 lo admite y se avisa al orquestador (contradicción de la spec) |
+| `PanoramaDto` real sigue teniendo `indicadores` | El `rg` del criterio encuentra `panorama.data.indicadores` en `BloquesPanorama.tsx` | T18 lo admite y se avisa al orquestador (contradicción de la spec) |
+| Otra prueba dependía en silencio del respaldo `"ejemplo"` | `pnpm test` falla en T14 en un archivo que la tarea no nombra | `BLOQUEADO` con el nombre de la prueba |
+| El back de Render no permite CORS desde `http://localhost:3000` o tarda más de 90 s | En T19 con el back real se ve "No pudimos conectar" | Un "Reintentar"; si sigue, `BLOQUEADO` con los mensajes de red de la consola |
+| Quedan códigos visibles fuera de RF-45: "Semestre 2026-S1" en la línea de fuente, "frente a 2025-S1", "No pudimos cargar el semestre 2025-S1" y "(datos hasta 2026-06)" | Se ven en T19 | No se tocan: la spec no los pide; van a la alineación de la spec 003 |
+| `MEMORY.md` dice que la caché se invalida con `data.datosHasta` y que el respaldo es de ejemplo | Contexto viejo para otros agentes | Lo actualiza el orquestador al cerrar |
+
+## C.8 Skills para el implementador
+
+- `sdd`: todas las tareas (T10 a T19).
+- `ui-mi-eps`: T11, T13, T14, T15, T16, T17 y T19 (cambios visibles y verificación).
+- `vercel-react-best-practices`: T12, T13 y T15 (almacén y `usePanorama`).
+- `web-design-guidelines`: T19 (foco, contraste y objetivos táctiles en la revisión visual).
+- `frontend-design`: no hace falta (no hay diseño nuevo).

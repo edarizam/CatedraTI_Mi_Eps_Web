@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   CLASE_BOTON_DESHABILITABLE,
-  esCopiaEjemplo,
   lineaFuente,
   listaSegura,
-  nombreNivel,
   TENDENCIAS,
   TEXTO_AYUDA_CON_SELECCION,
   TEXTO_AYUDA_SIN_SELECCION,
@@ -23,22 +21,14 @@ describe("panorama-vista", () => {
     expect(textoCifra(12.5, "12,5")).toBe("12,5");
     expect(textoCifra(0, "0,0")).toBe("0,0");
   });
-  it("detecta la copia de ejemplo por su datosHasta", () => {
-    expect(esCopiaEjemplo(respaldoMedellin)).toBe(true);
-    expect(esCopiaEjemplo(panoramaCompleto)).toBe(false);
-  });
-  it("arma la línea de fuente según la copia", () => {
+  it("arma la misma línea de fuente para cualquier copia (RF-48)", () => {
     expect(lineaFuente(panoramaCompleto)).toBe("Fuente: Supersalud y ADRES · Semestre 2026-S1");
-    expect(lineaFuente(respaldoMedellin)).toBe("Cifras de ejemplo, no son datos reales");
+    expect(lineaFuente(respaldoMedellin)).toBe("Fuente: Supersalud y ADRES · Semestre 2026-S1");
   });
   it("listaSegura devuelve lista vacía si no es lista", () => {
     expect(listaSegura(undefined)).toEqual([]);
     expect(listaSegura(null)).toEqual([]);
     expect(listaSegura([1])).toEqual([1]);
-  });
-  it("nombreNivel traduce los tres niveles y deja los demás", () => {
-    expect(nombreNivel("vital")).toBe("Vital");
-    expect(nombreNivel("otro")).toBe("otro");
   });
   it("textos fijos de tendencia y de estado", () => {
     expect(TENDENCIAS.estable.lector).toBe("se mantiene");

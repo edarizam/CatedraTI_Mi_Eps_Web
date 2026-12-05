@@ -3,9 +3,9 @@ import { compararEps, obtenerPanoramaMedellin, tieneUrlBase } from "@/lib/api-cl
 import type { IdEps } from "@/lib/catalogo-eps";
 import { esCopiaValida } from "@/lib/cache-medellin";
 import type { EstadoBack } from "@/lib/estado-back";
-import { type AnuncioComparacion, esCopiaEjemplo, listaSegura, TEXTO_AYUDA_CON_SELECCION, TEXTO_AYUDA_SIN_SELECCION, TITULO_COMPARACION } from "@/lib/panorama-vista";
+import { type AnuncioComparacion, listaSegura, TEXTO_AYUDA_CON_SELECCION, TEXTO_AYUDA_SIN_SELECCION, TITULO_COMPARACION } from "@/lib/panorama-vista";
 import { alternarEnSeleccion, quitarDeSeleccion } from "@/lib/seleccion-url";
-import type { PanoramaResponse } from "@/lib/tipos-api";
+import type { OpcionSemestreDto, RespuestaPanorama } from "@/lib/tipos-api";
 import { useCopiaLeida } from "@/hooks/useCopiaLeida";
 import { useEstadoBack } from "@/hooks/useEstadoBack";
 import { useSeleccionEps } from "@/hooks/useSeleccionEps";
@@ -19,13 +19,12 @@ export interface VistaPanorama {
   readonly contador: number;
   readonly puedeReintentarConexion: boolean;
   readonly reintentarConexion: () => void;
-  readonly copiaMedellin: PanoramaResponse;
-  readonly copiaEsEjemplo: boolean;
+  readonly copiaMedellin: RespuestaPanorama;
   readonly fase: FasePanorama;
-  readonly panoramaMostrado: PanoramaResponse | null;
+  readonly panoramaMostrado: RespuestaPanorama | null;
   readonly titulo: string;
   readonly semestreSeleccionado: string;
-  readonly opcionesSemestre: readonly string[];
+  readonly opcionesSemestre: readonly OpcionSemestreDto[];
   readonly selectorHabilitado: boolean;
   readonly elegirSemestre: (semestre: string) => void;
   readonly reintentarPeticion: () => void;
@@ -40,7 +39,7 @@ export interface VistaPanorama {
 
 interface ResultadoPeticion {
   readonly clave: string;
-  readonly panorama: PanoramaResponse | null; // null significa error
+  readonly panorama: RespuestaPanorama | null; // null significa error
 }
 
 const SIN_SELECCION: readonly IdEps[] = [];
@@ -79,8 +78,7 @@ export function usePanorama(): VistaPanorama {
     : semestreElegido;
 
   const comparacionHabilitada = copiaLeida && estado === "listo";
-  const copiaEsEjemplo = esCopiaEjemplo(copia);
-  const selectorHabilitado = copiaLeida && estado === "listo" && !copiaEsEjemplo;
+  const selectorHabilitado = copiaLeida && estado === "listo";
   const textoEps = seleccion.join(",");
   const tipoPeticion: "medellin" | "comparacion" | null =
     modo === "comparacion" ? (comparacionHabilitada ? "comparacion" : null)
@@ -128,7 +126,7 @@ export function usePanorama(): VistaPanorama {
     : vigente.panorama === null ? "error"
     : tipoPeticion === "comparacion" ? "comparacion"
     : "semestre";
-  const panoramaMostrado: PanoramaResponse | null = fase === "copia" ? copia : (vigente?.panorama ?? null);
+  const panoramaMostrado: RespuestaPanorama | null = fase === "copia" ? copia : (vigente?.panorama ?? null);
   const titulo =
     modo === "comparacion" && (fase === "cargando" || fase === "error")
       ? TITULO_COMPARACION
@@ -138,7 +136,9 @@ export function usePanorama(): VistaPanorama {
       ? panoramaMostrado.data.semestre // RF-28a, D-6
       : (semestreVigente ?? copia.data.semestre);
   const lista = listaSegura(copia.data.semestresDisponibles);
-  const opcionesSemestre = lista.includes(semestreSeleccionado) ? lista : [semestreSeleccionado, ...lista];
+  const opcionesSemestre: readonly OpcionSemestreDto[] = lista.some((opcion) => opcion.codigo === semestreSeleccionado)
+    ? lista
+    : [{ codigo: semestreSeleccionado, etiqueta: semestreSeleccionado }, ...lista];
   const textoAyudaEps = comparacionHabilitada
     ? null
     : seleccion.length === 0 ? TEXTO_AYUDA_SIN_SELECCION : TEXTO_AYUDA_CON_SELECCION; // RF-19, RF-20, RF-21a
@@ -173,7 +173,6 @@ export function usePanorama(): VistaPanorama {
     puedeReintentarConexion: tieneUrlBase(),
     reintentarConexion: reintentar,
     copiaMedellin: copia,
-    copiaEsEjemplo,
     fase,
     panoramaMostrado,
     titulo,

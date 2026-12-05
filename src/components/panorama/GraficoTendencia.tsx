@@ -5,10 +5,10 @@ import { TablaTendencia } from "@/components/panorama/TablaTendencia";
 import { DIMENSIONES_TENDENCIA, ETIQUETAS_EJE_CELULAR, ETIQUETAS_EJE_ESCRITORIO, etiquetasEje, trazarTendencia } from "@/lib/geometria-dibujo";
 import { colorSerie } from "@/lib/eps-colores";
 import { CLASE_BOTON, listaSegura } from "@/lib/panorama-vista";
-import type { Serie } from "@/lib/tipos-api";
+import type { SerieDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly series: readonly Serie[];
+  readonly series: readonly SerieDto[];
 }
 
 export function GraficoTendencia({ series }: Props): ReactElement {

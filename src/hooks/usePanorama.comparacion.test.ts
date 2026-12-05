@@ -268,15 +268,15 @@ describe("usePanorama: modo comparación", () => {
     await avanzar(0);
     await resolverComparacion(0, respuestaJson(panoramaComparacion({ eps: ["savia"], titulo: "T", semestre: "2024-S2" })));
     expect(result.current.semestreSeleccionado).toBe("2024-S2");
-    expect(result.current.opcionesSemestre[0]).toBe("2024-S2");
+    expect(result.current.opcionesSemestre[0]).toEqual({ codigo: "2024-S2", etiqueta: "2024-S2" });
   });
 
-  it("copia de ejemplo con estado listo habilita la comparación y no el selector de semestre (caso límite)", async () => {
+  it("el respaldo con estado listo habilita la comparación y el selector de semestre (RF-48)", async () => {
     versionSalud = "2026-06";
     const { result } = montar();
     await avanzar(0);
     expect(result.current.comparacionHabilitada).toBe(true);
-    expect(result.current.selectorHabilitado).toBe(false);
+    expect(result.current.selectorHabilitado).toBe(true);
     act(() => result.current.alternarEps("savia"));
     await avanzar(0);
     expect(comparaciones[0].url).toBe(C("savia"));

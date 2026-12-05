@@ -1,7 +1,8 @@
 import { type ReactElement, useId } from "react";
+import type { OpcionSemestreDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly opciones: readonly string[];
+  readonly opciones: readonly OpcionSemestreDto[];
   readonly seleccionado: string;
   readonly habilitado: boolean;
   readonly onElegir: (semestre: string) => void;
@@ -24,8 +25,8 @@ export function SelectorSemestre({ opciones, seleccionado, habilitado, onElegir 
         className="min-h-11 w-full rounded-md border border-gray-400 bg-white px-3 text-base text-gray-900 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-700 sm:w-56"
       >
         {opciones.map((opcion, i) => (
-          <option key={`${opcion}-${i}`} value={opcion}>
-            {opcion}
+          <option key={`${opcion.codigo}-${i}`} value={opcion.codigo}>
+            {opcion.etiqueta}
           </option>
         ))}
       </select>

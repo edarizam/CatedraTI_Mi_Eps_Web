@@ -2,7 +2,6 @@
 
 import type { ReactElement } from "react";
 import { AvisoConexion } from "@/components/panorama/AvisoConexion";
-import { AvisoEjemplo } from "@/components/panorama/AvisoEjemplo";
 import { BarraLateralEps } from "@/components/panorama/BarraLateralEps";
 import { BloquesPanorama } from "@/components/panorama/BloquesPanorama";
 import { ControlesEpsCelular } from "@/components/panorama/ControlesEpsCelular";
@@ -13,7 +12,6 @@ import { RegionEstado } from "@/components/panorama/RegionEstado";
 import { SelectorSemestre } from "@/components/panorama/SelectorSemestre";
 import { useAnuncioEstado } from "@/hooks/useAnuncioEstado";
 import { usePanorama } from "@/hooks/usePanorama";
-import { esCopiaEjemplo } from "@/lib/panorama-vista";
 
 export function PanelPanorama(): ReactElement {
   const vista = usePanorama();
@@ -43,11 +41,9 @@ export function PanelPanorama(): ReactElement {
                   <EsqueletoResumen />
                 ) : null}
               </header>
-              {vista.panoramaMostrado !== null && esCopiaEjemplo(vista.panoramaMostrado) && <AvisoEjemplo />}
               <AvisoConexion
                 estado={vista.estado}
                 contador={vista.contador}
-                copiaEsEjemplo={vista.copiaEsEjemplo}
                 datosHasta={vista.copiaMedellin.meta.datosHasta}
                 puedeReintentar={vista.puedeReintentarConexion}
                 onReintentar={vista.reintentarConexion}

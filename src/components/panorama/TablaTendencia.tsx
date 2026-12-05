@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import { listaSegura, textoCifra } from "@/lib/panorama-vista";
-import type { Serie } from "@/lib/tipos-api";
+import type { SerieDto } from "@/lib/tipos-api";
 
 interface Props {
-  readonly series: readonly Serie[];
+  readonly series: readonly SerieDto[];
   readonly id: string;
   readonly oculta: boolean;
 }
@@ -26,8 +26,8 @@ export function TablaTendencia({ series, id, oculta }: Props): ReactElement {
           </thead>
           <tbody>
             {listaSegura(s.puntos).map((p, j) => (
-              <tr key={`${p.mes}-${j}`}>
-                <td className="border-b border-gray-200 py-2">{p.mes}</td>
+              <tr key={`${p.periodo}-${j}`}>
+                <td className="border-b border-gray-200 py-2">{p.etiqueta}</td>
                 <td className="border-b border-gray-200 py-2 tabular-nums">{textoCifra(p.valor, p.texto)}</td>
               </tr>
             ))}

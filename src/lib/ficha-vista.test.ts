@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { esFichaValida, motivosComoSerie, rutaComparar, rutaFicha, riesgoComoSerie, seriesTendencia } from "@/lib/ficha-vista";
+import { clasificacionesDe, esFichaValida, motivosComoSerie, principalesDe, rutaComparar, rutaFicha, riesgoComoSerie, seriesTendencia } from "@/lib/ficha-vista";
 import { fichaCompleta } from "@/test/ficha-completa.test.datos";
 
 describe("ficha-vista: validación", () => {
@@ -38,14 +38,22 @@ describe("ficha-vista: adaptadores (RNF-1)", () => {
     expect(seriesTendencia(sinSerie as typeof fichaCompleta)).toEqual([]);
   });
 
+  it("principalesDe y clasificacionesDe toleran series ausentes", () => {
+    expect(principalesDe(fichaCompleta.data.motivos)).toBe(fichaCompleta.data.motivos.principales);
+    expect(principalesDe(undefined)).toEqual([]);
+    expect(clasificacionesDe(fichaCompleta.data.riesgo)).toBe(fichaCompleta.data.riesgo.clasificaciones);
+    expect(clasificacionesDe(null)).toEqual([]);
+  });
+
   it("envuelve los motivos en una sola serie con el nombre de la EPS", () => {
-    expect(motivosComoSerie(fichaCompleta, fichaCompleta.data.motivosEspecificos)).toEqual([
-      { serieId: "savia", etiqueta: "Savia Salud", motivos: fichaCompleta.data.motivosEspecificos },
-    ]);
-    expect(motivosComoSerie(fichaCompleta, undefined)).toEqual([{ serieId: "savia", etiqueta: "Savia Salud", motivos: [] }]);
+    const principales = fichaCompleta.data.motivosEspecificos.principales;
+    expect(motivosComoSerie(fichaCompleta, principales)).toEqual([{ serieId: "savia", etiqueta: "Savia Salud", principales, nota: null }]);
+    expect(motivosComoSerie(fichaCompleta, [])).toEqual([{ serieId: "savia", etiqueta: "Savia Salud", principales: [], nota: null }]);
   });
 
   it("envuelve el riesgo en una sola serie con el nombre de la EPS", () => {
-    expect(riesgoComoSerie(fichaCompleta)).toEqual([{ serieId: "savia", etiqueta: "Savia Salud", niveles: fichaCompleta.data.riesgo }]);
+    expect(riesgoComoSerie(fichaCompleta)).toEqual([
+      { serieId: "savia", etiqueta: "Savia Salud", clasificaciones: fichaCompleta.data.riesgo.clasificaciones, nota: null },
+    ]);
   });
 });
