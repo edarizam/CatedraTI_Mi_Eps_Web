@@ -1213,7 +1213,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0.
 
-- [ ] **T18. Comprobaciones finales del cambio.** RF-1, RF-2, RF-4, RF-5, RF-19, RF-21, RF-22, RF-44, RNF-1 a RNF-4
+- [x] **T18. Comprobaciones finales del cambio.** RF-1, RF-2, RF-4, RF-5, RF-19, RF-21, RF-22, RF-44, RNF-1 a RNF-4
   - Skills: `sdd`.
   - Archivos: ninguno. Si algo falla, no corrijas aquí: responde `BLOQUEADO:` con la comprobación que falló y su salida.
   - Pasos y pruebas:
