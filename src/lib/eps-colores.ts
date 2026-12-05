@@ -25,3 +25,7 @@ export function esIdColor(id: string): id is IdColor {
 export function colorSerie(id: string): string {
   return esIdColor(id) ? COLORES_EPS[id] : COLORES_EPS.medellin;
 }
+
+export function fondoSuave(id: string): string {
+  return `${colorSerie(id)}1F`; // el color de la EPS al 12 % de opacidad (0x1F = 31/255)
+}

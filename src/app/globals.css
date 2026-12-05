@@ -8,6 +8,19 @@
   --color-eps-salud-total: var(--eps-salud-total);
   --color-eps-sura: var(--eps-sura);
   --color-eps-medellin: var(--eps-medellin);
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-tinta: #0F1B2D;
+  --color-ambar: #F2B84B;
+  --color-fondo: #F3F5F8;
+  --color-enlace: #1D4ED8;
+  --color-suave: #556277;
+  --color-borde: #CBD5E1;
+  --color-hero-texto: #DCE3EC;
+  --color-hero-suave: #C9D3E1;
+  --color-hero-etiqueta: #AEBBCD;
 }
 
 :where(a, button, select, input, textarea):focus-visible {
@@ -15,8 +28,12 @@
   outline-offset: 2px;
 }
 
+[data-fondo="oscuro"] :where(a, button, select, input, textarea):focus-visible {
+  outline-color: var(--color-ambar);
+}
+
 :root { color-scheme: light; }
 
-html body { background-color: #FFFFFF; color: var(--color-gray-900); }
+html body { background-color: var(--color-fondo); color: var(--color-tinta); font-variant-numeric: tabular-nums; }
 
-#boton-chat:focus-visible { outline-color: var(--color-gray-900); }
+#boton-chat:focus-visible { outline-color: var(--color-tinta); }
