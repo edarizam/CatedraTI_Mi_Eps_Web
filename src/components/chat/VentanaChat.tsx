@@ -96,8 +96,7 @@ export function VentanaChat(): ReactElement {
               <AvisoConexion
                 estado={vista.estado}
                 contador={vista.contador}
-                copiaEsEjemplo={true}
-                datosHasta=""
+                datosHasta={null}
                 puedeReintentar={vista.puedeReintentarConexion}
                 onReintentar={vista.reintentarConexion}
               />

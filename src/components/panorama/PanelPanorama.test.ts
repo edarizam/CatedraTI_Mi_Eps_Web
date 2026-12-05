@@ -7,7 +7,6 @@ import { panoramaCompleto, variantePanorama } from "@/test/panorama-completo.tes
 
 const BASE = "https://x/api/v1";
 const CLAVE = "mieps:medellin";
-const TEXTO_EJEMPLO = "Estas cifras son de ejemplo, no son datos reales. Las reales aparecen cuando conectemos con los datos.";
 
 interface PeticionSemestre {
   readonly url: string;
@@ -82,17 +81,17 @@ afterEach(() => {
 });
 
 describe("PanelPanorama en el navegador", () => {
-  it("sin URL y sin copia: avisos de ejemplo y de conexión, selector deshabilitado y bloques vacíos", async () => {
+  it("sin URL y sin copia: sin aviso de ejemplo, con aviso de conexión, selector deshabilitado y la fuente normal (RF-22, RF-48)", async () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     render(createElement(PanelPanorama));
     await avanzar(0);
-    expect(screen.getByText(TEXTO_EJEMPLO)).toBeTruthy();
-    expect(screen.getByText("No pudimos conectar con los datos.")).toBeTruthy();
+    expect(screen.queryByText(/Estas cifras son de ejemplo/)).toBeNull();
+    expect(screen.queryByText("Cifras de ejemplo, no son datos reales")).toBeNull();
+    expect(screen.getByText(/^No pudimos conectar con los datos\. Ves la última copia guardada \(datos hasta /)).toBeTruthy();
     expect(screen.getByText("Podrás cambiar de semestre cuando conectemos con los datos.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Reintentar" })).toBeNull();
-    expect((screen.getByRole("combobox") as HTMLSelectElement).disabled).toBe(true);
-    expect(screen.getAllByText("No hay datos para este semestre.")).toHaveLength(3);
-    expect(screen.getAllByText("Cifras de ejemplo, no son datos reales")).toHaveLength(5);
+    expect(screen.getByRole<HTMLSelectElement>("combobox").disabled).toBe(true);
+    expect(screen.getAllByText("Fuente: Supersalud y ADRES · Semestre 2026-S1")).toHaveLength(5);
   });
 
   it("con copia real, el aviso de ejemplo nunca entra al DOM y se ve el panorama guardado (RF-8, RF-32, RF-34)", async () => {

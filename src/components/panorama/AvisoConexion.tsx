@@ -5,18 +5,17 @@ import type { EstadoBack } from "@/lib/estado-back";
 interface Props {
   readonly estado: EstadoBack;
   readonly contador: number;
-  readonly copiaEsEjemplo: boolean;
-  readonly datosHasta: string;
+  readonly datosHasta: string | null; // null: la vista no muestra la copia de Medellín
   readonly puedeReintentar: boolean;
   readonly onReintentar: () => void;
 }
 
-export function AvisoConexion({ estado, contador, copiaEsEjemplo, datosHasta, puedeReintentar, onReintentar }: Props): ReactElement | null {
+export function AvisoConexion({ estado, contador, datosHasta, puedeReintentar, onReintentar }: Props): ReactElement | null {
   if (estado === "listo") return null;
   if (estado === "conectando") {
     return <p className="text-base text-gray-700">{`Conectando con los datos… ${contador} s`}</p>;
   }
-  const texto = copiaEsEjemplo
+  const texto = datosHasta === null
     ? "No pudimos conectar con los datos."
     : `No pudimos conectar con los datos. Ves la última copia guardada (datos hasta ${datosHasta}).`;
   return (

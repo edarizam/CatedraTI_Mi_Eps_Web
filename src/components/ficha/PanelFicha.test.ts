@@ -139,12 +139,13 @@ describe("PanelFicha: ficha cargada", () => {
     expect((container.textContent ?? "").split("No hay datos para este semestre.").length - 1).toBe(1);
   });
 
-  it("con copia de ejemplo muestra el aviso y la fuente de ejemplo (RF-15, RF-17)", async () => {
+  it("una ficha con datosHasta 'ejemplo' se ve igual que cualquier otra (RF-22 y RF-48 de la 002)", async () => {
     const { container } = montarPanel();
     await avanzar(0);
     await resolverFicha(0, respuestaJson(varianteFicha({ datosHasta: "ejemplo" })));
     const texto = container.textContent ?? "";
-    expect(texto).toContain("Estas cifras son de ejemplo");
-    expect(texto.split("Cifras de ejemplo, no son datos reales").length - 1).toBe(4);
+    expect(texto).not.toContain("Estas cifras son de ejemplo");
+    expect(texto).not.toContain("Cifras de ejemplo");
+    expect(texto.split("Fuente: Supersalud y ADRES · Semestre 2026-S1").length - 1).toBe(4);
   });
 });

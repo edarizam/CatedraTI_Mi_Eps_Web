@@ -2,8 +2,6 @@ import type { EstadoBack } from "@/lib/estado-back";
 import type { Tendencia } from "@/lib/tipos-api";
 
 export const TEXTO_MENOS_DE_5 = "menos de 5 reclamos";
-export const DATOS_HASTA_EJEMPLO = "ejemplo";
-export const TEXTO_FUENTE_EJEMPLO = "Cifras de ejemplo, no son datos reales";
 export const CLASE_BOTON = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-400 bg-white px-4 text-base font-medium text-gray-900 hover:bg-gray-100";
 
 export const TEXTOS_ANUNCIO: Readonly<Record<EstadoBack, string>> = {
@@ -24,21 +22,14 @@ const NOMBRES_NIVEL: Readonly<Record<string, string>> = {
   vital: "Vital",
 };
 
-interface ConFuente {
-  readonly data: { readonly semestre: string };
-  readonly meta: { readonly datosHasta: string };
-}
-
-export function esCopiaEjemplo(panorama: ConFuente): boolean {
-  return panorama.meta.datosHasta === DATOS_HASTA_EJEMPLO;
-}
+interface ConFuente { readonly data: { readonly semestre: string } }
 
 export function textoCifra(valor: number | null, texto: string): string {
   return valor === null ? TEXTO_MENOS_DE_5 : texto;
 }
 
 export function lineaFuente(panorama: ConFuente): string {
-  return esCopiaEjemplo(panorama) ? TEXTO_FUENTE_EJEMPLO : `Fuente: Supersalud y ADRES · Semestre ${panorama.data.semestre}`;
+  return `Fuente: Supersalud y ADRES · Semestre ${panorama.data.semestre}`;
 }
 
 export function listaSegura<T>(valor: readonly T[] | null | undefined): readonly T[] {

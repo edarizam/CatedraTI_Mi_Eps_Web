@@ -859,7 +859,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0 y `rg -n 'data\.datosHasta' src --glob '!*.test.*'` no da resultados.
 
-- [ ] **T13. Sin "ejemplo": ni aviso, ni línea de fuente, ni bloqueo del selector.** RF-22, RF-48 (D-6)
+- [x] **T13. Sin "ejemplo": ni aviso, ni línea de fuente, ni bloqueo del selector.** RF-22, RF-48 (D-6)
   - Skills: `sdd`, `ui-mi-eps`, `vercel-react-best-practices`.
   - Archivos:
     - Pruebas: modificar `src/lib/panorama-vista.test.ts`, `src/components/panorama/PanelPanorama.test.ts`, `src/components/ficha/PanelFicha.test.ts`, `src/hooks/usePanorama.test.ts` y `src/hooks/usePanorama.comparacion.test.ts`.

@@ -129,10 +129,9 @@ describe("usePanorama: copia en uso", () => {
     expect(fetchFalso).not.toHaveBeenCalled();
   });
 
-  it("sin copia guardada y sin URL queda en ejemplo, sin selector ni reintento", () => {
+  it("sin copia guardada y sin URL usa el respaldo, sin selector ni reintento (RF-48)", () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "");
     const { result } = montar();
-    expect(result.current.copiaEsEjemplo).toBe(true);
     expect(result.current.selectorHabilitado).toBe(false);
     expect(result.current.puedeReintentarConexion).toBe(false);
     expect(result.current.estado).toBe("sin-conexion");

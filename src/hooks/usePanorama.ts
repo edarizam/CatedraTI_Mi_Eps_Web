@@ -3,7 +3,7 @@ import { compararEps, obtenerPanoramaMedellin, tieneUrlBase } from "@/lib/api-cl
 import type { IdEps } from "@/lib/catalogo-eps";
 import { esCopiaValida } from "@/lib/cache-medellin";
 import type { EstadoBack } from "@/lib/estado-back";
-import { type AnuncioComparacion, esCopiaEjemplo, listaSegura, TEXTO_AYUDA_CON_SELECCION, TEXTO_AYUDA_SIN_SELECCION, TITULO_COMPARACION } from "@/lib/panorama-vista";
+import { type AnuncioComparacion, listaSegura, TEXTO_AYUDA_CON_SELECCION, TEXTO_AYUDA_SIN_SELECCION, TITULO_COMPARACION } from "@/lib/panorama-vista";
 import { alternarEnSeleccion, quitarDeSeleccion } from "@/lib/seleccion-url";
 import type { RespuestaPanorama } from "@/lib/tipos-api";
 import { useCopiaLeida } from "@/hooks/useCopiaLeida";
@@ -20,7 +20,6 @@ export interface VistaPanorama {
   readonly puedeReintentarConexion: boolean;
   readonly reintentarConexion: () => void;
   readonly copiaMedellin: RespuestaPanorama;
-  readonly copiaEsEjemplo: boolean;
   readonly fase: FasePanorama;
   readonly panoramaMostrado: RespuestaPanorama | null;
   readonly titulo: string;
@@ -79,8 +78,7 @@ export function usePanorama(): VistaPanorama {
     : semestreElegido;
 
   const comparacionHabilitada = copiaLeida && estado === "listo";
-  const copiaEsEjemplo = esCopiaEjemplo(copia);
-  const selectorHabilitado = copiaLeida && estado === "listo" && !copiaEsEjemplo;
+  const selectorHabilitado = copiaLeida && estado === "listo";
   const textoEps = seleccion.join(",");
   const tipoPeticion: "medellin" | "comparacion" | null =
     modo === "comparacion" ? (comparacionHabilitada ? "comparacion" : null)
@@ -173,7 +171,6 @@ export function usePanorama(): VistaPanorama {
     puedeReintentarConexion: tieneUrlBase(),
     reintentarConexion: reintentar,
     copiaMedellin: copia,
-    copiaEsEjemplo,
     fase,
     panoramaMostrado,
     titulo,
