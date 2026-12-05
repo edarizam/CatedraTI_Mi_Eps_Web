@@ -1,5 +1,5 @@
 # Spec 002 — Cliente de API y caché de Medellín
-Estado: aprobada
+Estado: implementada
 Responsable: José · Repositorio: CatedraTI_Mi_Eps_Web · Depende de: 001-base-front. *Cambio 2026-12-04:* ya no depende del contrato provisional; depende del contrato real versionado en `contrato/openapi.json` (D-7).
 
 ## Contexto y objetivo
