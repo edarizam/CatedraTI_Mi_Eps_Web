@@ -16,12 +16,6 @@ export const TENDENCIAS: Readonly<Record<Tendencia, { readonly flecha: string; r
   estable: { flecha: "→", lector: "se mantiene" },
 };
 
-const NOMBRES_NIVEL: Readonly<Record<string, string>> = {
-  simple: "Simple",
-  priorizado: "Priorizado",
-  vital: "Vital",
-};
-
 interface ConFuente { readonly data: { readonly semestre: string } }
 
 export function textoCifra(valor: number | null, texto: string): string {
@@ -34,10 +28,6 @@ export function lineaFuente(panorama: ConFuente): string {
 
 export function listaSegura<T>(valor: readonly T[] | null | undefined): readonly T[] {
   return Array.isArray(valor) ? valor : [];
-}
-
-export function nombreNivel(nivel: string): string {
-  return NOMBRES_NIVEL[nivel] ?? nivel;
 }
 
 export const TITULO_COMPARACION = "Comparación de EPS";

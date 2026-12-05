@@ -91,4 +91,26 @@ describe("GraficoTendencia", () => {
     expect(leyenda).toContain("Savia Salud");
     expect(panoramaCompleto.data.series).toHaveLength(1);
   });
+
+  it("el eje y la tabla muestran la etiqueta de cada punto y no su periodo (RF-45 de la 002)", () => {
+    const { container, getByRole } = render(
+      createElement(GraficoTendencia, {
+        series: [
+          {
+            serieId: "medellin",
+            etiqueta: "Medellín",
+            puntos: [
+              { periodo: "2025-01", etiqueta: "ene 2025", semestre: "2025-S1", valor: 45.7, texto: "45,7" },
+              { periodo: "2025-02", etiqueta: "feb 2025", semestre: "2025-S1", valor: 45, texto: "45,0" },
+            ],
+          },
+        ],
+      }),
+    );
+    fireEvent.click(getByRole("button", { name: "Ver datos en tabla" }));
+    const meses = Array.from(container.querySelectorAll("tbody tr")).map((tr) => tr.querySelector("td")?.textContent);
+    expect(meses).toEqual(["ene 2025", "feb 2025"]);
+    expect(container.textContent).not.toContain("2025-01");
+    expect(container.textContent).not.toContain("2025-02");
+  });
 });

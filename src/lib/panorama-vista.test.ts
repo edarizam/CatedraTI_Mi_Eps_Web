@@ -3,7 +3,6 @@ import {
   CLASE_BOTON_DESHABILITABLE,
   lineaFuente,
   listaSegura,
-  nombreNivel,
   TENDENCIAS,
   TEXTO_AYUDA_CON_SELECCION,
   TEXTO_AYUDA_SIN_SELECCION,
@@ -30,10 +29,6 @@ describe("panorama-vista", () => {
     expect(listaSegura(undefined)).toEqual([]);
     expect(listaSegura(null)).toEqual([]);
     expect(listaSegura([1])).toEqual([1]);
-  });
-  it("nombreNivel traduce los tres niveles y deja los demás", () => {
-    expect(nombreNivel("vital")).toBe("Vital");
-    expect(nombreNivel("otro")).toBe("otro");
   });
   it("textos fijos de tendencia y de estado", () => {
     expect(TENDENCIAS.estable.lector).toBe("se mantiene");

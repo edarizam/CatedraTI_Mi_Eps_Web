@@ -1042,7 +1042,7 @@ Reglas adicionales para T10 a T19:
   - Comando: `pnpm test && pnpm lint && pnpm typecheck`
   - Hecho cuando: el comando sale con 0.
 
-- [ ] **T16. Tendencia y reparto por riesgo con las etiquetas del back.** RF-45
+- [x] **T16. Tendencia y reparto por riesgo con las etiquetas del back.** RF-45
   - Skills: `sdd`, `ui-mi-eps`.
   - Archivos: modificar `src/components/panorama/GraficoTendencia.test.ts` y `src/lib/panorama-vista.test.ts`; crear `src/components/panorama/RepartoRiesgo.test.ts`; modificar `src/components/panorama/EjeMeses.tsx`, `src/components/panorama/TablaTendencia.tsx`, `src/components/panorama/RepartoRiesgo.tsx` y `src/lib/panorama-vista.ts`.
   - Pasos:

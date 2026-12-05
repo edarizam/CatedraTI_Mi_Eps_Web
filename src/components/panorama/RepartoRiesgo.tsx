@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { BarraHorizontal } from "@/components/panorama/BarraHorizontal";
 import { largoPorcentaje } from "@/lib/geometria-dibujo";
 import { colorSerie } from "@/lib/eps-colores";
-import { listaSegura, nombreNivel, textoCifra } from "@/lib/panorama-vista";
+import { listaSegura, textoCifra } from "@/lib/panorama-vista";
 import type { SerieRiesgoDto } from "@/lib/tipos-api";
 
 interface Props {
@@ -24,7 +24,7 @@ export function RepartoRiesgo({ riesgo }: Props): ReactElement {
                 {niveles.map((n, j) => (
                   <li key={`${n.clasificacion}-${j}`} className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                      <span className="text-base text-gray-900">{nombreNivel(n.clasificacion)}</span>
+                      <span className="text-base text-gray-900">{n.etiqueta}</span>
                       <span className="text-base font-semibold tabular-nums text-gray-900">{textoCifra(n.porcentaje, n.porcentajeTexto)}</span>
                     </div>
                     <BarraHorizontal largo={largoPorcentaje(n.porcentaje)} color={colorSerie("medellin")} />
