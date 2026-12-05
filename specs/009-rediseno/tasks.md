@@ -61,7 +61,7 @@ Cómo trabajar estas tareas:
   - Comando: el de verificación.
   - Hecho cuando: el comando termina en 0.
 
-- [ ] **T4. Botón y ventana del chat.** RF-7, RF-8
+- [x] **T4. Botón y ventana del chat.** RF-7, RF-8
   - Archivos:
     - `src/lib/chat-vista.ts`
     - `src/components/chat/BotonChat.tsx`

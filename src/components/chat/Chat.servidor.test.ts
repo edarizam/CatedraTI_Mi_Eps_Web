@@ -23,11 +23,11 @@ describe("HTML del servidor (RF-1, RF-2, RF-3, RNF-5)", () => {
   it("S-1: el chat sale como botón y diálogo cerrado, sin contenido", () => {
     const html = renderToString(createElement(Chat));
     expect(html).toContain('id="boton-chat"');
-    expect(html).toContain('aria-label="Abrir el chat"');
+    expect(html).not.toContain('aria-label="Abrir el chat"');
     expect(html).toContain("<dialog");
     expect(html).not.toContain(' open=""');
     expect(html).not.toContain("<textarea");
-    expect(html).not.toContain("Pregúntale a los datos");
+    expect(html.split("Pregúntale a los datos").length - 1).toBe(1);
   });
 
   it("S-2: el encabezado trae Mi reclamo", () => {

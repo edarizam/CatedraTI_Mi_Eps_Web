@@ -73,12 +73,12 @@ export function VentanaChat(): ReactElement {
       onClick={(e) => {
         if (e.target === e.currentTarget) vista.cerrar();
       }}
-      className="m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-white p-0 text-gray-900 backdrop:bg-gray-900/30 sm:mt-auto sm:mr-4 sm:mb-4 sm:ml-auto sm:h-[min(40rem,calc(100dvh_-_2rem))] sm:w-96 sm:rounded-xl sm:border sm:border-gray-300 sm:shadow-xl"
+      className="m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-white p-0 text-tinta backdrop:bg-tinta/40 sm:mt-auto sm:mr-6 sm:mb-6 sm:ml-auto sm:h-[min(40rem,calc(100dvh_-_3rem))] sm:w-96 sm:rounded-2xl sm:shadow-xl"
     >
       {vista.abierta && (
         <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between gap-2 border-b border-gray-200 px-4 py-2">
-            <h2 id={idTitulo} className="text-lg font-semibold text-gray-900">
+          <div data-fondo="oscuro" className="flex items-center justify-between gap-2 bg-tinta px-4 py-2 text-white">
+            <h2 id={idTitulo} className="text-lg font-semibold text-white">
               {TITULO_CHAT}
             </h2>
             <button
@@ -86,7 +86,7 @@ export function VentanaChat(): ReactElement {
               type="button"
               aria-label={ETIQUETA_CERRAR_CHAT}
               onClick={vista.cerrar}
-              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-2xl leading-none text-gray-900 hover:bg-gray-100"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-2xl leading-none text-white hover:bg-white/10"
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -101,8 +101,8 @@ export function VentanaChat(): ReactElement {
                 onReintentar={vista.reintentarConexion}
               />
             )}
-            {!vista.habilitado && <p className="text-base text-gray-700">{TEXTO_ESPERA_CHAT}</p>}
-            {vista.mensajes.length === 0 && <p className="text-base text-gray-900">{TEXTO_BIENVENIDA}</p>}
+            {!vista.habilitado && <p className="text-base text-suave">{TEXTO_ESPERA_CHAT}</p>}
+            {vista.mensajes.length === 0 && <p className="text-base text-tinta">{TEXTO_BIENVENIDA}</p>}
             <ListaMensajes mensajes={vista.mensajes} enCurso={vista.enCurso} error={vista.error} onReintentar={vista.reintentar} onAccion={vista.cerrar} />
             <PreguntasSugeridas preguntas={vista.sugerencias} habilitadas={vista.habilitado && !vista.enCurso} onPreguntar={vista.preguntar} />
             <div ref={refFin} />

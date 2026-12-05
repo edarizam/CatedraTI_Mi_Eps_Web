@@ -8,7 +8,7 @@ import { abrirChatConPregunta, obtenerInstantaneaChat } from "@/lib/chat-almacen
 import { PREGUNTA_MI_RECLAMO, PREGUNTAS_SUGERIDAS, TEXTO_AVISO_GEMINI, TEXTO_AYUDA_LIMITE, TEXTO_BIENVENIDA, TEXTO_ESPERA_CHAT, TEXTO_PENSANDO, TEXTO_RESPALDO, TEXTOS_ERROR_CHAT } from "@/lib/chat-vista";
 
 function boton(): HTMLElement {
-  return screen.getByRole("button", { name: "Abrir el chat" });
+  return screen.getByRole("button", { name: "Pregúntale a los datos" });
 }
 function dialogo(): HTMLDialogElement {
   const d = document.querySelector("dialog");
@@ -42,7 +42,7 @@ describe("Chat: botón y ventana (RF-1, RF-4, RF-6 a RF-8, RF-11, RF-12, RF-14, 
     await avanzar(0);
     const b = boton();
     expect(b.id).toBe("boton-chat");
-    for (const clase of ["fixed", "right-4", "bottom-4", "size-14"]) expect(b.className).toContain(clase);
+    for (const clase of ["fixed", "right-4", "bottom-4", "min-h-13"]) expect(b.className).toContain(clase);
     expect(dialogo().hasAttribute("open")).toBe(false);
     expect(document.querySelector("textarea")).toBeNull();
   });

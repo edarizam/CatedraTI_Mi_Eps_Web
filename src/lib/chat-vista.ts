@@ -10,7 +10,7 @@ export const LIMITE_CARACTERES = 1000;
 export const ID_BOTON_CHAT = "boton-chat";
 
 export const TITULO_CHAT = "Pregúntale a los datos";
-export const ETIQUETA_BOTON_CHAT = "Abrir el chat";
+export const ETIQUETA_BOTON_CHAT = "Pregúntale a los datos";
 export const ETIQUETA_CERRAR_CHAT = "Cerrar el chat";
 export const TEXTO_MI_RECLAMO = "Mi reclamo";
 export const TEXTO_AVISO_INICIO = "¿Tienes un problema con tu EPS?";

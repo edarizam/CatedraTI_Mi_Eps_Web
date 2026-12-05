@@ -7,14 +7,14 @@ export function BotonChat(): ReactElement {
     <button
       id={ID_BOTON_CHAT}
       type="button"
-      aria-label={ETIQUETA_BOTON_CHAT}
       aria-haspopup="dialog"
       onClick={() => abrirChat()}
-      className="fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-gray-900 text-white shadow-lg hover:bg-gray-700"
+      className="fixed right-4 bottom-4 z-40 inline-flex min-h-13 items-center gap-2.5 rounded-full bg-tinta pr-5.5 pl-4.5 text-base font-semibold text-white shadow-[0_10px_24px_rgba(15,27,45,0.25)] hover:bg-[#1B2B44] sm:right-6 sm:bottom-6 sm:min-h-14"
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-7">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5.5 shrink-0">
+        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
       </svg>
+      {ETIQUETA_BOTON_CHAT}
     </button>
   );
 }
